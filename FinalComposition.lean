@@ -1,0 +1,13 @@
+module
+
+public import UnconditionalBridgeAdapter
+public import Wave3GConditionalClosureCm
+import all UnconditionalBridgeAdapter
+import all Wave3GConditionalClosureCm
+
+@[expose] public section
+
+theorem completeFactorisation_coppersmith_unconditional : UnconditionalChallenge.CoppersmithGoal :=
+  close_unconditional Wave3GConditionalClosureCm.completeFactorisation_coppersmith_conditional
+
+#print axioms completeFactorisation_coppersmith_unconditional
