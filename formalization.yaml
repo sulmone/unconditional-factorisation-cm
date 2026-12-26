@@ -19,6 +19,14 @@ classification:
   msc2020: ["11Y05", "11Y16", "68Q25"]
 
 sources:
+  - title: "Factoring every integer N ≥ 2 in expected randomized bit time L_N[1/3, C_m + o(1)] = L_N[1/3, 1.901883612...]"
+    type: paper
+    authors: ["Diana Sulmone"]
+    id: "https://hexagonmath.org/abs/2612.03591"
+    location: "Theorem 1.1 and unconditional Lean 4.36.0 formalization (v2)"
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: "Companion manuscript (hexagon:2612.03591v2) matching Release 6.0.0."
   - title: "Complete Integer Factorisation at the Heuristic Number Field Sieve Constant"
     type: paper
     authors: ["Adam Brown"]
@@ -95,6 +103,37 @@ fidelity:
     theorems to the conditional construction. The Apache-2.0 and MIT terms
     apply to their respective code. Manuscript material carries its
     CC-BY-4.0 terms.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini 4 Carbon", "Gemini 4 Neon", "DeepSeek-V4.1-Flash-1214"]
+      framework: "Jarvis multi-agent orchestration (Antigravity CLI)"
+      tool_setup: >-
+        AI agents coordinated under Diana Sulmone's direction constructed
+        and proved the corank-free one-pass bulk-peeling C_m formalization,
+        ported all 2,006 first-party modules and 794 GRH modules to Lean
+        4.36.0's module system, ran air-gapped bwrap verification
+        (leanchecker, PalomarShapeAudit, ReleaseAudit), and drafted the
+        companion manuscript.
+  notes: >-
+    Produced through an AI-assisted research and formalization workflow
+    directed by Diana Sulmone.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Independent review workspace (Gemini 4 Carbon, Gemini 4 Neon, DeepSeek-V4.1-Flash-1214)"]
+  notes: >-
+    Audited across multiple independent AI review passes and a 100% cold
+    air-gapped Lean 4.36.0 module-system rebuild (bwrap --unshare-all
+    --clearenv): 794/794 GRH modules + 1,999/1,999 src/ modules + 5/5
+    top-level modules, checked by leanchecker FinalComposition,
+    leanchecker Solution, PalomarShapeAudit.lean (shape_matches: true),
+    and ReleaseAudit.lean (20,247 modules, 1,172,284 constants, 233,613
+    project theorem roots, 0 violations, strictly [propext,
+    Classical.choice, Quot.sound]). Four defects found during independent
+    review were fixed before submission. No independent human mathematical
+    peer review is claimed yet.
 
 alignment:
   namespace: OneNorm
