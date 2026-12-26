@@ -12,7 +12,7 @@ project:
     limsup bound along the nontrivial composite-input filter.
   authors: ["Diana Sulmone"]
   responsible_maintainers: ["Diana Sulmone"]
-  license: "Apache-2.0 AND MIT"
+  license: "Apache-2.0"
 
 classification:
   arxiv: [math.NT, cs.CC]
