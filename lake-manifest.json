@@ -127,10 +127,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "71fd7b5c3b684a3730934c53b4bc15ba8b744a43",
+      "rev": "577d20115d43c17bf44de0eed1ef98af77dbdc8a",
       "name": "OneNormFactorisation",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "71fd7b5c3b684a3730934c53b4bc15ba8b744a43",
+      "inputRev": "577d20115d43c17bf44de0eed1ef98af77dbdc8a",
       "inherited": false,
       "configFile": "lakefile.toml"
     }
