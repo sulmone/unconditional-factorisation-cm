@@ -1,7 +1,6 @@
 module
 
 public import WideReachedFrameDebitCm
-import all WideReachedFrameDebitCm
 
 public section
 
@@ -30,7 +29,7 @@ private theorem boolMean (p : Bool → ℝ) : avg p = (p false+p true)/2 := by
 private theorem tapeNonempty (d : ℕ) : Nonempty (Tape Bool d) :=
   MainInternalRecursiveExecution.tapeNonempty Bool d
 
-def sample {α : Type} (fallback : α) : Reader α → (n : ℕ) → Tape Bool n → α
+@[expose] def sample {α : Type} (fallback : α) : Reader α → (n : ℕ) → Tape Bool n → α
   | .done a, _, _ => a
   | .draw _ _, 0, _ => fallback
   | .draw l r, n+1, (coin,t) => if coin then sample fallback r n t else sample fallback l n t
@@ -56,7 +55,7 @@ theorem sample_mean {α : Type} (fallback : α) (reader : Reader α) (n : ℕ)
 
 variable {N : ℕ}
 
-def reader (c : Mount N) (rows : List Frame) (q : ℕ) (s : ZMod q) : Reader (Outcome N Word) :=
+@[expose] def reader (c : Mount N) (rows : List Frame) (q : ℕ) (s : ZMod q) : Reader (Outcome N Word) :=
   if inPrimeInterval c.field.S.base c.field.S.first.child q then
     RelaxedTerminalReaderCm.descendReader c (.internal q s) (BitTape.Public.lookup q rows)
   else .done .failed

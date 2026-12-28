@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainTopRetimedRational
 public import MainRoutedEarlyIncidence
-import all Wave3GMainTopRetimedRational
 import all MainRoutedEarlyIncidence
 
 @[expose] public section

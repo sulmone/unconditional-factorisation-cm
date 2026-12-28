@@ -1,7 +1,6 @@
 module
 
 public import RetimedMainDispatchCm
-import all RetimedMainDispatchCm
 
 @[expose] public section
 

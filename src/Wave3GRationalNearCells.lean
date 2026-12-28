@@ -5,7 +5,6 @@ public import Wave3GRationalNearGuard
 public import OriginalWeightedExcess
 public import AuxiliaryRationalReference
 public import OriginalMainProxyRadial
-import all Wave3GRationalNearGuard
 import all OriginalWeightedExcess
 import all AuxiliaryRationalReference
 import all OriginalMainProxyRadial

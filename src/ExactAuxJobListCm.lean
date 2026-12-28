@@ -4,9 +4,8 @@ module
 public import ExactAuxJobCodecCm
 public import CofinalAuxInputCm
 public import Batteries.Tactic.OpenPrivate
-import all ExactAuxJobCodecCm
-import all CofinalAuxInputCm
 import all ScaleBandPlanCm
+import all ExactAuxJobCodecCm
 
 @[expose] public section
 

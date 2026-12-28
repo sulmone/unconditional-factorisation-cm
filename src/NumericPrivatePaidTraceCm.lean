@@ -4,10 +4,11 @@ module
 public import NumericPrivatePaidSlotCm
 public import CofinalPrivateHistoryTraceCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivatePaidSlotCm
-import all CofinalPrivateHistoryTraceCm
+public import ScheduledPrivateTraceCm
 import all ScheduledPrivateTraceCm
+public import NumericFullPrivateTraceCm
 import all NumericFullPrivateTraceCm
+public import ScheduledPrivateFactorCm
 import all ScheduledPrivateFactorCm
 
 public section
@@ -34,7 +35,7 @@ set_option maxHeartbeats 6300000
 
 variable {N raw : ℕ} {I : Reduced N}
 
-def slotPrice (raw : ℕ) (ctx : T) (caps : Caps) (v : Visit I) (screenWork : ℕ) : ℕ :=
+@[expose] def slotPrice (raw : ℕ) (ctx : T) (caps : Caps) (v : Visit I) (screenWork : ℕ) : ℕ :=
   NumericPrivatePaidSlotCm.price raw ctx I v.draw caps v.remaining v.launched v.counts
     v.row v.positive v.response v.parityWidth screenWork
 
@@ -44,7 +45,7 @@ def localPrice (raw : ℕ) (ctx : T) (caps : Caps) (v : Visit I) : ℕ :=
 def amount (raw : ℕ) (ctx : T) (caps : Caps) (bill : List (Visit I × ℕ)) : ℕ :=
   (bill.map (fun entry => localPrice raw ctx caps entry.1 + entry.2)).sum
 
-def ScreenPaid (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (v : Visit I) (work : ℕ) : Prop :=
+@[expose] def ScreenPaid (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (v : Visit I) (work : ℕ) : Prop :=
   ∃ coins tail, Charged rh grh N (List.ofFn (TenScreenNumericCm.window N))
     (initial v.row.endpoint.a v.positive) coins v.response tail work
 

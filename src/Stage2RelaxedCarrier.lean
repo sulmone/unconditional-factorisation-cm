@@ -11,13 +11,11 @@ public import Link1AcceptedClosure
 public import OriginalMainOrdinaryWindows
 public import OriginalMainOrdinaryEulerPrices
 public import OriginalMainOrdinaryTailPrices
-import all Stage2JointYieldClosure
 import all AuxiliaryRationalReference
 import all AuxiliaryPointDensity
 import all AuxiliaryActualRationalLaw
 import all OriginalMainScalarObservation
 import all PaperTheorem
-import all Link1AcceptedClosure
 import all OriginalMainOrdinaryWindows
 import all OriginalMainOrdinaryEulerPrices
 import all OriginalMainOrdinaryTailPrices

@@ -3,7 +3,6 @@ module
 
 public import RetimedWideGridProbabilityCm
 public import AuxiliaryClosePairs
-import all RetimedWideGridProbabilityCm
 import all AuxiliaryClosePairs
 
 @[expose] public section

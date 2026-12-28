@@ -7,11 +7,13 @@ public import CofinalTypedTerminalAtomCm
 public import CofinalSparseTerminalCoverCm
 public import WideErasureCoverageCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalFinalPivotWeightsCm
-import all CofinalMainStockReceiptCm
-import all CofinalTypedTerminalAtomCm
-import all CofinalSparseTerminalCoverCm
 import all WideErasureCoverageCm
+import all CofinalTypedTerminalAtomCm
+import all Stage3NumericMountCm
+import all CompactFactorReturnCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+import all CompactIndexedSourceScanCm
 
 @[expose] public section
 

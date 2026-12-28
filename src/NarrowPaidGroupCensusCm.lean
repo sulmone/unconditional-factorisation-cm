@@ -3,8 +3,6 @@ module
 
 public import NarrowPaidRationalCensusCm
 public import NarrowUniformGroupWorkCm
-import all NarrowPaidRationalCensusCm
-import all NarrowUniformGroupWorkCm
 
 @[expose] public section
 

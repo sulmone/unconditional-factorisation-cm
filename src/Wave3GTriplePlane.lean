@@ -4,7 +4,6 @@ module
 public import Wave3GTripleMass
 public import Wave3GProjectedRows
 import all Wave3GTripleMass
-import all Wave3GProjectedRows
 
 @[expose] public section
 

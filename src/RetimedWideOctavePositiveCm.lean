@@ -10,14 +10,6 @@ public import RetimedWideOctaveReferenceCm
 public import RetimedWideSeparatedTransferCm
 public import RetimedWidePairGeometryCm
 public import PhysicalAuxiliaryBaseCenter
-import all RetimedWidePositivePlaneCm
-import all RetimedWideOrdinaryCroppedSizeCm
-import all RetimedWideRootTransferCm
-import all RetimedWideCroppedAxisCm
-import all RetimedWideOctaveAxisCm
-import all RetimedWideOctaveReferenceCm
-import all RetimedWideSeparatedTransferCm
-import all RetimedWidePairGeometryCm
 import all PhysicalAuxiliaryBaseCenter
 
 @[expose] public section

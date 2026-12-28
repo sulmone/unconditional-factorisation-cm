@@ -4,8 +4,7 @@ module
 public import ReachedCRTProductCloseCm
 public import ReachedRationalPortCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedCRTProductCloseCm
-import all ReachedRationalPortCm
+public import CompactFactorReturnCm
 import all CompactFactorReturnCm
 
 public section
@@ -33,9 +32,9 @@ local instance : DecidableEq Tape := Classical.decEq _
 def bank (product : Store Product Cell) (tag : List Cell) : Store Tape Cell :=
   Sum.elim product (fun _=>tag)
 
-def publicPort (p : Compact.Stack) : Tape := .inl (.inl (.inl p))
-def rationalPort : Tape := .inl ReachedCRTProductCloseCm.publicAt
-def tagAt : Tape := .inr ()
+@[expose] def publicPort (p : Compact.Stack) : Tape := .inl (.inl (.inl p))
+@[expose] def rationalPort : Tape := .inl ReachedCRTProductCloseCm.publicAt
+@[expose] def tagAt : Tape := .inr ()
 
 private def product := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
 private def publicLink := injection publicPort (fun _ _ h => Sum.inl.inj (Sum.inl.inj (Sum.inl.inj h)))

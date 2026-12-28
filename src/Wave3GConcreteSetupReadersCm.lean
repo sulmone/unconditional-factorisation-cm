@@ -3,8 +3,6 @@ module
 
 public import Wave3GConcretePhase1SetupCm
 public import Wave3GAuxOneSlotAndProbeCm
-import all Wave3GConcretePhase1SetupCm
-import all Wave3GAuxOneSlotAndProbeCm
 
 @[expose] public section
 

@@ -23,32 +23,12 @@ public import CofinalWideFirstFieldLawCm
 public import CofinalWideBilledRunCm
 public import CofinalOddTwoPassRationalReceiptCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteStages23ExecCm
 import all Wave3GConcreteOpeningWiringCm
-import all Wave3GConcreteMainSetupBoundsCm
-import all Wave3GConcreteCascadeWiringCm
-import all Wave3GConcreteCascadePhaseClosedCm
-import all Wave3GConcreteCascadeCleanBridgeCm
-import all Wave3GConcreteAuxAndSparseWiringCm
-import all Wave3GConcreteWideCommutedStageCm
-import all Wave3GConcretePhase3AuxCm
-import all Wave3GNarrowBandDebitCm
-import all Wave3GAuxiliaryLossCm
-import all Wave3GConcretePrivMaxRateCm
-import all Wave3GConcretePublicClockFitsCm
-import all Wave3GConcreteAdmittedUnpackCm
-import all Wave3GOversampleCleanAdmissionCm
-import all CofinalMainOversampleChargeCm
-import all CofinalMainPaidRootCm
-import all CofinalReachedMainSourceCm
-import all CofinalWideFirstFieldLawCm
-import all CofinalWideBilledRunCm
-import all CofinalOddTwoPassRationalReceiptCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 
 public section
 
@@ -273,7 +253,7 @@ theorem pfxAfterSetup_depth_le
 
 /-- Concrete exclusion mask matching `Wave3GOversampleCleanAdmissionCm.cleanMask` on a
 single `PhysicalRootedLaw.Tape` sample. -/
-def cleanExcl {N : ℕ} [NeZero N] (rh : RiemannHypothesis)
+@[expose] def cleanExcl {N : ℕ} [NeZero N] (rh : RiemannHypothesis)
     (grh : PaperTheorem.PrimitiveDirichletGRH) (k : ℕ) (odd : Odd N) (fieldFit : 4 ≤ MMain N)
     (Bcol : ℚ) {built : T} (good : BitYBaseCalls.Coefficients N (nMain N) built) :
     PhysicalRootedLaw.Tape → Wave3GPrivateTenMask.Mask N :=
@@ -286,13 +266,13 @@ def cleanExcl {N : ℕ} [NeZero N] (rh : RiemannHypothesis)
         Wave3GOversampleCleanAdmissionCm.threshold decode))
 
 /-- Map an optional Main raw sample to its exclusion mask. -/
-def maskOfRaw {N : ℕ} (excl : PhysicalRootedLaw.Tape → Wave3GPrivateTenMask.Mask N) :
+@[expose] def maskOfRaw {N : ℕ} (excl : PhysicalRootedLaw.Tape → Wave3GPrivateTenMask.Mask N) :
     Option CofinalRetimedFieldLawCm.Raw → Wave3GPrivateTenMask.Mask N
   | some sample => excl ⟨sample.1, sample.2⟩
   | none => fun _ _ => False
 
 /-- Conditioning predicate on the output of any `pfxOfTail` reader that recovers `admit x`. -/
-def admitOnTail {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]
+@[expose] def admitOnTail {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]
     (Bpriv ζpriv : ℚ) (excl : PhysicalRootedLaw.Tape → Wave3GPrivateTenMask.Mask (u * v))
     {C : Type} (y : Classes u v × (Fin (raw (u * v) Bpriv ζpriv) → Classes u v))
     (a : (CofinalIdealPrivatePrefixCm.Result × Option CofinalRetimedFieldLawCm.Raw) × C) : Prop :=
@@ -348,7 +328,7 @@ abbrev SetupOut : Type :=
 
 /-- Guarded `EligibleJob` extractor on `SetupOut`: passes through `rawJobOf` whenever the
 resulting job satisfies `EligiblePaidUnbounded` and fits within `capDepth` coins. -/
-def guardedMainJobOf {u v rawLen k : ℕ} [Fact (2 < u)] [Fact (2 < v)]
+@[expose] def guardedMainJobOf {u v rawLen k : ℕ} [Fact (2 < u)] [Fact (2 < v)]
     (capDepth : ℕ)
     (rawJobOf : Classes u v × (Fin rawLen → Classes u v) → SetupOut →
       Option (Wave3GScreenAndPoolLossCm.EligibleJob (u * v) k))
@@ -365,7 +345,7 @@ def guardedMainJobOf {u v rawLen k : ℕ} [Fact (2 < u)] [Fact (2 < v)]
 
 /-- Concrete `.cascade` phase predicate mounted on `pfxAfterSetup` with the guarded
 Main `EligibleJob` extractor. -/
-def goldenCascadeBad
+@[expose] def goldenCascadeBad
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column : Parameters) (Bpriv ζpriv : ℚ) (k before fresh : ℕ)
@@ -633,7 +613,7 @@ abbrev WidePoolOut : Type :=
       Option (List Bool))
 
 /-- Concrete Wide field reader mounted on `rWidePool` (`FreshAuxReachedLawCm.reader`). -/
-def goldenWidePool (Bcol : ℚ) (N : ℕ) [NeZero N]
+@[expose] def goldenWidePool (Bcol : ℚ) (N : ℕ) [NeZero N]
     (keepWide : ℕ → ℕ → List (Option ℤ) → Prop)
     (mountWide : ℕ → ℕ → List (Option ℤ) → RelaxedDispatchCm.Mount N) :
     Reader (Option (RelaxedDispatchCm.Mount N)) :=
@@ -641,7 +621,7 @@ def goldenWidePool (Bcol : ℚ) (N : ℕ) [NeZero N]
 
 /-- Guarded Wide-good predicate ensuring `Wave3GAuxiliaryLossCm.wide_stage_loss` holds
 pointwise for every `good` mid-state `m`. -/
-def wideGoodGuarded {N : ℕ} [NeZero N] (Bcol : ℚ) (large : 64 ≤ N.size)
+@[expose] def wideGoodGuarded {N : ℕ} [NeZero N] (Bcol : ℚ) (large : 64 ≤ N.size)
     (env : 0 < FifthIncoming.envSize (MWide Bcol N))
     (keepWide : ℕ → ℕ → List (Option ℤ) → Prop)
     (mountWide : ℕ → ℕ → List (Option ℤ) → RelaxedDispatchCm.Mount N)
@@ -667,7 +647,7 @@ def wideGoodGuarded {N : ℕ} [NeZero N] (Bcol : ℚ) (large : 64 ≤ N.size)
 
 /-- Concrete commuted Wide short-erasure fault predicate (`commutedWideBad`) mounted on
 `pfxWidePool` and `goldenWidePool`. -/
-def goldenWideShort
+@[expose] def goldenWideShort
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column : Parameters) (Bpriv ζpriv : ℚ) (before fresh : ℕ)
@@ -694,7 +674,7 @@ def goldenWideShort
 
 /-- Concrete multi-band Narrow miss fault predicate on `m` descending Narrow bands after
 a post-`rMainPool` prefix `pfxOfTail rh grh (B column) tailN`. -/
-def goldenNarrowMiss
+@[expose] def goldenNarrowMiss
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column : Parameters) (Bpriv ζpriv : ℚ) (before fresh m : ℕ)
@@ -712,7 +692,7 @@ def goldenNarrowMiss
     (fun p => p) (List.ofFn x.2.2)
 
 /-- Concrete `.auxiliary` phase predicate combining `goldenWideShort` and `goldenNarrowMiss`. -/
-def goldenAuxBad
+@[expose] def goldenAuxBad
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column : Parameters) (Bpriv ζpriv : ℚ) (before fresh m : ℕ)
@@ -1531,7 +1511,7 @@ Stage 2 execution + Main early-factor exclusion (`stage2_no_early_main_factor`) 
 Stage 3 Wide + `scan1` exclusion (`stage3_no_early_scan1_factor`) + `installDemand` +
 Odd-Narrow + `scan2` exclusion (`stage3_no_early_scan2_factor`) into `Stage23Executed`
 ready to enter Stage 4. -/
-def golden_stage23_build_executed
+@[expose] def golden_stage23_build_executed
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {column privateRates : Parameters} {margin : ℚ} {k : ℕ}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] (odd : Odd (u * v)) (pos : 0 < u * v)

@@ -4,7 +4,6 @@ module
 public import DescendantExpandedSparseCm
 public import BitTapeFairTrial
 public import BitTapeFairPrefix
-import all DescendantExpandedSparseCm
 import all BitTapeFairTrial
 import all BitTapeFairPrefix
 

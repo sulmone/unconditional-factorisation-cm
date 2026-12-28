@@ -4,7 +4,6 @@ module
 public import AcceptedStrongArchiveCm
 public import NarrowIndexedArchivePlanCm
 public import Batteries.Tactic.OpenPrivate
-import all AcceptedStrongArchiveCm
 import all NarrowIndexedArchivePlanCm
 import all AcceptedFieldArchiveCm
 import all CompactIndexedArchivePlanCm

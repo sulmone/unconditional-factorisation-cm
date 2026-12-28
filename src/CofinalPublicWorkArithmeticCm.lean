@@ -3,8 +3,6 @@ module
 
 public import CofinalScheduledWorkCm
 public import CofinalFixedIndexClosureCm
-import all CofinalScheduledWorkCm
-import all CofinalFixedIndexClosureCm
 
 @[expose] public section
 

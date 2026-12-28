@@ -2,8 +2,6 @@ module
 
 public import ProbeArchiveRunCm
 public import Wave3GCompactProbePaid
-import all ProbeArchiveRunCm
-import all Wave3GCompactProbePaid
 
 public section
 

@@ -4,8 +4,6 @@ module
 public import ReachedNarrowMultiRuleFramesCm
 public import ReachedNarrowCRTRuleBookCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedNarrowMultiRuleFramesCm
-import all ReachedNarrowCRTRuleBookCm
 import all ReachedNarrowCRTArchiveRulesCm
 import all PairedBandRuleSemanticsCm
 import all PairedPeelingWordCm

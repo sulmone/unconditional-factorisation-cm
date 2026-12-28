@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainTerminalProgression
 public import Wave3GRetimedQuotaDensity
-import all Wave3GMainTerminalProgression
-import all Wave3GRetimedQuotaDensity
 
 @[expose] public section
 

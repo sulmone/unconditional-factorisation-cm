@@ -4,9 +4,7 @@ module
 public import NarrowFieldPacketRequestsCm
 public import BandRationalCarrierCm
 public import NarrowAddressRunsCm
-import all NarrowFieldPacketRequestsCm
-import all BandRationalCarrierCm
-import all NarrowAddressRunsCm
+import all CompactSourceTemplateCm
 
 @[expose] public section
 

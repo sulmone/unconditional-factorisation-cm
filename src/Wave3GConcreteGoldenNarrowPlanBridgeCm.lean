@@ -13,23 +13,35 @@ public import BulkJoinRadixWidthCm
 public import NarrowOddSourceQueueCm
 public import CofinalOddSelectedArchiveReceiptCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenAdaptiveNarrowCm
-import all Wave3GConcreteGoldenStage1BridgeCm
-import all NarrowFieldPlanWalkCm
 import all NarrowGroupedStripIndexedCm
-import all NarrowGroupedTrialRoomCm
-import all NarrowOrderedPlanInstallCm
-import all NarrowLiveGroupedPacketReaderCm
-import all NarrowGroupedStripOriginCm
-import all BulkJoinRadixWidthCm
-import all NarrowOddSourceQueueCm
-import all CofinalOddSelectedArchiveReceiptCm
+public import AcceptedFieldArchiveCm
 import all AcceptedFieldArchiveCm
+public import CompactIndexedArchivePlanCm
 import all CompactIndexedArchivePlanCm
+public import NarrowIndexedArchivePlanCm
 import all NarrowIndexedArchivePlanCm
+public import NarrowFieldPacketRequestsCm
 import all NarrowFieldPacketRequestsCm
+public import NarrowOddBulkDictionaryCm
 import all NarrowOddBulkDictionaryCm
+public import Wave3GConcreteGoldenOddNarrowBandExecCm
 import all Wave3GConcreteGoldenOddNarrowBandExecCm
+import all NarrowFieldPlanWalkCm
+import all NarrowOddHitSelectCm
+import all CompactSourceTemplateCm
+import all NarrowIndexedSourcePlanCm
+import all PrivateThenSetupCm
+import all LedgerSelectedRowsCm
+import all CorrectedRuntimeBandQueueCm
+import all NumericPrivateOversampleEntryCm
+import all RelaxedTerminalReaderCm
+import all CompactFactorReturnCm
+import all BoundedBatchCm
+import all CofinalFreshAuxCm
+import all PrivateRadixCompletionCm
+import all NarrowBandShellsCm
+import all CofinalNarrowWideStageCm
+import all AuxiliaryFromPlanCm
 
 public section
 
@@ -129,7 +141,7 @@ attribute [local irreducible]
 /-! ### Section 1. Shifted `i.val + 2` Sized Field Plan & `List Plan` Builder -/
 
 /-- Shifted trial-room limit accounting for canonical slot index `i.val + 2` (`(i.val + 2).size ≤ (m + 3).size`). -/
-def shiftedLimit (n m B U W : ℕ) : ℕ :=
+@[expose] def shiftedLimit (n m B U W : ℕ) : ℕ :=
   200 * (W + (m + 3).size + U + 1) + n + B + (access (n + 3) + 20) + 30
 
 theorem shiftedLimit_rate {X : ℕ → Type} {n m B U W : Cost X} {η : ℝ}
@@ -519,18 +531,18 @@ theorem packets_ready_shifted {N M n m Q r cap count : ℕ} [NeZero N] (P : Fiel
 
 /-- Widen a `NarrowOrderedGroupReaderCm.Plan`'s counter and raw-budget upper bounds `(C₁, raw₁)`
 to common bounds `(C₂, raw₂)` (preserving `group`, `ready.fields`, and all field invariants). -/
-def widenPlan {N cap L C₁ C₂ raw₁ raw₂ : ℕ} (hC : C₁ ≤ C₂) (hR : raw₁ ≤ raw₂)
+@[expose] def widenPlan {N cap L C₁ C₂ raw₁ raw₂ : ℕ} (hC : C₁ ≤ C₂) (hR : raw₁ ≤ raw₂)
     (p : @Plan N entry cap L C₁ raw₁) : @Plan N entry cap L C₂ raw₂ :=
   ⟨p.group, ⟨p.ready.context, p.ready.field, p.ready.same, p.ready.ready, p.ready.stock,
     p.ready.counts.trans hC, p.ready.slots.trans hC, p.ready.fields, p.ready.templates,
     p.ready.widths⟩, p.raw.trans hR⟩
 
 /-- Common prime-independent raw budget for `.source` windows on `band`. -/
-def commonSourceRaw (band : Window) : ℕ :=
+@[expose] def commonSourceRaw (band : Window) : ℕ :=
   NarrowCarrierRankWalkCm.rawBudget band.sourceSpan 1
 
 /-- Common prime-independent counter width for `.source` windows on `band`. -/
-def commonSourceCounters (N : ℕ) (band : Window) : ℕ :=
+@[expose] def commonSourceCounters (N : ℕ) (band : Window) : ℕ :=
   (scheduledCap N .source).size + (commonSourceRaw band).size
 
 theorem raw_atKey_source_le (band : Window) (p : ℕ) (hp : 1 ≤ p) :
@@ -575,7 +587,7 @@ structure ShiftedWindowPlan {n : ℕ} (N m : ℕ) (acc : List (Accepted n))
   wPrime : w.prime.Prime
 
 /-- Widen a `ShiftedWindowPlan`'s `(Cbound, rawBound)` to any larger `(C₂, raw₂)`! -/
-def ShiftedWindowPlan.widen {n N m L C₁ C₂ raw₁ raw₂ : ℕ} {acc : List (Accepted n)}
+@[expose] def ShiftedWindowPlan.widen {n N m L C₁ C₂ raw₁ raw₂ : ℕ} {acc : List (Accepted n)}
     {s : Store FreshSetupEntryCm.Tape Cell} {w : Window} {kind : Kind}
     (pl : ShiftedWindowPlan N m acc s w kind L C₁ raw₁) (hC : C₁ ≤ C₂) (hR : raw₁ ≤ raw₂) :
     ShiftedWindowPlan N m acc s w kind L C₂ raw₂ where
@@ -952,7 +964,7 @@ def canonShellList {N nGrp : ℕ} (acc : List (Accepted nGrp))
 
 /-- Exact strip-height / slope / decode origin for an archive's `(field, point)` pair,
 transferred across `FieldArchiveDecodeCm.archive` injectivity without changing `ValidShellReq`. -/
-def StripOrigin {N nGrp : ℕ} (acc : List (Accepted nGrp)) (hHeight par vSpan : ℕ) (a : Archive) : Prop :=
+@[expose] def StripOrigin {N nGrp : ℕ} (acc : List (Accepted nGrp)) (hHeight par vSpan : ℕ) (a : Archive) : Prop :=
   ∃ (R : BitYSource.Rank.Request N) (ord : ℕ),
     R.s.M = hHeight ∧ R.s.V = vSpan ∧ R.s.q = par ∧
     0 < R.s.q ∧ R.s.slope < R.s.q ∧
@@ -1594,13 +1606,13 @@ theorem sourceWindows_trace_of_shifted
 
 /-- Padded `(m + 2)`-slot proposal repeating GroupedAux slot `0` (`none`) on slots `0, 1, 2`
 and shifting `some j` to `some j.succ.succ` (matching `NarrowOddHistoryCallbackCm.shiftedBook`). -/
-def paddedGrpProposal {N n m : ℕ} (P : FieldSlot m → Proposal N n) :
+@[expose] def paddedGrpProposal {N n m : ℕ} (P : FieldSlot m → Proposal N n) :
     FieldSlot (m + 2) → Proposal N n
   | none => P none
   | some i => Fin.cases (P none) (fun j => Fin.cases (P none) (fun k => P (some k)) j) i
 
 /-- Padded `(m + 2)`-slot probe book corresponding to `paddedGrpProposal P`. -/
-def paddedGrpBook {N n m : ℕ} {P : FieldSlot m → Proposal N n}
+@[expose] def paddedGrpBook {N n m : ℕ} {P : FieldSlot m → Proposal N n}
     (book : LateUniformProbeFamily.Tuple P) :
     LateUniformProbeFamily.Tuple (paddedGrpProposal P)
   | none => book none

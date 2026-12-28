@@ -4,7 +4,6 @@ public import SharedSlotTapeCm
 public import Wave3GPrivateTenMainInputs
 public import Batteries.Tactic.OpenPrivate
 import all SharedSlotTapeCm
-import all Wave3GPrivateTenMainInputs
 
 @[expose] public section
 

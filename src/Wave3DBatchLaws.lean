@@ -4,7 +4,6 @@ module
 public import Link1SubpoolClosure
 public import BitZFair
 public import NativeLiteralPrimeTest
-import all Link1SubpoolClosure
 import all BitZFair
 import all NativeLiteralPrimeTest
 

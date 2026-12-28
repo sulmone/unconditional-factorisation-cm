@@ -3,8 +3,6 @@ module
 
 public import SignedPeelingSubstitutionCm
 public import Wave3GCRTParityLabels
-import all SignedPeelingSubstitutionCm
-import all Wave3GCRTParityLabels
 
 @[expose] public section
 

@@ -5,7 +5,7 @@ public import WideReachedFixedPrefixCm
 public import WideDirectQueueTraceCm
 public import Batteries.Tactic.OpenPrivate
 import all WideReachedFixedPrefixCm
-import all WideDirectQueueTraceCm
+public import WideReachedMainErasureCm
 import all WideReachedMainErasureCm
 
 public section
@@ -38,7 +38,7 @@ local instance : DecidableEq Port := Classical.decEq _
 private def runQueue := queueLink.drawSub (WideMainJobQueueCm.block WideDirectSourceCm.block)
 def block := runQueue.seq ((copyReplies.seq runExport).draw)
 
-def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
+@[expose] def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
     (main : List (Record N)) :=
   let ps := WideMainDemandCm.primes lo hi main
   let adr := (WideMainDemandCm.info lo hi main).u

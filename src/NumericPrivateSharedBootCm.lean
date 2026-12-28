@@ -4,7 +4,6 @@ module
 public import NumericPrivateClassCallCm
 public import PrivateSharedBootCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivateClassCallCm
 import all PrivateSharedBootCm
 
 public section

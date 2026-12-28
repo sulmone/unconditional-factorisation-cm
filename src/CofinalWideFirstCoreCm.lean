@@ -8,15 +8,17 @@ public import CofinalPrepareReceiptsCm
 public import CofinalClockedGuardCm
 public import BitTapeDrawSweep
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideFirstMainFactorMountCm
-import all CompactCandidateGuardBillCm
-import all CofinalNativePrivateLandingCm
-import all CofinalPrepareReceiptsCm
-import all CofinalClockedGuardCm
 import all BitTapeDrawSweep
+public import CompactCandidateGuardCm
 import all CompactCandidateGuardCm
+public import CofinalGuardedCandidateCm
 import all CofinalGuardedCandidateCm
+public import CofinalNativeCoreCm
 import all CofinalNativeCoreCm
+import all CofinalClockedGuardCm
+import all CompactCandidateBitsCm
+import all CompactCheckedEpilogueCm
+import all CompactFinalCheckCm
 
 public section
 
@@ -38,14 +40,14 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 9600000
 set_option synthInstance.maxSize 178000
 
-def afterMain (narrow : Draw.Block Tape) :=
+@[expose] def afterMain (narrow : Draw.Block Tape) :=
   CofinalWideFirstMainFactorMountCm.continuation CofinalPrepareReceiptsCm.block narrow
 
 def rest (narrow : Draw.Block Tape) := Draw.Block.choose canContinue (afterMain narrow) idle
 @[expose] def beforeSweep (narrow : Draw.Block Tape) := CofinalNativeCoreCm.opening.seq (rest narrow)
-def inside (narrow : Draw.Block Tape) := (beforeSweep narrow).seq (Sweep.program keepPublic).draw
-def candidate (narrow : Draw.Block Tape) := BitTape.Private.hide (inside narrow)
-def checked (narrow : Draw.Block Tape) := CofinalClockedGuardCm.checked (candidate narrow)
+@[expose] def inside (narrow : Draw.Block Tape) := (beforeSweep narrow).seq (Sweep.program keepPublic).draw
+@[expose] def candidate (narrow : Draw.Block Tape) := BitTape.Private.hide (inside narrow)
+@[expose] def checked (narrow : Draw.Block Tape) := CofinalClockedGuardCm.checked (candidate narrow)
 
 def candidateCut (narrow : Draw.Block Tape) (start : Store Compact.Stack Cell)
     (out : Store PlannedPrivateEntryCm.Tape Cell) : Cut (candidate narrow) :=

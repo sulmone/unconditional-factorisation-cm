@@ -4,9 +4,6 @@ module
 public import MainMarkedExactReaderIterationCm
 public import Wave3GMainRetimedSmoothTail
 public import MainMarkedOctaveSummationCm
-import all MainMarkedExactReaderIterationCm
-import all Wave3GMainRetimedSmoothTail
-import all MainMarkedOctaveSummationCm
 
 @[expose] public section
 

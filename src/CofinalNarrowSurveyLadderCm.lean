@@ -3,8 +3,6 @@ module
 
 public import CofinalReachedStockCapacityCm
 public import ReachedBandEndpointsCm
-import all CofinalReachedStockCapacityCm
-import all ReachedBandEndpointsCm
 
 @[expose] public section
 

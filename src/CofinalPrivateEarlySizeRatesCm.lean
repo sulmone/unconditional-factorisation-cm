@@ -6,8 +6,6 @@ public import NumericPrivateEarlyOuterRateCm
 public import CofinalWideFirstEarlyFactorCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalPrivateSizeRatesCm
-import all NumericPrivateEarlyOuterRateCm
-import all CofinalWideFirstEarlyFactorCm
 
 public section
 
@@ -34,11 +32,11 @@ structure Early (p : Parameters) (N : ℕ) where
   safe : BitXHeap.Safe N factor
   hit : BitTape.Private.Endpoint.result prior.seed next = .factor factor
 
-def input (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :
+@[expose] def input (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :
     NumericPrivateEarlyOuterRateCm.Data :=
   ⟨CofinalPrivateSizeRatesCm.completed p knobs probe rest k padding N w.prior,w.next,w.factor,w.safe,w.hit⟩
 
-def cost (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :=
+@[expose] def cost (p : Parameters) (knobs probe rest : T) (k padding N : ℕ) (w : Early p N) :=
   CofinalWideFirstEarlyFactorCm.winningWork N w.factor
     (NumericPrivateEarlyOuterRateCm.cost (input p knobs probe rest k padding N w))
 

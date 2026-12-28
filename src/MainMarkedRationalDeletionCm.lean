@@ -3,8 +3,6 @@ module
 
 public import MainMarkedRationalScaleCm
 public import MainMarkedRationalProfileCm
-import all MainMarkedRationalScaleCm
-import all MainMarkedRationalProfileCm
 
 @[expose] public section
 

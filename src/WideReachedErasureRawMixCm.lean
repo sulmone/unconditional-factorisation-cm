@@ -3,7 +3,6 @@ module
 
 public import WideReachedErasurePoolCm
 public import FiniteExpectation
-import all WideReachedErasurePoolCm
 import all FiniteExpectation
 
 @[expose] public section

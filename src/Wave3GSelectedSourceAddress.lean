@@ -3,8 +3,6 @@ module
 
 public import Wave3GSourceAddressSelection
 public import Wave3GPhysicalGuardAverage
-import all Wave3GSourceAddressSelection
-import all Wave3GPhysicalGuardAverage
 
 @[expose] public section
 

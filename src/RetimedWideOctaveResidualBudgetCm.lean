@@ -6,11 +6,6 @@ public import RetimedWideOctaveProxyCm
 public import RetimedWideOctaveFarCm
 public import RetimedWideCompletedDebtCm
 public import RetimedWideWeightedSquareCm
-import all RetimedWideOctavePositiveCm
-import all RetimedWideOctaveProxyCm
-import all RetimedWideOctaveFarCm
-import all RetimedWideCompletedDebtCm
-import all RetimedWideWeightedSquareCm
 
 @[expose] public section
 

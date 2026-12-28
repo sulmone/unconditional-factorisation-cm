@@ -5,7 +5,6 @@ public import HistoryDemandClosureCm
 public import ScaleBandJobCm
 public import Batteries.Tactic.OpenPrivate
 import all HistoryDemandClosureCm
-import all ScaleBandJobCm
 
 @[expose] public section
 

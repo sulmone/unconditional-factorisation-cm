@@ -3,7 +3,6 @@ module
 
 public import NarrowCensusCensorCm
 public import FifthOwnRationalPopulation
-import all NarrowCensusCensorCm
 import all FifthOwnRationalPopulation
 
 @[expose] public section

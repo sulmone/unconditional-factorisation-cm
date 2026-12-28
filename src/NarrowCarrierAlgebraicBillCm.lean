@@ -4,6 +4,7 @@ module
 public import ReachedBandCarrierScreenCm
 public import Batteries.Tactic.OpenPrivate
 import all ReachedBandCarrierScreenCm
+public import BandCarrierAlgebraicCm
 import all BandCarrierAlgebraicCm
 
 public section
@@ -24,7 +25,7 @@ set_option autoImplicit false
 set_option maxRecDepth 33000
 set_option maxHeartbeats 5800000
 
-def result {N : ℕ} (R : Request N) (field i : ℕ) (rat alg : Report) (accepted : Bool) : T :=
+@[expose] def result {N : ℕ} (R : Request N) (field i : ℕ) (rat alg : Report) (accepted : Bool) : T :=
   if accepted then BandCandidateArchiveCm.row (metadata false field R i) rat alg else .nil
 
 def rankPrice {N : ℕ} (entry ctx : T) (R : Request N) (limit field i : ℕ) (rat : Report) :=

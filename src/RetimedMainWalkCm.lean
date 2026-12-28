@@ -1,7 +1,6 @@
 module
 
 public import RetimedMainEmitCm
-import all RetimedMainEmitCm
 
 @[expose] public section
 

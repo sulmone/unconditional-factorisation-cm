@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenPrefix
 public import MainPrivateArrayTails
-import all Wave3GPrivateTenPrefix
 import all MainPrivateArrayTails
 import all MainPrivatePrefixRate
 

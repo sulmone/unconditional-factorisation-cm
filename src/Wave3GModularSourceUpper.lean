@@ -8,11 +8,7 @@ public import OriginalWeightedExcess
 public import Wave3GFinitePair
 public import OriginalMainScalarObservation
 public import NativeAuxiliarySamplerLaw
-import all Wave3GModularUpper
-import all Wave3GProjectedEndpoint
-import all Wave3GProjectedTailPrice
 import all OriginalWeightedExcess
-import all Wave3GFinitePair
 import all OriginalMainScalarObservation
 import all NativeAuxiliarySamplerLaw
 

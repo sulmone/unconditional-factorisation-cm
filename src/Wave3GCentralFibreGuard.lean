@@ -4,9 +4,6 @@ module
 public import Wave3GCentralTape
 public import Wave3GPhysicalFibreTape
 public import Wave3GAnchorRetention
-import all Wave3GCentralTape
-import all Wave3GPhysicalFibreTape
-import all Wave3GAnchorRetention
 
 @[expose] public section
 

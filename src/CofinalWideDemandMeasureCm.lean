@@ -3,8 +3,7 @@ module
 
 public import WideMainDemandCm
 public import Batteries.Tactic.OpenPrivate
-import all WideMainDemandCm
-import all HistoryDemandSurveyCm
+public import HistoryDemandSurveyCm
 
 @[expose] public section
 

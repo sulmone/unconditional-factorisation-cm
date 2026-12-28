@@ -3,8 +3,6 @@ module
 
 public import CofinalWidePrepareRateCm
 public import WideDirectFixedClockCm
-import all CofinalWidePrepareRateCm
-import all WideDirectFixedClockCm
 
 @[expose] public section
 

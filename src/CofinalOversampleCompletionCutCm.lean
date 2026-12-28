@@ -4,10 +4,13 @@ module
 public import CofinalOversampleFailurePhasesCm
 public import CofinalWideFirstCompletionCutCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalOversampleFailurePhasesCm
-import all CofinalWideFirstCompletionCutCm
 import all CompactCandidateGuardCm
+public import CofinalOversampledWideFirstCoreCm
+import all CofinalClockedGuardCm
 import all CofinalOversampledWideFirstCoreCm
+import all CompactCandidateBitsCm
+import all CompactCheckedEpilogueCm
+import all CompactFinalCheckCm
 
 @[expose] public section
 

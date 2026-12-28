@@ -3,8 +3,6 @@ module
 
 public import CofinalIdealPrivatePrefixCm
 public import ReachedNarrowCRTPrivatePrefixCm
-import all CofinalIdealPrivatePrefixCm
-import all ReachedNarrowCRTPrivatePrefixCm
 
 @[expose] public section
 

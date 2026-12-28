@@ -3,7 +3,6 @@ module
 
 public import MainHybridTrialLawCm
 public import AuxiliaryExecutedGatePrice
-import all MainHybridTrialLawCm
 import all AuxiliaryExecutedGatePrice
 
 @[expose] public section

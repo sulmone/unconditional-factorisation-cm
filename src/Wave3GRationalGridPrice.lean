@@ -6,7 +6,6 @@ public import FifthChildRationalPopulation
 public import AuxiliaryPrintedEndpoint
 public import AuxiliaryFieldGeometry
 public import OriginalWeightedExcess
-import all Wave3GRationalNearGuard
 import all FifthChildRationalPopulation
 import all AuxiliaryPrintedEndpoint
 import all AuxiliaryFieldGeometry

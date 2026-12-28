@@ -4,8 +4,8 @@ module
 public import EnumeratedFreshNumericCm
 public import InstalledSetupCopyCm
 public import RunBandPlanCm
-import all EnumeratedFreshNumericCm
 import all InstalledSetupCopyCm
+import all EnumeratedFreshNumericCm
 import all RunBandPlanCm
 
 public section
@@ -26,7 +26,7 @@ abbrev Band := RunBandPlanCm.Port
 abbrev Target := CorrectedBandTargetQueueCm.Port
 abbrev Port := Band ⊕ Unit
 
-def bank (band : Store Band Cell) (saved : List Cell) : Store Port Cell := Sum.elim band (fun _ => saved)
+@[expose] def bank (band : Store Band Cell) (saved : List Cell) : Store Port Cell := Sum.elim band (fun _ => saved)
 
 private def inTarget (i : Setup) : Target := .inl (.inl (.inl (.inl i)))
 
@@ -133,7 +133,7 @@ def copyLink : Link InstalledSetupCopyCm.Port Port where
           exact congrArg (fun x => some (Sum.inl x : Port)) (prior_back b)
     · cases u; cases h
 
-def bandLink : Link Band Port where
+@[expose] def bandLink : Link Band Port where
   toSlot i := some (.inl i)
   fromSlot | .inl i => some i | _ => none
   forward := by intro i j h; cases h; rfl

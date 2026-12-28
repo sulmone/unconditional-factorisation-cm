@@ -27,8 +27,6 @@ public import Wave3GMainFloorMarkedAt
 public import Wave3GMainFloorProxy
 public import Wave3GMainRetimedScalarTape
 public import MainRoutedEarlyResidual
-import all Wave3GMainFloorMarkedAt
-import all Wave3GMainFloorProxy
 import all Wave3GMainRetimedScalarTape
 import all MainRoutedEarlyResidual
 

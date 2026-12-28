@@ -3,7 +3,6 @@ module
 
 public import Wave3GPreparedBulkAxis
 public import PhysicalPairOmission
-import all Wave3GPreparedBulkAxis
 import all PhysicalPairOmission
 
 @[expose] public section

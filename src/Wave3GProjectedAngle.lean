@@ -3,7 +3,6 @@ module
 
 public import Wave3GProjectedRows
 public import PairGeometry
-import all Wave3GProjectedRows
 import all PairGeometry
 
 @[expose] public section

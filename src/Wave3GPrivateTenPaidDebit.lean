@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPaidTape
-import all Wave3GPrivateTenPaidTape
 
 @[expose] public section
 

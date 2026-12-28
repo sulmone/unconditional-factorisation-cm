@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedRecognitionDebitCm
-import all MainMarkedRecognitionDebitCm
 
 @[expose] public section
 

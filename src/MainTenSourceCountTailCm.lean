@@ -9,12 +9,6 @@ public import MainTenSourceRefEnvelopeCm
 public import MainTenSourceAnchorReferenceCm
 public import Wave3GMainRetimedSmoothTail
 public import Batteries.Tactic.OpenPrivate
-import all MainTenSourceRationalLawCm
-import all MainTenSourcePairTestCm
-import all MainTenSourceProxyCm
-import all MainTenSourceRefEnvelopeCm
-import all MainTenSourceAnchorReferenceCm
-import all Wave3GMainRetimedSmoothTail
 import all MainRoutedOwnTail
 
 @[expose] public section

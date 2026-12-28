@@ -3,7 +3,6 @@ module
 
 public import Wave3GProbeResident
 public import BitTapeProbeCacheWrite
-import all Wave3GProbeResident
 import all BitTapeProbeCacheWrite
 
 @[expose] public section

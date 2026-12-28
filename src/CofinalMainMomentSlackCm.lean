@@ -2,7 +2,6 @@
 module
 
 public import CofinalMainActualMomentMaskCm
-import all CofinalMainActualMomentMaskCm
 
 @[expose] public section
 

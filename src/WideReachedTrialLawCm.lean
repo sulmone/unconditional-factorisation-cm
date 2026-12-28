@@ -4,7 +4,6 @@ public import WideReachedFrameQuotaCm
 public import RelaxedReturnedColumnsCm
 public import ReachedAuxiliaryFrame
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedFrameQuotaCm
 import all RelaxedReturnedColumnsCm
 import all ReachedAuxiliaryFrame
 import all RelaxedTerminalReaderCm

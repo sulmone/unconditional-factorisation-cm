@@ -6,10 +6,7 @@ public import DrawChainCutCm
 public import ReachedPublicBlockReaderCm
 public import BoundedBatchCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactFinalCheckCm
-import all DrawChainCutCm
 import all ReachedPublicBlockReaderCm
-import all BoundedBatchCm
 
 public section
 
@@ -32,9 +29,9 @@ structure Candidate where
     ∃ j f clock stamp digits, ∀ i,
       s (.inl i)=Compact.setup (Compact.bin N) j f clock (bits digits) stamp i
 
-def raw (c : Candidate) := c.raw.seq CompactFinalCheckCm.block.draw
+@[expose] def raw (c : Candidate) := c.raw.seq CompactFinalCheckCm.block.draw
 
-def decoded {P : Draw.Block Compact.Stack} (s : Store (BoundedBatchCm.Internal P) Cell) : Option ℕ :=
+@[expose] def decoded {P : Draw.Block Compact.Stack} (s : Store (BoundedBatchCm.Internal P) Cell) : Option ℕ :=
   if (s (.inl .flag)).head? == some (.bit true) then
     some (value ((s (.inl .d)).map (fun e=>e == .bit true))) else none
 

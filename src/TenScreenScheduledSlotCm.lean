@@ -3,8 +3,6 @@ module
 
 public import TenScreenNumericCm
 public import TenScreenLiveSlotCm
-import all TenScreenNumericCm
-import all TenScreenLiveSlotCm
 
 public section
 
@@ -27,7 +25,7 @@ set_option maxHeartbeats 1950000
 
 abbrev Tape := TenScreenLiveSlotCm.Tape ⊕ Pair.Port
 
-def bank (live : Store TenScreenLiveSlotCm.Tape Cell) (localState : Store Pair.Port Cell) :
+@[expose] def bank (live : Store TenScreenLiveSlotCm.Tape Cell) (localState : Store Pair.Port Cell) :
     Store Tape Cell := Sum.elim live localState
 
 private def numericLink : Link Pair.Port Tape where

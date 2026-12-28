@@ -2,8 +2,10 @@
 module
 
 public import CofinalSelectedNativePlanCm
-import all CofinalSelectedNativePlanCm
+public import FixedCofinalParametersCm
 import all FixedCofinalParametersCm
+import all RationalBandSpecsCm
+import all CofinalExecutablePlanCm
 
 public section
 
@@ -30,15 +32,15 @@ def withBase (p : Parameters) (B : ℚ) (positive : 0≤B) (bounded : B≤1) : P
     base := encode B positive (bounded.trans (by norm_num))
     baseBound := at_most_one positive bounded }
 
-def mounted (column privateRates : Parameters) (margin : ℚ) (N : ℕ) (pos : 0<N) :=
+@[expose] def mounted (column privateRates : Parameters) (margin : ℚ) (N : ℕ) (pos : 0<N) :=
   let stock := WideEnumeratedCofinalPlanCm.query column margin N pos
   PrivateThenSetupCm.withPrivate (privateQuery privateRates N pos) stock.main.knobs
     stock.main.a stock.main.b stock.main.denominator stock.main.bounded stock.tail
 
-def literal (column privateRates : Parameters) (margin : ℚ) : T :=
+@[expose] def literal (column privateRates : Parameters) (margin : ℚ) : T :=
   PlannedCompactSetupCm.schedulePlan (mounted column privateRates margin 1 (by decide))
 
-def index (column privateRates : Parameters) (margin : ℚ) (padding : ℕ) : ℕ :=
+@[expose] def index (column privateRates : Parameters) (margin : ℚ) (padding : ℕ) : ℕ :=
   EnumeratedScheduleCm.index (literal column privateRates margin) padding
 
 theorem mounted_plan (column privateRates : Parameters) (margin : ℚ) (N : ℕ) (pos : 0<N) :

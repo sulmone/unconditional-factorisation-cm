@@ -3,7 +3,6 @@ module
 
 public import Wave3GContentStripping
 public import PhysicalPointTest
-import all Wave3GContentStripping
 import all PhysicalPointTest
 
 @[expose] public section

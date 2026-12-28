@@ -4,7 +4,6 @@ module
 public import NumericPrivateDrawCm
 public import BitTapePrivateClass
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivateDrawCm
 import all BitTapePrivateClass
 import all BitTapePrivateClassCheck
 

@@ -2,7 +2,6 @@
 module
 
 public import MainTenSourceCleanCm
-import all MainTenSourceCleanCm
 
 @[expose] public section
 

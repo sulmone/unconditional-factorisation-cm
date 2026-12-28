@@ -2,7 +2,6 @@
 module
 
 public import PairedBandSubstitutionCm
-import all PairedBandSubstitutionCm
 
 @[expose] public section
 

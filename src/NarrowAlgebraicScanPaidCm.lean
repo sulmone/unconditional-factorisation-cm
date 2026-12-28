@@ -4,9 +4,6 @@ module
 public import NarrowCarrierAlgebraicBillCm
 public import NarrowActualCensusChargesCm
 public import NarrowGroupedStripAlgebraicTranscriptCm
-import all NarrowCarrierAlgebraicBillCm
-import all NarrowActualCensusChargesCm
-import all NarrowGroupedStripAlgebraicTranscriptCm
 
 @[expose] public section
 

@@ -5,9 +5,8 @@ public import CofinalClockedBoundedCm
 public import CofinalWinningClosureCm
 public import CofinalWinningWalkCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalClockedBoundedCm
 import all CofinalWinningClosureCm
-import all CofinalWinningWalkCm
+import all CofinalClockedBoundedCm
 
 @[expose] public section
 

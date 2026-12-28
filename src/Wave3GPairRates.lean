@@ -4,8 +4,6 @@ module
 public import Wave3GPeelingPlane
 public import Link23AsymptoticClosure
 public import OriginalWeightedExcess
-import all Wave3GPeelingPlane
-import all Link23AsymptoticClosure
 import all OriginalWeightedExcess
 
 @[expose] public section

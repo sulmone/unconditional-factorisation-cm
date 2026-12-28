@@ -7,7 +7,6 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 public import OriginalSmoothRationalGrid
 public import GaussianFibres
 public import PhysicalSmoothSieve
-import all ParsevalPrimeStrip
 import all NativePrimeTwistConstant
 import all OriginalSmoothRationalGrid
 import all GaussianFibres

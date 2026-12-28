@@ -2,7 +2,12 @@
 module
 
 public import CofinalCRTResidentContextsCm
+import all ResidentAcceptedFamilyCm
 import all CofinalCRTResidentContextsCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+import all ReachedSignedViewRowCm
 
 public section
 
@@ -21,7 +26,7 @@ set_option maxHeartbeats 8300000
 private def countBody : T := .branch .arg (.literal (num 0))
   (T.app succCode (T.app .self T.arg.snd))
 
-def countFee : ℕ→ℕ
+@[expose] def countFee : ℕ→ℕ
   | 0=>6
   | n+1=>countFee n+15*n.size+24
 
@@ -40,7 +45,7 @@ private theorem count_run {A : Type} {R : Rel A} {xs : List A} {r : T}
     have later := Within.app Within.self read.right (ih kept)
     exact (read.yes (BitYPre.succ_apply later)).mono (by simp only [countFee,List.length_cons]; omega)
 
-def input (a b c main wide narrow : T) : T :=
+@[expose] def input (a b c main wide narrow : T) : T :=
   .pair a (.pair b (.pair c (MixedProbeBooksCm.input main wide narrow)))
 
 private def body : T :=

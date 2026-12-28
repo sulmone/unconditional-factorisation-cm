@@ -3,7 +3,7 @@ module
 
 public import WideAuxJobInputCm
 public import Batteries.Tactic.OpenPrivate
-import all WideAuxJobInputCm
+public import PrivateRowChronologyCm
 import all PrivateRowChronologyCm
 
 public section

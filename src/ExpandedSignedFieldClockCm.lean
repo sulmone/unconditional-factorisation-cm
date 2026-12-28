@@ -4,8 +4,6 @@ module
 public import SelectedExpandedFieldCm
 public import Wave3GCRTRecoveryPacketClock
 public import Batteries.Tactic.OpenPrivate
-import all SelectedExpandedFieldCm
-import all Wave3GCRTRecoveryPacketClock
 import all BitArchiveProductCost
 
 @[expose] public section

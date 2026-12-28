@@ -4,8 +4,7 @@ module
 public import SparseDimensionMountCm
 public import ChronologicalPrivateSlotCm
 public import Batteries.Tactic.OpenPrivate
-import all SparseDimensionMountCm
-import all ChronologicalPrivateSlotCm
+public import CorrectedPrefixSolveCm
 import all CorrectedPrefixSolveCm
 
 public section
@@ -27,7 +26,7 @@ set_option maxRecDepth 38000
 abbrev Base := CorrectedPrefixSolveCm.Tape
 abbrev Tape := SparseDimensionMountCm.Tape ⊕ Unit
 
-def bank (m : Store Base Cell) (scratch privateTape : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store Base Cell) (scratch privateTape : List Cell) : Store Tape Cell
   | .inl i => SparseDimensionMountCm.bank m scratch i
   | .inr _ => privateTape
 
@@ -71,13 +70,13 @@ def block :=
     (dimensions.subcall SparseDimensionMountCm.block)).draw).seq
     (baseLink.drawSub (solver.drawSub PreparedPrefixSolverCm.block))
 
-def inputBase (rs : List CorrectedPrivateSurveyCm.Record) (retained : ℕ) : Store Base Cell :=
+@[expose] def inputBase (rs : List CorrectedPrivateSurveyCm.Record) (retained : ℕ) : Store Base Cell :=
   CorrectedPrefixSolveCm.bank
     (CorrectedPrivateSurveyCm.bank (TreeIO.tape (Survey.state .nil 0 0))
       (MaterializedRecordEncoder.bank [] (batch input rs) [] []))
     (Mark.raw 0 0 0 0 []) (Compact.bin retained) []
 
-def start (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) :=
+@[expose] def start (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) :=
   bank (inputBase (qs.map Sum.inr) ps.length) [] (ChronologicalPrivateSlotCm.privateStream ps).reverse
 
 private theorem flush (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) :
@@ -106,7 +105,7 @@ private theorem flush (ps : List TenScreenPrivateParityCm.Row) (qs : List Public
       · cases u
         cases no)
 
-def price (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) (limit : ℕ) :=
+@[expose] def price (ps : List TenScreenPrivateParityCm.Row) (qs : List Public) (limit : ℕ) :=
   let rs := table ps qs
   let matrix := rows rs
   let w := MaterializedRecordEncoder.width matrix

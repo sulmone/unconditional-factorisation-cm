@@ -3,8 +3,7 @@ module
 
 public import ExactAuxProbeInputCm
 public import ExactAuxPlanMountCm
-import all ExactAuxProbeInputCm
-import all ExactAuxPlanMountCm
+import all AuxiliaryFromPlanCm
 
 public section
 
@@ -29,9 +28,9 @@ abbrev Tape := Numbers ⊕ Setup
 def bank (numbers : Store Numbers Cell) (setup : Store Setup Cell) : Store Tape Cell :=
   Sum.elim numbers setup
 
-def geometry : Numbers := .inl (.inl .geometry)
+@[expose] def geometry : Numbers := .inl (.inl .geometry)
 
-def port : Setup → Tape
+@[expose] def port : Setup → Tape
   | .inl (.inl (.inl .d)) => .inl geometry
   | .inl (.inl (.inr (.inr (some false)))) => .inl ExactAuxProbeInputCm.prepPort
   | .inl (.inl (.inr (.inr (some true)))) => .inl ExactAuxProbeInputCm.clockPort
@@ -72,11 +71,11 @@ def prepare := ((decode.subcall AuxiliaryFromPlanCm.block).seq
 
 def block := prepare.draw.seq (setup.drawSub FreshAuxSetupFromGeometryCm.block)
 
-def n (p : Plan) := ExactAuxProbeInputCm.degree p
-def height (p : Plan) := ExactAuxDegreeMountCm.height p.numeric
-def fields (p : Plan) := Stage3NumericMountCm.fields p.numeric
-def cutoff (p : Plan) := ExactAuxProbeInputCm.cutoff p
-def fuel (p : Plan) := ExactAuxProbeInputCm.fuel p
+@[expose] def n (p : Plan) := ExactAuxProbeInputCm.degree p
+@[expose] def height (p : Plan) := ExactAuxDegreeMountCm.height p.numeric
+@[expose] def fields (p : Plan) := Stage3NumericMountCm.fields p.numeric
+@[expose] def cutoff (p : Plan) := ExactAuxProbeInputCm.cutoff p
+@[expose] def fuel (p : Plan) := ExactAuxProbeInputCm.fuel p
 
 private def common (p : Plan) (j f : ℕ) : Store Setup Cell :=
   FreshAuxSetupFromGeometryCm.store

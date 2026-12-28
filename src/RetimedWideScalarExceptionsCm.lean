@@ -30,7 +30,6 @@ public import RetimedWideRootTransferCm
 import all AuxiliaryScalarBad
 import all PhysicalAuxiliaryLatticeTail
 import all PhysicalAuxiliaryBaseCenter
-import all RetimedWideRootTransferCm
 
 @[expose] public section
 

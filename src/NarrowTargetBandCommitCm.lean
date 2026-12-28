@@ -3,8 +3,6 @@ module
 
 public import NarrowTargetJoinedCm
 public import NarrowJoinedWitnessCm
-import all NarrowTargetJoinedCm
-import all NarrowJoinedWitnessCm
 
 public section
 
@@ -47,7 +45,7 @@ structure Evidence (s : Store FreshSetupEntryCm.Tape Cell) (source bulk : Archiv
   sourceBook : s CompactSourcePlanCm.bookPort=tape (CorrectedArchiveBookMountCm.savedBook src)
   bulkBook : s CompactSourcePlanCm.bookPort=tape (CorrectedArchiveBookMountCm.savedBook dst)
 
-def Evidence.rows {s : Store FreshSetupEntryCm.Tape Cell} {source bulk : Archive}
+@[expose] def Evidence.rows {s : Store FreshSetupEntryCm.Tape Cell} {source bulk : Archive}
     (e : Evidence s source bulk) : List Public :=
   [.archive (request e.src) e.srcBound e.srcFit,.archive (request e.dst) e.dstBound e.dstFit]
 

@@ -3,8 +3,6 @@ module
 
 public import WideReachedOriginalTapeCm
 public import WideReachedSourceTailCm
-import all WideReachedOriginalTapeCm
-import all WideReachedSourceTailCm
 
 @[expose] public section
 

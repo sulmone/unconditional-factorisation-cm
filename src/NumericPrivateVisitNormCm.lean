@@ -4,9 +4,6 @@ module
 public import ReachedCRTCompactCm
 public import TenScreenArrayRateCm
 public import ScheduledPrivateTraceCm
-import all ReachedCRTCompactCm
-import all TenScreenArrayRateCm
-import all ScheduledPrivateTraceCm
 
 @[expose] public section
 

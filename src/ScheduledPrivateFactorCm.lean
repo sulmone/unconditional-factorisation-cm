@@ -3,10 +3,15 @@ module
 public import ScheduledPrivateTraceCm
 public import Batteries.Tactic.OpenPrivate
 import all ScheduledPrivateTraceCm
+public import TenScreenLiveSlotCm
 import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
 import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
 import all ChronologicalPrivateSlotCm
+public import ScheduledChronologicalPrivateCm
 import all ScheduledChronologicalPrivateCm
+public import TenScreenScheduledSlotCm
 import all TenScreenScheduledSlotCm
 
 public section

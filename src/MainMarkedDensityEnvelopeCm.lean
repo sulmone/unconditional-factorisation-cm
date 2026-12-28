@@ -4,7 +4,6 @@ module
 public import Wave3GMainRetimedRefCompare
 public import Wave3GMainRetimedPairAt
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GMainRetimedRefCompare
 import all Wave3GMainRetimedPairAt
 
 @[expose] public section

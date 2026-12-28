@@ -5,9 +5,6 @@ public import NarrowBandDenseCommitCm
 public import NarrowBandHistoryRequestBoundsCm
 public import NarrowHistoryRollCm
 public import BitTapePrivateRawPair
-import all NarrowBandDenseCommitCm
-import all NarrowBandHistoryRequestBoundsCm
-import all NarrowHistoryRollCm
 import all BitTapePrivateRawPair
 
 @[expose] public section

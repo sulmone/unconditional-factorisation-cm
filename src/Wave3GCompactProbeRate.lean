@@ -3,8 +3,6 @@ module
 
 public import Wave3GCompactProbeBook
 public import Wave3GProbeVisitRate
-import all Wave3GCompactProbeBook
-import all Wave3GProbeVisitRate
 
 @[expose] public section
 

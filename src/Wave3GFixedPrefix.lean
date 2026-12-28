@@ -4,7 +4,6 @@ module
 public import Wave3FReaderFair
 public import BitTapePrivateObserve
 public import BitTapeOrderControl
-import all Wave3FReaderFair
 import all BitTapePrivateObserve
 import all BitTapeOrderControl
 
@@ -43,7 +42,7 @@ theorem parser_depth {α : Type} {r : FairStoppedSuffix.Reader α} {p h : T} {c 
   obtain ⟨w,a,len,read⟩ := deepest r
   exact len ▸ Observe.limit parses read
 
-def event {α : Type} (b : ℕ) (r : FairStoppedSuffix.Reader α) (bad : α → Bool) : Set Stream :=
+@[expose] def event {α : Type} (b : ℕ) (r : FairStoppedSuffix.Reader α) (bad : α → Bool) : Set Stream :=
   {w | ((r.read (readPrefix b w)).map (fun a => bad a.1)).getD false = true}
 
 /-- Padding the prefix to a fixed cap preserves the exact stopped reader
@@ -71,7 +70,7 @@ theorem suffix_fresh {α : Type} (b : ℕ) (r : FairStoppedSuffix.Reader α) (ba
 
 abbrev Tape := Pair.Port ⊕ Unit
 
-def bank (s : Store Pair.Port Cell) (n : ℕ) : Store Tape Cell
+@[expose] def bank (s : Store Pair.Port Cell) (n : ℕ) : Store Tape Cell
   | .inl i => s i
   | .inr _ => Arena.tally n
 
@@ -133,7 +132,7 @@ private theorem word_travel (h : T) (w coins : List Bool) :
 def program (p : T) :=
   (lap.again (.inr ())).seq ((portLink.subcall (query p)).draw)
 
-def work (p h : T) (c cap W : ℕ) := cap*10+2+fee p (TreeIO.width h) c cap W
+@[expose] def work (p h : T) (c cap W : ℕ) := cap*10+2+fee p (TreeIO.width h) c cap W
 
 /-- Read the whole fixed word through the linear draw loop and run one
 counted callback. The callback's returned spare bits are not reused. -/

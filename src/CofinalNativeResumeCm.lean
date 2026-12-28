@@ -4,7 +4,14 @@ module
 public import CofinalWinningMixedDriverCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalWinningMixedDriverCm
+public import NarrowWideFactorMountCm
 import all NarrowWideFactorMountCm
+import all CofinalNarrowWideStageCm
+import all CofinalWinningDriverCm
+import all CorrectedBandTargetQueueCm
+import all BoundedBatchCm
+import all PrivateEarlyDispatchCm
+import all TerminalExitCm
 
 public section
 
@@ -31,13 +38,13 @@ set_option synthInstance.maxSize 180000
 
 open CofinalWinningMixedDriverCm (resume)
 
-def outerView (m : Store Tape Cell) : Store CofinalNarrowWideStageCm.Tape Cell :=
+@[expose] def outerView (m : Store Tape Cell) : Store CofinalNarrowWideStageCm.Tape Cell :=
   fun p=>m (finishPort p)
 
-def innerView (m : Store Tape Cell) : Store NarrowWideDirectRecoveryCm.Tape Cell :=
+@[expose] def innerView (m : Store Tape Cell) : Store NarrowWideDirectRecoveryCm.Tape Cell :=
   fun p=>outerView m (.inr p)
 
-def view (m : Store Tape Cell) : Store NarrowWideFactorMountCm.Tape Cell :=
+@[expose] def view (m : Store Tape Cell) : Store NarrowWideFactorMountCm.Tape Cell :=
   fun p=>innerView m (.inl p)
 
 def installed (m : Store Tape Cell) (out : Store NarrowWideFactorMountCm.Tape Cell) : Store Tape Cell :=
@@ -63,7 +70,7 @@ theorem mounted {m : Store Tape Cell} {out : Store NarrowWideFactorMountCm.Tape 
     (drawSub driverLink Sum.inr (fun _=>rfl) (m:=outerView m)
       (drawSub factorLink Sum.inl (fun _=>rfl) (m:=innerView m) ran (fun _=>rfl)) (fun _=>rfl)) (fun _=>rfl)
 
-def tailView (m : Store Base Cell) : Store ReachedBandPrivateDriverCm.Tape Cell :=
+@[expose] def tailView (m : Store Base Cell) : Store ReachedBandPrivateDriverCm.Tape Cell :=
   fun i=>m (.inr (.inr i))
 
 def tailOut (m : Store Base Cell) (s : Store Walk.Port Cell)

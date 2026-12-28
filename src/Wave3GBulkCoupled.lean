@@ -6,11 +6,6 @@ public import Wave3GBulkPrecision
 public import Wave3GProjectedNearLaw
 public import Wave3GProjectedAngleBudget
 public import Wave3GProjectedTailPrice
-import all Wave3GBulkRadius
-import all Wave3GBulkPrecision
-import all Wave3GProjectedNearLaw
-import all Wave3GProjectedAngleBudget
-import all Wave3GProjectedTailPrice
 
 @[expose] public section
 

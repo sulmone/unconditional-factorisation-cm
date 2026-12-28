@@ -4,9 +4,7 @@ module
 public import FreshAddressTapeCm
 public import PhysicalRationalEpochRate
 public import SharedRootDrawCm
-import all FreshAddressTapeCm
 import all PhysicalRationalEpochRate
-import all SharedRootDrawCm
 
 public section
 
@@ -42,7 +40,7 @@ private def address : Outcome N (ℕ × ℕ) → Option (ℕ × ℕ)
   | .row q => some q
   | _ => none
 
-def guarded (N : ℕ) (p : Option (ℕ × ℕ)) : Option (ℕ × ℕ) :=
+@[expose] def guarded (N : ℕ) (p : Option (ℕ × ℕ)) : Option (ℕ × ℕ) :=
   p.filter (fun q => decide (IsUnit (q.1 : ZMod N)))
 
 theorem exact_mean {N M n : ℕ} [NeZero N] (positive : 0 < N.size)

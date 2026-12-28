@@ -4,7 +4,6 @@ module
 public import Stage2PhysicalCarrier
 public import AuxiliaryRawRank
 public import BitPrivateRankInput
-import all Stage2PhysicalCarrier
 import all AuxiliaryRawRank
 import all BitPrivateRankInput
 

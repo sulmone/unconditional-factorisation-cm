@@ -3,13 +3,22 @@ module
 
 public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5Cm
 import all CofinalNarrowWideStageCm
-import all NarrowWideDirectRecoveryCm
+public import NarrowWideDirectRecoveryCm
 import all WideEnumeratedReachedPrefixCm
 import all WideReachedMainErasureCm
 import all WideReachedFixedPrefixCm
 import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all CofinalWinningPostNarrowCm
+import all CofinalWinningDriverCm
+import all WideMainJobQueueCm
+import all WideDirectSourceCm
+import all WideDirectFixedPrefixCm
+import all NarrowWideDirectRecoveryCm
+import all AuxiliaryFromPlanCm
+import all BoundedBatchCm
+import all CompactFactorReturnCm
+import all CompactSourceTemplateCm
 
 @[expose] public section
 

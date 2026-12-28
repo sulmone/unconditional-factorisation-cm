@@ -2,7 +2,6 @@
 module
 
 public import CorrectedPrivateSurveyCm
-import all CorrectedPrivateSurveyCm
 
 public section
 
@@ -37,7 +36,7 @@ structure Row where
   word : Word
   characters : List (Entry Column)
 
-def fromAtom (field : ℕ) (a : Atom) : List (Entry Column) :=
+@[expose] def fromAtom (field : ℕ) (a : Atom) : List (Entry Column) :=
   a.algebraic.map fun (p,e) =>
     (.ideal field (RetainedColumnCodes.label ⟨p, FifthSourceIncidence.pointSlope p a.point⟩), (e : ZMod 2))
 
@@ -51,7 +50,7 @@ def record (r : Row) (width : ℕ)
     CorrectedPrivateSurveyCm.Record :=
   .inr (.terminal (request r) width bounded)
 
-def otherInput (r : Row) : T := BitYFlag.pack code r.characters
+@[expose] def otherInput (r : Row) : T := BitYFlag.pack code r.characters
 
 def input (r : Row) : T := .pair r.key.tree (.pair (wordTree r.word) (otherInput r))
 

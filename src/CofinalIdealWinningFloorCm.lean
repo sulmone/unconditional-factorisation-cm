@@ -3,8 +3,6 @@ module
 
 public import ReachedCRTAdaptiveReblockCm
 public import Wave3GConstantBatch
-import all ReachedCRTAdaptiveReblockCm
-import all Wave3GConstantBatch
 
 @[expose] public section
 

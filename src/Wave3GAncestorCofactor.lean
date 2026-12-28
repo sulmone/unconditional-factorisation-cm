@@ -3,8 +3,6 @@ module
 
 public import Wave3GAncestorLaw
 public import Wave3GAncestorMark
-import all Wave3GAncestorLaw
-import all Wave3GAncestorMark
 
 @[expose] public section
 

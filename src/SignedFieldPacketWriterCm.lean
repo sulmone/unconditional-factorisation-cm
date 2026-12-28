@@ -4,9 +4,6 @@ module
 public import MultiFieldFoldCm
 public import PrivateRowChronologyCm
 public import ExpandedRadixRecoveryCm
-import all MultiFieldFoldCm
-import all PrivateRowChronologyCm
-import all ExpandedRadixRecoveryCm
 
 public section
 
@@ -30,12 +27,12 @@ inductive Extra where
   | numerator | forward | denominator | stem | packet
   deriving DecidableEq
 
-instance : Fintype Extra :=
+@[expose] instance : Fintype Extra :=
   ⟨{.numerator, .forward, .denominator, .stem, .packet}, by intro i; cases i <;> simp⟩
 
 abbrev Tape := Add.Port ⊕ Extra
 
-def bank (a : Store Add.Port Cell) (num forward den stem packet : List Cell) : Store Tape Cell
+@[expose] def bank (a : Store Add.Port Cell) (num forward den stem packet : List Cell) : Store Tape Cell
   | .inl i => a i
   | .inr .numerator => num
   | .inr .forward => forward
@@ -99,11 +96,11 @@ private def putStem := move (.inr .stem) (.inr .packet) (by decide)
 
 def block := ((((((orientation.seq folded).seq orientNum).seq putNum).seq separator).seq putDen).seq putStem)
 
-def stem {N : ℕ} (p : MultiFieldFoldCm.Packet N) :=
+@[expose] def stem {N : ℕ} (p : MultiFieldFoldCm.Packet N) :=
   (word p.initial).reverse ++ [.sep] ++ (Height.nat N).reverse ++ [.sep] ++
     (Evaluate.enc p.root).reverse ++ [.sep] ++ (word p.modulus).reverse ++ [.sep]
 
-def price {N : ℕ} (A : ℕ) (p : MultiFieldFoldCm.Packet N) (den : List Word) :=
+@[expose] def price {N : ℕ} (A : ℕ) (p : MultiFieldFoldCm.Packet N) (den : List Word) :=
   ((words den).length+1) + 1 + 36*(productRun A p.modulus den p.initial).2 + 1 +
     ((words p.factors).length+1) + 1 + ((words p.factors).length+1) + 1 + 1 + 1 +
     ((word p.denominator).length+1) + 1 + ((stem p).length+1)

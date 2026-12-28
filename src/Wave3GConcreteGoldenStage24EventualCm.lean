@@ -8,15 +8,14 @@ public import CofinalOddIndexedColumnRunCm
 public import Wave3GConcreteNarrowAndSparseClosedCm
 public import Wave3GConcretePrivMaxRateCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStage1BridgeCm
-import all Wave3GConcreteGoldenFibreMemberCm
-import all MainMarkedLevelGeometryCm
-import all CofinalOddIndexedColumnRunCm
-import all Wave3GConcreteNarrowAndSparseClosedCm
-import all Wave3GConcretePrivMaxRateCm
+public import MainLevelTapeNumbersCm
 import all MainLevelTapeNumbersCm
+public import BitAuxiliaryNumberSchedule
 import all BitAuxiliaryNumberSchedule
+public import ScheduledPrivateDivisorReturnCm
 import all ScheduledPrivateDivisorReturnCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all CofinalTypedTerminalAtomCm
 
 public section
 
@@ -463,7 +462,7 @@ theorem stage2_mainOrigin_geometry_eventual
 /-- One-line wrapper constructing `ConcreteMainOriginCert` directly from `Stage1BridgeData` +
 `stage2_mainOrigin_geometry_eventual` + Stage-2 `completed`/`numbered`/`hPaid`, with ZERO manual
 `V` / `hFloorCut` / `hTopV` / `hLaterV` / `hFloorV` / `hSame*` obligations! -/
-def concreteMainOriginCert_of_stage12
+@[expose] def concreteMainOriginCert_of_stage12
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {column privateRates : Parameters} {margin : ℚ} {k : ℕ}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]

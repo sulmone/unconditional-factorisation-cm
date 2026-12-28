@@ -2,8 +2,6 @@ module
 
 public import RelaxedDispatchCm
 public import TerminalAuxiliaryCm
-import all RelaxedDispatchCm
-import all TerminalAuxiliaryCm
 
 @[expose] public section
 

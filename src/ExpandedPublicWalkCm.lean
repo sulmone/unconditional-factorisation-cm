@@ -3,6 +3,7 @@ module
 
 public import ExpandedFrameWalkCm
 public import ExpandedPublicFrameCm
+import all ExpandedSignedParityCm
 import all ExpandedFrameWalkCm
 import all ExpandedPublicFrameCm
 
@@ -38,7 +39,7 @@ structure Row where
   bound : ℕ
   fits : ∀ k∈columns raw, k.size≤bound
 
-def Row.expanded (r : Row) := record r.raw r.bound r.fits
+@[expose] def Row.expanded (r : Row) := record r.raw r.bound r.fits
 
 def cost (ctx : T) (r : Row) :=
   TreeIO.bill project (.pair ctx (raw r.raw)) (ExpandedLedgerSurveyCm.frame r.expanded) false

@@ -6,11 +6,8 @@ public import Wave3GFinitePair
 public import OriginalMainScalarObservation
 public import NativeAuxiliarySamplerLaw
 public import Wave3GUnmarkedScalar
-import all Wave3GScalarBox
-import all Wave3GFinitePair
 import all OriginalMainScalarObservation
 import all NativeAuxiliarySamplerLaw
-import all Wave3GUnmarkedScalar
 
 @[expose] public section
 

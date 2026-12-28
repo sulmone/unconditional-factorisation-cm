@@ -4,9 +4,6 @@ module
 public import Link23SignedPairs
 public import Wave3DBatchLaws
 public import PaleyZygmundBoosting
-import all Link23SignedPairs
-import all Wave3DBatchLaws
-import all PaleyZygmundBoosting
 
 @[expose] public section
 

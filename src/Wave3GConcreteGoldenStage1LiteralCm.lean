@@ -3,14 +3,13 @@ module
 
 public import Wave3GConcreteGoldenStage1LitBaseCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStage1LitBaseCm
 import all Wave3GConcreteGoldenStage1Cm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalNativePrivateLandingCm
 import all AddressPoolCm
-import all FreshAuxAfterMainCm
+public import FreshAuxAfterMainCm
 
 @[expose] public section
 

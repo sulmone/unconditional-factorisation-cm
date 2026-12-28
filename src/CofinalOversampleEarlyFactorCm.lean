@@ -7,18 +7,31 @@ public import ScheduledPrivateOversampleEntryCm
 public import NumericPrivateEarlyFactorCm
 public import CofinalPrivateEarlyPreludeCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalOversampledWideFirstCoreCm
-import all CofinalWideFirstEarlyFactorCm
-import all ScheduledPrivateOversampleEntryCm
-import all NumericPrivateEarlyFactorCm
-import all CofinalPrivateEarlyPreludeCm
+public import PrivateThenSetupCm
 import all PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
 import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
 import all CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
 import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import CofinalNativePrivateLandingCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import CompactCheckedEpilogueCm
 import all CompactCheckedEpilogueCm
+import all CofinalNativePrivateLandingCm
+import all PrivateEarlyDispatchCm
+import all CofinalWideSetupCm
+import all CofinalGroupedAuxCm
+import all CofinalMainResidentFeedCm
+import all CofinalMainSignedContextCm
+import all RelaxedTerminalReaderCm
+import all CofinalClockedGuardCm
+import all NumericPrivateOversampleEntryCm
+import all CofinalNarrowWideStageCm
+import all CompactFactorReturnCm
+import all TenScreenScheduledSlotCm
 
 public section
 
@@ -52,7 +65,7 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 8800000
 set_option synthInstance.maxSize 175000
 
-def firstBlock : Draw.Block PrivateThenSetupCm.Tape :=
+@[expose] def firstBlock : Draw.Block PrivateThenSetupCm.Tape :=
   (privateLink.drawSub ScheduledPrivateOversampleEntryCm.block).seq firstRest
 
 private def groupedBlock : Draw.Block GroupedAuxAfterMainCm.Tape :=

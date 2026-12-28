@@ -1,7 +1,6 @@
 module
 
 public import MainTenQuotaNumeralsCm
-import all MainTenQuotaNumeralsCm
 
 @[expose] public section
 

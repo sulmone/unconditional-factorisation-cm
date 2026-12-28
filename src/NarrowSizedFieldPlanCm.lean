@@ -3,7 +3,7 @@ module
 
 public import NarrowSavedFieldWidthCm
 public import NarrowFieldPlanWalkCm
-import all NarrowSavedFieldWidthCm
+import all NarrowIndexedArchivePlanCm
 import all NarrowFieldPlanWalkCm
 
 @[expose] public section

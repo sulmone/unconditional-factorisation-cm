@@ -8,7 +8,6 @@ public import CoppersmithUnaryPeeling
 import all LatePrivateQuotaFromColumns
 import all BitPrivateInitializedSlot
 import all BitScreenPrice
-import all CoppersmithUnaryPeeling
 
 @[expose] public section
 

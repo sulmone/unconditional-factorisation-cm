@@ -3,8 +3,6 @@ module
 
 public import BatchFailureCoverageCm
 public import Wave3EFairBatch
-import all BatchFailureCoverageCm
-import all Wave3EFairBatch
 
 @[expose] public section
 

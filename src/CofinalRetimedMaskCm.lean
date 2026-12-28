@@ -4,8 +4,6 @@ module
 public import CofinalRetimedFieldLawCm
 public import CofinalIdealGenusFloorCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalRetimedFieldLawCm
-import all CofinalIdealGenusFloorCm
 import all CofinalIdealWinningFloorCm
 
 @[expose] public section

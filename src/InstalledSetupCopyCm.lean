@@ -3,7 +3,6 @@ module
 
 public import FreshSetupEntryCm
 public import BitTapeOrderControl
-import all FreshSetupEntryCm
 import all BitTapeOrderControl
 
 public section
@@ -20,7 +19,7 @@ abbrev Port := Setup ⊕ Setup
 
 local instance : DecidableEq Setup := Classical.decEq _
 
-def bank (s t : Store Setup Cell) : Store Port Cell := Sum.elim s t
+@[expose] def bank (s t : Store Setup Cell) : Store Port Cell := Sum.elim s t
 
 private def idle := Order.Control.one (fun (_ : View Port Cell) _ => .stay)
 

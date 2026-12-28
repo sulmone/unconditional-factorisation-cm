@@ -3,15 +3,18 @@ module
 
 public import Wave3GConcreteGoldenStage2ReadyBaseCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStage2ReadyBaseCm
+public import Wave3GConcreteGoldenStage2InstCm
 import all Wave3GConcreteGoldenStage2InstCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalHistoryJobsMountCm
 import all CofinalHistoryJobsMountCm
+import all MainPaidSignedLedgerCm
 
 public section
 
@@ -76,7 +79,7 @@ section Stage2EntryHelpers
 /-- Explicit `Rate 0` frame-width cap `M` simultaneously discharging `30 ≤ M`,
 `MainReceiptProjectionCm.fits lo hi M completed`, `MainFactorPickCm.Fits lo hi M numbered`,
 and `∀ r ∈ numbered, width (HistoryDemandSurveyCm.mainFrame lo hi r) ≤ M`. -/
-def stage2FrameCap (N W archW endOrdinal lo hi : ℕ) : ℕ :=
+@[expose] def stage2FrameCap (N W archW endOrdinal lo hi : ℕ) : ℕ :=
   120 * (CofinalReachedMainSurveyWidthCm.envelope N W endOrdinal lo hi + 1) +
   archW + signedWidthCap (BitTape.Private.FactorScan.bound N W) endOrdinal.size +
   4 * N.size + 200
@@ -241,11 +244,11 @@ theorem compactIn_of_outPrelude
 
 /-- Exact initial seed store for the Narrow first-band ledger on `mTrim`: blank everywhere
 except `CappedPrivateFirstBandCm.ledger`, which holds `receiptCells`. -/
-def initialSeedFirst (receiptCells : List Cell) : Store CappedPrivateFirstBandCm.Port Cell :=
+@[expose] def initialSeedFirst (receiptCells : List Cell) : Store CappedPrivateFirstBandCm.Port Cell :=
   fun p => if p = CappedPrivateFirstBandCm.ledger then receiptCells else []
 
 /-- Extracted grouped auxiliary setup bank stored on `outPrelude`. -/
-def preludeSetupBank (outPrelude : Store CofinalGroupedAndWideCm.Tape Cell) :
+@[expose] def preludeSetupBank (outPrelude : Store CofinalGroupedAndWideCm.Tape Cell) :
     Store FreshSetupEntryCm.Tape Cell :=
   fun i => outPrelude (.inl (GroupedAuxAfterMainCm.entryPort (CofinalGroupedAuxCm.openPort (.inl i))))
 

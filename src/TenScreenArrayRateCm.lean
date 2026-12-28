@@ -2,7 +2,6 @@
 module
 
 public import TenScreenArrayClockCm
-import all TenScreenArrayClockCm
 
 @[expose] public section
 

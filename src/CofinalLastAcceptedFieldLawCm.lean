@@ -2,7 +2,6 @@
 module
 
 public import FreshAuxPaidPoolCm
-import all FreshAuxPaidPoolCm
 
 @[expose] public section
 

@@ -5,7 +5,6 @@ public import FreshAuxPoolCm
 public import ExpandedRadixRecoveryCm
 public import Batteries.Tactic.OpenPrivate
 import all FreshAuxPoolCm
-import all ExpandedRadixRecoveryCm
 
 public section
 
@@ -24,11 +23,11 @@ set_option maxHeartbeats 4600000
 
 abbrev Tape := FreshAuxPoolCm.Tape ⊕ Unit
 
-def groupSize : Tape := .inr ()
-def groupsLeft : Tape := .inl counter
+@[expose] def groupSize : Tape := .inr ()
+@[expose] def groupsLeft : Tape := .inl counter
 private def slotsLeft : Tape := .inl (.inl (.inr none))
 
-def store (m : Store FreshAuxPoolCm.Tape Cell) (size : ℕ) : Store Tape Cell :=
+@[expose] def store (m : Store FreshAuxPoolCm.Tape Cell) (size : ℕ) : Store Tape Cell :=
   Sum.elim m (fun _=>Arena.tally size)
 
 private def pool := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
@@ -46,11 +45,11 @@ def round := (load.draw.seq (pool.drawSub (slotLink.drawSub AddressPoolCm.block)
 
 def block := round.again groupsLeft
 
-def activated (h config : List Cell) (size : ℕ) : Store Slot Cell
+@[expose] def activated (h config : List Cell) (size : ℕ) : Store Slot Cell
   | .inr none => Arena.tally size
   | i => active h config i
 
-def loadFee (h config : List Cell) (size : ℕ) :=
+@[expose] def loadFee (h config : List Cell) (size : ℕ) :=
   FreshAuxPoolCm.loadFee h config+3*size+5
 
 theorem loaded (h config : List Cell) (groups size : ℕ) (rows : List Cell) :

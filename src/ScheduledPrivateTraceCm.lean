@@ -3,9 +3,10 @@ module
 public import ScheduledPrivateReceiptCm
 public import BitTapePreHitMainLoader
 public import BitTapeDFSLoop
-import all ScheduledPrivateReceiptCm
 import all BitTapePreHitMainLoader
 import all BitTapeDFSLoop
+import all ScheduledChronologicalPrivateCm
+import all ScheduledPrivateReceiptCm
 
 public section
 
@@ -40,14 +41,14 @@ structure Visit (I : Reduced N) where
   columnsFit : ∀ s, response = some s →
     ∀ e ∈ TenScreenPrivateParityCm.entries s.factors, e.1.code.size ≤ parityWidth
 
-def Visit.kept {I : Reduced N} (v : Visit I) := v.response.map (TenScreenLiveParityCm.row v.row)
+@[expose] def Visit.kept {I : Reduced N} (v : Visit I) := v.response.map (TenScreenLiveParityCm.row v.row)
 
-def kept {I : Reduced N} (visits : List (Visit I)) := visits.filterMap Visit.kept
+@[expose] def kept {I : Reduced N} (visits : List (Visit I)) := visits.filterMap Visit.kept
 
-def rawTree (I : Reduced N) (ctx : T) (caps : Caps) (remaining launched : ℕ) (counts : Counts) : T :=
+@[expose] def rawTree (I : Reduced N) (ctx : T) (caps : Caps) (remaining launched : ℕ) (counts : Counts) : T :=
   BitTape.Private.Capture.Slot.model N ctx (.ofAccepted I) caps (remaining+1) launched counts
 
-def rawFrame (tree : T) : List Cell := (TreeIO.tape tree).reverse ++ [.sep]
+@[expose] def rawFrame (tree : T) : List Cell := (TreeIO.tape tree).reverse ++ [.sep]
 
 def Visit.boot {I : Reduced N} (v : Visit I) (ctx : T) (caps : Caps) : T :=
   rawTree I ctx caps v.remaining v.launched v.counts
@@ -78,7 +79,7 @@ private def schedule : Tape := .inl (.inl (.inl (.inr false)))
 private def source : Tape := .inr false
 private def modulus : Tape := .inr true
 
-def bank (v : Store ScheduledChronologicalPrivateCm.Tape Cell) (todo fixedN : List Cell) : Store Tape Cell
+@[expose] def bank (v : Store ScheduledChronologicalPrivateCm.Tape Cell) (todo fixedN : List Cell) : Store Tape Cell
   | .inl i => v i
   | .inr false => todo
   | .inr true => fixedN

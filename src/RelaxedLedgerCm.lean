@@ -3,7 +3,6 @@ module
 public import RelaxedDescentCm
 public import TerminalLedgerCm
 public import Batteries.Tactic.OpenPrivate
-import all RelaxedDescentCm
 import all TerminalLedgerCm
 
 public section
@@ -33,7 +32,7 @@ def block : Draw.Block Port :=
     (Link.call TerminalLedgerCm.frameLink TerminalLedgerCm.rule
       TerminalLedgerCm.PC.first TerminalLedgerCm.PC.done TerminalLedgerCm.stopped).draw
 
-def price {N : ℕ} (c : Mount N) (W algCost w : ℕ) : ℕ :=
+@[expose] def price {N : ℕ} (c : Mount N) (W algCost w : ℕ) : ℕ :=
   RelaxedDescentCm.price c W algCost + 1 +
     frameCost w (RelaxedDescentCm.area c W (RelaxedDescentCm.depth c))
 

@@ -3,8 +3,8 @@ module
 
 public import CofinalNativeSparseWeightsCm
 public import CofinalFinalPivotWeightsCm
-import all CofinalNativeSparseWeightsCm
-import all CofinalFinalPivotWeightsCm
+import all MainExpandedAtomParityCm
+import all MainTerminalCharacterCm
 
 @[expose] public section
 

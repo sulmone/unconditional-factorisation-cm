@@ -3,8 +3,13 @@ module
 
 public import CofinalMixedInstallExecCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMixedInstallExecCm
 import all CofinalWinningMixedCm
+import all CofinalMixedInstallJunctionsCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalCRTResidentContextsCm
+import all NarrowBandShellsCm
+import all CofinalWinningRecoveryBootCm
+import all CompactSourceTemplateCm
 
 @[expose] public section
 

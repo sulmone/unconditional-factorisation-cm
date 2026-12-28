@@ -3,8 +3,6 @@ module
 
 public import NarrowBandPairSupplyJoinedCm
 public import NarrowBandTargetFencesCm
-import all NarrowBandPairSupplyJoinedCm
-import all NarrowBandTargetFencesCm
 
 public section
 
@@ -27,13 +25,13 @@ abbrev Joined := NarrowBandTargetDenseMountCm.Tape
 abbrev Fence := NarrowBandTargetFencesCm.Port
 abbrev Tape := Joined ⊕ Fence
 
-def bank (main : Store Joined Cell) : Store Tape Cell := Sum.elim main (fun _=>[])
+@[expose] def bank (main : Store Joined Cell) : Store Tape Cell := Sum.elim main (fun _=>[])
 
-def queryAt : Joined := .inl (.inr (.inr (.inl .edges)))
-def fenceAt : Joined := .inr NarrowBandTargetDenseCm.fenceAt
-def resultAt : Tape := .inl NarrowBandTargetDenseMountCm.resultAt
+@[expose] def queryAt : Joined := .inl (.inr (.inr (.inl .edges)))
+@[expose] def fenceAt : Joined := .inr NarrowBandTargetDenseCm.fenceAt
+@[expose] def resultAt : Tape := .inl NarrowBandTargetDenseMountCm.resultAt
 
-def pending (bulk : Store BulkMatchedOrdinaryCm.Tape Cell) (w : ℕ) (targets : List ℕ) : Store Joined Cell :=
+@[expose] def pending (bulk : Store BulkMatchedOrdinaryCm.Tape Cell) (w : ℕ) (targets : List ℕ) : Store Joined Cell :=
   NarrowBandTargetDenseMountCm.bank (NarrowBandPairSupplyCm.start bulk w targets)
     (NarrowBandTargetDenseCm.bank [] [] [] [] [] [] [])
 

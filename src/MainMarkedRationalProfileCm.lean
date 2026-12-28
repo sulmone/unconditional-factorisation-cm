@@ -6,10 +6,7 @@ public import MainHybridLevelGapCm
 public import Wave3GMainNoiseLimit
 public import Wave3GMainRetimedStop
 public import Batteries.Tactic.OpenPrivate
-import all MainRetimedMarkedReserveCm
 import all MainHybridLevelGapCm
-import all Wave3GMainNoiseLimit
-import all Wave3GMainRetimedStop
 import all BitAuxiliaryNumberSchedule
 
 @[expose] public section

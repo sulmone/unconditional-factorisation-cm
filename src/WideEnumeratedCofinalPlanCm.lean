@@ -5,13 +5,11 @@ public import WideEnumeratedContextPlanCm
 public import CofinalCommonBaseCm
 public import FreshAuxAfterMainCm
 public import EnumeratedClosureCm
-import all WideEnumeratedContextPlanCm
-import all CofinalCommonBaseCm
-import all FreshAuxAfterMainCm
-import all EnumeratedClosureCm
-import all MainPrivatePlanCm
-import all PlannedCompactSetupCm
+public import MainPrivatePlanCm
+public import PlannedCompactSetupCm
+public import PrivateThenSetupCm
 import all PrivateThenSetupCm
+import all PlannedCompactSetupCm
 
 @[expose] public section
 

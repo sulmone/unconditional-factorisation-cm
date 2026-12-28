@@ -3,9 +3,10 @@ module
 
 public import OriginalScheduledPrivateCm
 public import Batteries.Tactic.OpenPrivate
-import all OriginalScheduledPrivateCm
 import all PrivatePlanMountCm
 import all PlannedPrivateEntryCm
+import all NumericPrivatePlanMountCm
+import all NumericPrivatePlanInputCm
 
 @[expose] public section
 

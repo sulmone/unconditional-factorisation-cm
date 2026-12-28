@@ -3,7 +3,6 @@ module
 
 public import Wave3GAncestorGridLaw
 public import PhysicalPositiveLaw
-import all Wave3GAncestorGridLaw
 import all PhysicalPositiveLaw
 
 @[expose] public section

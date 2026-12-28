@@ -3,8 +3,7 @@ module
 
 public import NumericPrivateOversampleEntryCm
 public import ScheduledPrivateEntryCm
-import all NumericPrivateOversampleEntryCm
-import all ScheduledPrivateEntryCm
+import all PrivateStationMountCm
 
 @[expose] public section
 

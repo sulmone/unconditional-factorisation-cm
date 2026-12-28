@@ -4,9 +4,12 @@ module
 public import CofinalWideFirstFailurePhasesCm
 public import DrawChainCutCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideFirstFailurePhasesCm
-import all DrawChainCutCm
 import all CompactCandidateGuardCm
+import all CofinalClockedGuardCm
+import all CompactCandidateBitsCm
+import all CompactFinalCheckCm
+import all CofinalWideFirstCoreCm
+import all CompactCheckedEpilogueCm
 
 @[expose] public section
 

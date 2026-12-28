@@ -3,8 +3,6 @@ module
 
 public import NumericPrivatePaidTraceCm
 public import TenScreenArrayRateCm
-import all NumericPrivatePaidTraceCm
-import all TenScreenArrayRateCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenElliptic
-import all Wave3GPrivateTenElliptic
 
 @[expose] public section
 

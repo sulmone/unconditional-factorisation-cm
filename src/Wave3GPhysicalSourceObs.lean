@@ -4,9 +4,6 @@ module
 public import Wave3GSourceGuardTape
 public import Wave3GOneFieldHit
 public import Wave3GPhysicalFibreTape
-import all Wave3GSourceGuardTape
-import all Wave3GOneFieldHit
-import all Wave3GPhysicalFibreTape
 
 @[expose] public section
 

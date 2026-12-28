@@ -3,8 +3,6 @@ module
 
 public import CofinalPrivateScreenCaptureCm
 public import TenScreenVisitChargeCm
-import all CofinalPrivateScreenCaptureCm
-import all TenScreenVisitChargeCm
 
 @[expose] public section
 

@@ -25,8 +25,6 @@ module
 
 public import Wave3GMainRetimedNearSetup
 public import Wave3GMainRetimedPairDebts
-import all Wave3GMainRetimedNearSetup
-import all Wave3GMainRetimedPairDebts
 
 @[expose] public section
 

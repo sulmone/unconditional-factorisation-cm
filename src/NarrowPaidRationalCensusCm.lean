@@ -3,6 +3,7 @@ module
 
 public import NarrowRationalCallbackFareCm
 import all NarrowRationalCallbackFareCm
+import all NarrowCarrierRankWalkCm
 
 @[expose] public section
 

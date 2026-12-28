@@ -5,10 +5,6 @@ public import MainMarkedRationalCellsCm
 public import MainMarkedReferenceGrowthCm
 public import Wave3GMainFloorCloseCells
 public import Wave3GMainRoutedPoint
-import all MainMarkedRationalCellsCm
-import all MainMarkedReferenceGrowthCm
-import all Wave3GMainFloorCloseCells
-import all Wave3GMainRoutedPoint
 
 @[expose] public section
 

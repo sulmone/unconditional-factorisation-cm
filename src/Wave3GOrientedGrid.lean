@@ -2,7 +2,6 @@
 module
 
 public import Wave3GAncestorGridLaw
-import all Wave3GAncestorGridLaw
 
 @[expose] public section
 

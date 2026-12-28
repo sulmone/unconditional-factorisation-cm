@@ -5,14 +5,13 @@ public import NumericPrivateLocalWidthCm
 public import NumericPrivatePaidRateCm
 public import NumericPrivateClassRateCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivateLocalWidthCm
-import all NumericPrivatePaidRateCm
-import all NumericPrivateClassRateCm
 import all ScheduledPrivateTraceCm
 import all TenScreenLiveSlotCm
 import all TenScreenPrivateSlotCm
 import all TenScreenPrivateParityCm
 import all FullPrivateParityCm
+import all NumericPrivatePaidSlotCm
+import all NumericPrivatePaidTraceCm
 
 @[expose] public section
 
@@ -224,7 +223,7 @@ theorem local_small : Small Data.base (fun d =>
   have attachPaid : attachPrice d.accepted d.schedule ≤ 7*width d.schedule+6*width d.accepted+20 := by
     unfold attachPrice
     omega
-  dsimp only [NumericPrivatePaidTraceCm.localPrice,NumericPrivatePaidTraceCm.slotPrice,
+  rw [NumericPrivatePaidTraceCm.localPrice,NumericPrivatePaidTraceCm.slotPrice,
     NumericPrivatePaidSlotCm.price,NumericPrivatePaidSlotCm.Live.price]
   cases h : d.visit.response with
   | none =>

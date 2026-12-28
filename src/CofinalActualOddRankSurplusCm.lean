@@ -3,7 +3,6 @@ module
 
 public import CofinalActualOddColumnSupportCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalActualOddColumnSupportCm
 import all CofinalResidualColumnCountCm
 
 @[expose] public section

@@ -26,9 +26,6 @@ module
 public import Wave3GMainFloorNearSetup
 public import Wave3GMainFloorGaussian
 public import Wave3GMainRetimedPairDebts
-import all Wave3GMainFloorNearSetup
-import all Wave3GMainFloorGaussian
-import all Wave3GMainRetimedPairDebts
 
 @[expose] public section
 

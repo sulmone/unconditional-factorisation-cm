@@ -3,8 +3,6 @@ module
 
 public import WideErasureUseCm
 public import WideNarrowPeelGateCm
-import all WideErasureUseCm
-import all WideNarrowPeelGateCm
 
 public section
 
@@ -26,10 +24,10 @@ abbrev Port := WideQualifiedMaskCm.Port ⊕ WideNarrowPeelGateCm.Port
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (erasure : Store WideQualifiedMaskCm.Port Cell) (peel : Store WideNarrowPeelGateCm.Port Cell) :=
+@[expose] def bank (erasure : Store WideQualifiedMaskCm.Port Cell) (peel : Store WideNarrowPeelGateCm.Port Cell) :=
   Sum.elim erasure peel
 
-def latchSource : WideQualifiedMaskCm.Port := .inr (.inr (.inl .firstFailure))
+@[expose] def latchSource : WideQualifiedMaskCm.Port := .inr (.inr (.inl .firstFailure))
 
 private def save := Block.copy (.inl latchSource : Port) (.inr (.inr true)) (by nofun)
 

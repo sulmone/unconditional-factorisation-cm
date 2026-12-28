@@ -3,8 +3,6 @@ module
 
 public import PrivateBootArrayCm
 public import TreeNumericPortCm
-import all PrivateBootArrayCm
-import all TreeNumericPortCm
 
 public section
 
@@ -19,7 +17,7 @@ open PrivateBootArrayCm (Port)
 
 abbrev Tape := Port ⊕ Pair.Port
 
-def bank (array : Store Port Cell) (number : Store Pair.Port Cell) : Store Tape Cell :=
+@[expose] def bank (array : Store Port Cell) (number : Store Pair.Port Cell) : Store Tape Cell :=
   Sum.elim array number
 
 private def quota : Link Pair.Port Tape where
@@ -48,11 +46,11 @@ def block :=
   (((quota.subcall (TreeIO.body PrivateArrayQuotaMountCm.program)).seq (Block.clear (.inr .second))).seq
     (decode.subcall (TreeNumericPortCm.block true))).seq (arrayLink.subcall PrivateBootArrayCm.block)
 
-def start (boot : T) (q : Query) :=
+@[expose] def start (boot : T) (q : Query) :=
   bank (PrivateBootArrayCm.bank (TreeIO.tape boot) [] [] [] [])
     (TreeIO.state (PrivateArrayQuotaMountCm.input q) true)
 
-def finish (boot : T) (q : Query) :=
+@[expose] def finish (boot : T) (q : Query) :=
   bank (PrivateBootArrayCm.bank (TreeIO.tape boot) (Compact.bin (PrivateArrayQuotaMountCm.raw q)) [] []
     (PrivateBootArrayCm.framesFor boot (PrivateArrayQuotaMountCm.raw q)))
     (TreeIO.state (PrivateArrayQuotaMountCm.output q) false)

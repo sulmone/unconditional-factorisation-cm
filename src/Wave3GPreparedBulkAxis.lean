@@ -4,9 +4,6 @@ module
 public import Wave3GAncestorWindows
 public import Wave3GSignedParameters
 public import Wave3GConditionedPrice
-import all Wave3GAncestorWindows
-import all Wave3GSignedParameters
-import all Wave3GConditionedPrice
 
 @[expose] public section
 

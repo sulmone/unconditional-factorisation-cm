@@ -2,10 +2,15 @@
 module
 
 public import Wave3GConcreteGoldenOddNarrowBandBaseCm
-import all Wave3GConcreteGoldenOddNarrowBandBaseCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
-import all NarrowHistoryShellMountCm
+public import NarrowHistoryShellMountCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all CofinalOddNarrowRunCm
+import all NarrowOddCertificateCommitCm
+import all HistoryDemandEmitCm
 
 public section
 
@@ -78,7 +83,7 @@ attribute [local irreducible]
 
 /-- Build `List NarrowOddTargetRowsCm.Job` from `cs : List (Option Certificate)` when every
 certificate parent fits below `2 ^ w`. -/
-def mkDenseJobs (w : ℕ) : (cs : List (Option Certificate)) →
+@[expose] def mkDenseJobs (w : ℕ) : (cs : List (Option Certificate)) →
     (∀ c ∈ cs, NarrowOddTargetRowsCm.key c < 2 ^ w) → List NarrowOddTargetRowsCm.Job
   | [], _ => []
   | c :: rest, h =>

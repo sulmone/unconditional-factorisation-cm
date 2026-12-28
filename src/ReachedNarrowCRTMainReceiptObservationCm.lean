@@ -2,7 +2,6 @@
 module
 
 public import ReachedNarrowCRTMainTranscriptCm
-import all ReachedNarrowCRTMainTranscriptCm
 
 @[expose] public section
 

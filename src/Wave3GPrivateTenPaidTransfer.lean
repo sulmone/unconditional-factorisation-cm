@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPaidBook
-import all Wave3GPrivateTenPaidBook
 
 @[expose] public section
 

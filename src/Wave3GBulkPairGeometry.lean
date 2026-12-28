@@ -2,7 +2,6 @@
 module
 
 public import Wave3GBulkCoupled
-import all Wave3GBulkCoupled
 
 @[expose] public section
 

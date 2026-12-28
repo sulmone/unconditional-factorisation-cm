@@ -4,9 +4,6 @@ module
 public import CofinalTypedTerminalAtomCm
 public import CofinalNativeSparseWeightsCm
 public import WideDirectReturnedColumnsCm
-import all CofinalTypedTerminalAtomCm
-import all CofinalNativeSparseWeightsCm
-import all WideDirectReturnedColumnsCm
 
 @[expose] public section
 

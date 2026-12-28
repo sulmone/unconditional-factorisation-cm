@@ -3,8 +3,6 @@ module
 
 public import ExactAuxDegreeMountCm
 public import Wave3GExactAuxAlphabet
-import all ExactAuxDegreeMountCm
-import all Wave3GExactAuxAlphabet
 
 @[expose] public section
 

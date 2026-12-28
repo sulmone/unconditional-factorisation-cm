@@ -2,8 +2,6 @@ module
 
 public import BandArchiveBookSurveyCm
 public import PreparedPrefixSolverCm
-import all BandArchiveBookSurveyCm
-import all PreparedPrefixSolverCm
 
 public section
 
@@ -23,7 +21,7 @@ set_option maxHeartbeats 4600000
 
 abbrev Tape := (BandArchiveParityBatchCm.Tape ⊕ Pipeline.Stack) ⊕ Bool
 
-def bank (archive : Store BandArchiveParityBatchCm.Tape Cell) (trial : Store Pipeline.Stack Cell)
+@[expose] def bank (archive : Store BandArchiveParityBatchCm.Tape Cell) (trial : Store Pipeline.Stack Cell)
     (retained ledger : List Cell) : Store Tape Cell
   | .inl (.inl i) => archive i
   | .inl (.inr i) => trial i

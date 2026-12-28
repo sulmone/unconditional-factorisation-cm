@@ -4,8 +4,6 @@ module
 public import NarrowBandShellsCm
 public import NarrowHistoryBulkInputCm
 public import BitTapePrivateRawPair
-import all NarrowBandShellsCm
-import all NarrowHistoryBulkInputCm
 import all BitTapePrivateRawPair
 
 public section
@@ -29,15 +27,15 @@ abbrev Band := NarrowBandShellsCm.Tape
 abbrev Tape := Core ⊕ Band
 local instance : DecidableEq Tape := Classical.decEq _
 
-def fieldAt (p : FreshSetupEntryCm.Tape) : Band := .inl (.inl (.inl (.inl (.inl (.inl (.inl p))))))
+@[expose] def fieldAt (p : FreshSetupEntryCm.Tape) : Band := .inl (.inl (.inl (.inl (.inl (.inl (.inl p))))))
 
-def port : Band → Tape
+@[expose] def port : Band → Tape
   | .inl (.inl (.inl (.inl (.inl (.inl (.inl p))))))=>.inl (.inl (historySetup p))
   | .inl (.inr .output)=>.inl ordinaryAt
   | .inr .source=>.inl sourceAt
   | p=>.inr p
 
-def select := injection port (by
+@[expose] def select := injection port (by
   rintro (((((((a|b)|c)|d)|e)|f)|g)|h) (((((((i|j)|k)|l)|m)|n)|o)|p) eq
   all_goals try cases g
   all_goals try cases h
@@ -47,7 +45,7 @@ def select := injection port (by
     sourceAt,ordinaryAt,NarrowHistoryBulkInputCm.bulkAt] at eq ⊢
   all_goals exact eq)
 
-def access (i : History) : Prop := i=historyWindows ∨ ∃ p, i=historySetup p
+@[expose] def access (i : History) : Prop := i=historyWindows ∨ ∃ p, i=historySetup p
 
 theorem public_read (i : History) {p : Band} (seen : port p=.inl (.inl i)) : access i := by
   rcases p with (((((((a|b)|c)|d)|e)|f)|g)|h)
@@ -61,7 +59,7 @@ theorem public_read (i : History) {p : Band} (seen : port p=.inl (.inl i)) : acc
   · cases h <;> cases seen
 
 def planned := select.drawSub NarrowBandShellsCm.block
-def copyWindows := Block.copy (.inl (.inl historyWindows) : Tape)
+@[expose] def copyWindows := Block.copy (.inl (.inl historyWindows) : Tape)
   (port (.inl NarrowShellWindowQueueCm.windowsAt)) (by nofun)
 
 theorem reached {before after : Store Band Cell} {m done : Store Tape Cell}

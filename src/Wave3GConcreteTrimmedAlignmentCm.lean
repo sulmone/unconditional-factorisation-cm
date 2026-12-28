@@ -3,8 +3,6 @@ module
 
 public import ReachedNarrowCRTCappedAlignmentCm
 public import CofinalOversampleMainTrimCm
-import all ReachedNarrowCRTCappedAlignmentCm
-import all CofinalOversampleMainTrimCm
 
 @[expose] public section
 

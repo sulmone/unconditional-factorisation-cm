@@ -2,7 +2,6 @@
 module
 
 public import GroupedAuxFairCm
-import all GroupedAuxFairCm
 
 @[expose] public section
 

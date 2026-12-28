@@ -8,15 +8,18 @@ public import CofinalPrepareReceiptsCm
 public import CofinalClockedGuardCm
 public import BitTapeDrawSweep
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideFirstMainFactorMountCm
-import all CompactCandidateGuardBillCm
-import all CofinalOversampleNativeOpeningCm
-import all CofinalPrepareReceiptsCm
-import all CofinalClockedGuardCm
 import all BitTapeDrawSweep
+public import CompactCandidateGuardCm
 import all CompactCandidateGuardCm
+public import CofinalGuardedCandidateCm
 import all CofinalGuardedCandidateCm
+public import CofinalNativeCoreCm
 import all CofinalNativeCoreCm
+import all CofinalClockedGuardCm
+import all CompactCandidateBitsCm
+import all CompactCheckedEpilogueCm
+import all CompactFinalCheckCm
+import all ScheduledPrivateDivisorReturnCm
 
 public section
 
@@ -38,16 +41,16 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 9600000
 set_option synthInstance.maxSize 178000
 
-def afterMain (narrow trim : Draw.Block Tape) :=
+@[expose] def afterMain (narrow trim : Draw.Block Tape) :=
   (receipt.subcall CofinalMainReceiptMountCm.block).draw.seq
     (CofinalWideFirstMainFactorMountCm.block
       ((trim.seq CofinalPrepareReceiptsCm.block.draw).seq (CofinalWideFirstMixedCm.body narrow)))
 
 def rest (narrow trim : Draw.Block Tape) := Draw.Block.choose canContinue (afterMain narrow trim) idle
 @[expose] def beforeSweep (narrow trim : Draw.Block Tape) := CofinalOversampleNativeOpeningCm.scheduled.seq (rest narrow trim)
-def inside (narrow trim : Draw.Block Tape) := (beforeSweep narrow trim).seq (Sweep.program keepPublic).draw
-def candidate (narrow trim : Draw.Block Tape) := BitTape.Private.hide (inside narrow trim)
-def checked (narrow trim : Draw.Block Tape) := CofinalClockedGuardCm.checked (candidate narrow trim)
+@[expose] def inside (narrow trim : Draw.Block Tape) := (beforeSweep narrow trim).seq (Sweep.program keepPublic).draw
+@[expose] def candidate (narrow trim : Draw.Block Tape) := BitTape.Private.hide (inside narrow trim)
+@[expose] def checked (narrow trim : Draw.Block Tape) := CofinalClockedGuardCm.checked (candidate narrow trim)
 
 def candidateCut (narrow trim : Draw.Block Tape) (start : Store Compact.Stack Cell)
     (out : Store PlannedPrivateEntryCm.Tape Cell) : Cut (candidate narrow trim) :=

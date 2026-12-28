@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainFloorRationalGates
 public import Wave3GMainFloorParams
-import all Wave3GMainFloorRationalGates
-import all Wave3GMainFloorParams
 
 @[expose] public section
 

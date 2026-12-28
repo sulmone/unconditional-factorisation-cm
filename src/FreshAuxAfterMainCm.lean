@@ -3,7 +3,6 @@ module
 
 public import PrivateThenSetupCm
 public import CofinalFreshAuxCm
-import all PrivateThenSetupCm
 import all CofinalFreshAuxCm
 
 public section
@@ -23,19 +22,19 @@ abbrev Main := PrivateThenSetupCm.Tape
 abbrev Aux := CofinalFreshAuxCm.Tape
 abbrev Tape := Main ⊕ Aux
 
-def saved : Main := PrivateThenSetupCm.setupPort (.inr (.inl ()))
-def original (i : Compact.Stack) : Main := PrivateThenSetupCm.setupPort (.inl (.inl (.inl i)))
-def auxSaved : Aux := .inl (.inl (.inl AuxiliaryFromPlanCm.Port.saved))
-def auxPublic (i : Compact.Stack) : Aux := .inr (.inl (.inl (.inl i)))
+@[expose] def saved : Main := PrivateThenSetupCm.setupPort (.inr (.inl ()))
+@[expose] def original (i : Compact.Stack) : Main := PrivateThenSetupCm.setupPort (.inl (.inl (.inl i)))
+@[expose] def auxSaved : Aux := .inl (.inl (.inl AuxiliaryFromPlanCm.Port.saved))
+@[expose] def auxPublic (i : Compact.Stack) : Aux := .inr (.inl (.inl (.inl i)))
 
-def entryPort : Aux → Tape
+@[expose] def entryPort : Aux → Tape
   | .inl (.inl (.inl AuxiliaryFromPlanCm.Port.saved)) => .inl saved
   | .inr (.inl (.inl (.inl .x))) => .inl (original .x)
   | .inr (.inl (.inl (.inl .j))) => .inl (original .j)
   | .inr (.inl (.inl (.inl .f))) => .inl (original .f)
   | i => .inr i
 
-def restore : Tape → Option Aux
+@[expose] def restore : Tape → Option Aux
   | .inl (.inr (.inr (.inl ()))) => some auxSaved
   | .inl (.inl (.inl (.inr .x))) => some (auxPublic .x)
   | .inl (.inl (.inl (.inr .j))) => some (auxPublic .j)
@@ -63,9 +62,9 @@ private theorem entry_inj : Function.Injective entryPort := by
 def aux := injection entryPort entry_inj
 private def main := injection (J := Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
 
-def bank (m : Store Main Cell) : Store Tape Cell := Sum.elim m (fun _ => [])
+@[expose] def bank (m : Store Main Cell) : Store Tape Cell := Sum.elim m (fun _ => [])
 
-def admitted (view : View Tape Cell) : Bool :=
+@[expose] def admitted (view : View Tape Cell) : Bool :=
   (view (.inl saved)).isSome && (view (.inl (original .f))).isSome &&
     !(view (.inl (original .flag)) == some (.bit true))
 

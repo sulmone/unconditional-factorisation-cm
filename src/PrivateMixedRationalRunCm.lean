@@ -4,9 +4,13 @@ module
 public import PrivateMixedRationalViewCm
 public import ReachedRationalPortCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedRationalViewCm
-import all ReachedRationalPortCm
+public import ReachedSignedEvaluatorCm
+import all LedgerSelectedRowsCm
 import all ReachedSignedEvaluatorCm
+import all ReachedSignedViewRowCm
+import all PrivateRadixCompletionCm
+import all CappedPrivateFirstBandCm
+import all MainTerminalSurveyFormatCm
 
 public section
 
@@ -33,13 +37,13 @@ abbrev Tape := View ⊕ Evaluate
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (reached : Store View Cell) (evaluated : Store Evaluate Cell) : Store Tape Cell :=
+@[expose] def bank (reached : Store View Cell) (evaluated : Store Evaluate Cell) : Store Tape Cell :=
   Sum.elim reached evaluated
 
 private def dataAt : Evaluate := .inl (some .data)
-def answerAt : Tape := .inr (.inl (some .answer))
-def statusAt : Tape := .inr (.inl (some .status))
-def resultAt : Tape := .inr (.inr (.inl .x))
+@[expose] def answerAt : Tape := .inr (.inl (some .answer))
+@[expose] def statusAt : Tape := .inr (.inl (some .status))
+@[expose] def resultAt : Tape := .inr (.inr (.inl .x))
 
 private def link : Link Evaluate Tape where
   toSlot

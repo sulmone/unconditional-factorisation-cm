@@ -4,7 +4,6 @@ module
 public import Wave3GMainRoute10Scales
 public import Wave3GMainRoutedSpectrum
 import all Wave3GMainRoute10Scales
-import all Wave3GMainRoutedSpectrum
 import all MainRoutedSchedule
 
 @[expose] public section

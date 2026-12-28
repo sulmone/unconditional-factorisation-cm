@@ -5,7 +5,7 @@ public import EnumeratedFreshNumericCm
 public import ExactAuxDegreeMountCm
 public import Batteries.Tactic.OpenPrivate
 import all EnumeratedFreshNumericCm
-import all ExactAuxDegreeMountCm
+public import FreshSetupBootCm
 import all FreshSetupBootCm
 
 public section

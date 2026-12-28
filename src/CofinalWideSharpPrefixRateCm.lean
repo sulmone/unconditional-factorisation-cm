@@ -4,9 +4,6 @@ module
 public import CofinalWideResidentGeometryCm
 public import CofinalWideDemandMeasureCm
 public import CofinalWideNativePrefixRateCm
-import all CofinalWideResidentGeometryCm
-import all CofinalWideDemandMeasureCm
-import all CofinalWideNativePrefixRateCm
 
 @[expose] public section
 

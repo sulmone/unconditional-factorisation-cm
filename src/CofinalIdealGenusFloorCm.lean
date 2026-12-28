@@ -3,8 +3,6 @@ module
 
 public import CofinalIdealWinningFloorCm
 public import Wave3GPrivateTenReachedArray64
-import all CofinalIdealWinningFloorCm
-import all Wave3GPrivateTenReachedArray64
 
 @[expose] public section
 

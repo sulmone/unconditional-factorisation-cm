@@ -6,11 +6,9 @@ public import CofinalClockedTransportCm
 public import CofinalScheduledWorkCm
 public import CompactCandidateGuardBillCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalClockedGuardCm
-import all CofinalClockedTransportCm
-import all CofinalScheduledWorkCm
-import all CompactCandidateGuardBillCm
 import all CompactCheckedEpilogueCm
+import all CofinalClockedGuardCm
+import all CompactCandidateGuardCm
 
 @[expose] public section
 

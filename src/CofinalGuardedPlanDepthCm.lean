@@ -4,9 +4,6 @@ module
 public import CofinalGuardedIdealFloorCm
 public import CofinalIdealPrivatePrefixCm
 public import CofinalPublicWinningTailCm
-import all CofinalGuardedIdealFloorCm
-import all CofinalIdealPrivatePrefixCm
-import all CofinalPublicWinningTailCm
 
 @[expose] public section
 

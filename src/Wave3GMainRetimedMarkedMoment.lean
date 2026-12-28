@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedMarkMass
-import all Wave3GMainRetimedMarkMass
 
 @[expose] public section
 

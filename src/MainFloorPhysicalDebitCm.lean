@@ -2,8 +2,6 @@ module
 
 public import RetimedMainFloorExactLane3Cm
 public import MainStreamedDebitCm
-import all RetimedMainFloorExactLane3Cm
-import all MainStreamedDebitCm
 
 @[expose] public section
 

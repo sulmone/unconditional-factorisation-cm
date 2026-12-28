@@ -3,8 +3,6 @@ module
 
 public import GroupedAuxFairCm
 public import GroupedAuxPoolCm
-import all GroupedAuxFairCm
-import all GroupedAuxPoolCm
 
 @[expose] public section
 

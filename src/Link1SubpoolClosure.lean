@@ -3,7 +3,6 @@ module
 
 public import Link1AcceptedClosure
 public import PhysicalAcceptedMoments
-import all Link1AcceptedClosure
 import all PhysicalAcceptedMoments
 
 @[expose] public section

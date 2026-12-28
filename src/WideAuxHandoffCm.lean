@@ -3,8 +3,6 @@ module
 public import WideAuxNumericScheduleCm
 public import WideNarrowAlphabetCm
 public import Batteries.Tactic.OpenPrivate
-import all WideAuxNumericScheduleCm
-import all WideNarrowAlphabetCm
 import all BitAuxiliaryNumberSchedule
 
 @[expose] public section

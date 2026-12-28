@@ -5,9 +5,6 @@ public import NumericPrivatePaidEntryCm
 public import NumericPrivatePaidAcquisitionCm
 public import NumericPrivatePaidFactorCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivatePaidEntryCm
-import all NumericPrivatePaidAcquisitionCm
-import all NumericPrivatePaidFactorCm
 import all PrivateAcquisitionCm
 
 @[expose] public section

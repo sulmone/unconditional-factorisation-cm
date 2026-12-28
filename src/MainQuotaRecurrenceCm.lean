@@ -1,7 +1,6 @@
 module
 
 public import MainRecursiveFareCm
-import all MainRecursiveFareCm
 
 @[expose] public section
 

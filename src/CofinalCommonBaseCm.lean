@@ -2,7 +2,6 @@
 module
 
 public import FixedCofinalParametersCm
-import all FixedCofinalParametersCm
 
 @[expose] public section
 

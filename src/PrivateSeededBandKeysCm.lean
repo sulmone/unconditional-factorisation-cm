@@ -5,7 +5,7 @@ public import PrivateSeededRuntimeBandCm
 public import CompletedBandKeyQueueCm
 public import Batteries.Tactic.OpenPrivate
 import all PrivateSeededRuntimeBandCm
-import all CompletedBandKeyQueueCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
 
 public section
@@ -36,7 +36,7 @@ abbrev Seed := CappedPrivateFirstBandCm.Port
 abbrev Base := PrivateSeededRuntimeBandCm.Port
 abbrev Port := Base ⊕ Unit
 
-def bank (base : Store Base Cell) (successKeys : List Cell) : Store Port Cell :=
+@[expose] def bank (base : Store Base Cell) (successKeys : List Cell) : Store Port Cell :=
   Sum.elim base (fun _ => successKeys)
 
 private def baseLink : Link Base Port where
@@ -77,7 +77,7 @@ private def active (c : Store AnchorBandBody.Tape Cell) (s : Store FreshSetupEnt
     (CorrectedLedgerNextBandCm.bank (CorrectedBandTargetQueueCm.input s is [] []) next [])
     (schedule js) [.mark] hist prov
 
-def firstFee {N : ℕ} (j : Job) (xs : List (Record N)) (rows : List Public) (charged : ℕ) :=
+@[expose] def firstFee {N : ℕ} (j : Job) (xs : List (Record N)) (rows : List Public) (charged : ℕ) :=
   let rs := seeds j xs
   let w := AnchorBandBody.codeWidth rs
   readFee j + 1 + PrivateSeededRuntimeBandCm.issueFee j xs + 1 + BandDemandTargetMountCm.price j.band rs + 1 +

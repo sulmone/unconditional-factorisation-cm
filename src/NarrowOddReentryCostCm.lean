@@ -3,7 +3,7 @@ module
 
 public import NarrowOddHistoryTwoPassCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddHistoryTwoPassCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
 
 @[expose] public section

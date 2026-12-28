@@ -1,7 +1,6 @@
 module
 
 public import RelaxedTerminalParityCm
-import all RelaxedTerminalParityCm
 
 @[expose] public section
 

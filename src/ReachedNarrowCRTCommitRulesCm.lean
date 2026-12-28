@@ -5,10 +5,6 @@ public import ReachedNarrowPairRuleFramesCm
 public import NarrowTargetBandCommitCm
 public import NarrowBandTargetDenseMountCm
 public import NarrowBandCommitQueueCm
-import all ReachedNarrowPairRuleFramesCm
-import all NarrowTargetBandCommitCm
-import all NarrowBandTargetDenseMountCm
-import all NarrowBandCommitQueueCm
 
 @[expose] public section
 

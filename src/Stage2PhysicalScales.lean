@@ -6,7 +6,6 @@ public import PhysicalAuxiliaryLatticeTail
 public import PhysicalAuxiliaryBaseCenter
 public import FifthOwnProxyLaw
 public import AuxiliaryFiniteTransfer
-import all Stage2RelaxedCarrier
 import all PhysicalAuxiliaryLatticeTail
 import all PhysicalAuxiliaryBaseCenter
 import all FifthOwnProxyLaw

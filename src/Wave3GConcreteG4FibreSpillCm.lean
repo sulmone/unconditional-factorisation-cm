@@ -4,9 +4,6 @@ module
 public import Wave3GFloorReductionCm
 public import ReachedNarrowCRTPrivatePrefixCm
 public import CofinalPrivateOversampleAdmissionCm
-import all Wave3GFloorReductionCm
-import all ReachedNarrowCRTPrivatePrefixCm
-import all CofinalPrivateOversampleAdmissionCm
 
 @[expose] public section
 

@@ -2,8 +2,6 @@ module
 
 public import BatchScheduleCm
 public import DriverOfStagesCm
-import all BatchScheduleCm
-import all DriverOfStagesCm
 
 @[expose] public section
 

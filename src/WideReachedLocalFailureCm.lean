@@ -2,7 +2,6 @@
 module
 
 public import WideReachedQuotaGeometryCm
-import all WideReachedQuotaGeometryCm
 
 @[expose] public section
 

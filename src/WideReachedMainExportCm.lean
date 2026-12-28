@@ -32,10 +32,10 @@ local instance : DecidableEq Port := Classical.decEq _
 
 def block (N : ℕ) := runQueue.seq ((copyReplies.seq (runExport N)).draw)
 
-def exportFee {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
+@[expose] def exportFee {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
   3*(batch Item.raw xs).length+4+1+WideReachedQueueExportCm.fee xs B
 
-def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
+@[expose] def cap {N : ℕ} (c : Mount N) (W algCost occurrence ordinal lo hi firstLo firstHi B K : ℕ)
     (main : List (Record N)) :=
   let ps := WideMainDemandCm.primes lo hi main
   let adr := (WideMainDemandCm.info lo hi main).u

@@ -4,9 +4,12 @@ module
 public import CofinalOversampleProductionObservedCm
 public import Wave3GConcreteG1OpeningCm
 public import NumericPrivateOversampleEntryCm
-import all CofinalOversampleProductionObservedCm
-import all Wave3GConcreteG1OpeningCm
 import all NumericPrivateOversampleEntryCm
+import all CappedPrivateFirstBandCm
+import all CofinalCappedSuccessfulMainCm
+import all CompactSourceTemplateCm
+import all PrivateRadixCompletionCm
+import all TenScreenScheduledSlotCm
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ module
 public import CofinalWideFirstErasureRelativeCm
 public import WideReachedOriginalTapeCm
 public import FreshAuxReachedLawCm
-import all CofinalWideFirstErasureRelativeCm
-import all WideReachedOriginalTapeCm
-import all FreshAuxReachedLawCm
 
 @[expose] public section
 

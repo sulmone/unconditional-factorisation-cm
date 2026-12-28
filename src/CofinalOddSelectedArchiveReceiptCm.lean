@@ -4,9 +4,9 @@ module
 public import CofinalOddIndexedColumnRunCm
 public import NarrowOddActualSourceCoverageCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalOddIndexedColumnRunCm
-import all NarrowOddActualSourceCoverageCm
 import all NarrowOddBulkDictionaryCm
+import all NarrowOddCertificateCommitCm
+import all NarrowOddHitSelectCm
 
 @[expose] public section
 

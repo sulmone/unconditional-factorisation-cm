@@ -5,8 +5,6 @@ public import WideRelaxedAuxSourceCm
 public import WideNarrowReceiptCm
 public import HistoryDemandClosureCm
 public import Batteries.Tactic.OpenPrivate
-import all WideRelaxedAuxSourceCm
-import all WideNarrowReceiptCm
 import all HistoryDemandClosureCm
 
 @[expose] public section

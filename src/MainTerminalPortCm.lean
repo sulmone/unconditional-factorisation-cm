@@ -4,9 +4,6 @@ module
 public import TerminalRelaxedTrialCm
 public import MainTerminalMountCm
 public import Wave3GMainTerminalTrial
-import all TerminalRelaxedTrialCm
-import all MainTerminalMountCm
-import all Wave3GMainTerminalTrial
 
 @[expose] public section
 

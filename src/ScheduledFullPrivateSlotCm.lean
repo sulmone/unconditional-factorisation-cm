@@ -3,13 +3,18 @@ module
 public import FullPrivateParityCm
 public import ScheduledPrivateFactorCm
 public import Batteries.Tactic.OpenPrivate
+public import TenScreenLiveSlotCm
+import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
+import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
+import all ChronologicalPrivateSlotCm
+public import ScheduledChronologicalPrivateCm
+import all ScheduledChronologicalPrivateCm
+public import TenScreenScheduledSlotCm
+import all TenScreenScheduledSlotCm
 import all FullPrivateParityCm
 import all ScheduledPrivateFactorCm
-import all TenScreenLiveSlotCm
-import all TenScreenLiveParityCm
-import all ChronologicalPrivateSlotCm
-import all ScheduledChronologicalPrivateCm
-import all TenScreenScheduledSlotCm
 
 public section
 
@@ -31,7 +36,7 @@ set_option maxHeartbeats 700000
 
 variable {N k : ℕ}
 
-def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) :=
+@[expose] def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) :=
   FullPrivateParityCm.augmented (TenScreenLiveParityCm.row r s)
 
 theorem scalar (r : PrivateChronological.Row N) (s : State r.endpoint.a) (ctx : T) :
@@ -177,7 +182,7 @@ private def appendIfKept := Draw.Block.choose retained appended halt
 
 def block := (slotLink.drawSub Live.block).seq appendIfKept
 
-def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
+@[expose] def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
     (r : PrivateChronological.Row N) (response : Option (State r.endpoint.a)) : Store Tape Cell :=
   response.elim (output windows .nil false rs) (fun s => committed windows (rs ++ [row r s]))
 

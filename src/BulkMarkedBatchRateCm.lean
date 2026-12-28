@@ -4,9 +4,9 @@ module
 public import BulkMarkedBatchJoinCm
 public import BitTapeLookupPrice
 public import BitYBackendRate
-import all BulkMarkedBatchJoinCm
 import all BitTapeLookupPrice
 import all BitYBackendRate
+import all BulkMarkedReportBatchCm
 
 @[expose] public section
 

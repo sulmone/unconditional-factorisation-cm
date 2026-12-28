@@ -3,8 +3,6 @@ module
 
 public import FreshAuxReachedLawCm
 public import Wave3GSourceGuardPrice
-import all FreshAuxReachedLawCm
-import all Wave3GSourceGuardPrice
 
 @[expose] public section
 

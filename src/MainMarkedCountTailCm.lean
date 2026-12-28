@@ -4,9 +4,7 @@ module
 public import MainMarkedOrdinaryCountCm
 public import MainFibreConditionalTail
 public import Wave3GMainTerminalTape
-import all MainMarkedOrdinaryCountCm
 import all MainFibreConditionalTail
-import all Wave3GMainTerminalTape
 
 @[expose] public section
 

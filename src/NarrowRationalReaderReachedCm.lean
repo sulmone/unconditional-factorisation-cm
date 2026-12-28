@@ -3,8 +3,6 @@ module
 
 public import NarrowPaidRationalCensusCm
 public import NarrowReportMissCm
-import all NarrowPaidRationalCensusCm
-import all NarrowReportMissCm
 
 @[expose] public section
 

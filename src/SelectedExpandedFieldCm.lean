@@ -5,8 +5,6 @@ public import ExpandedSignedFieldPacketCm
 public import SelectedItineraryRootsCm
 public import Wave3GCRTRecoveryResidency
 public import Batteries.Tactic.OpenPrivate
-import all ExpandedSignedFieldPacketCm
-import all SelectedItineraryRootsCm
 import all Wave3GCRTRecoveryResidency
 import all SelectedDenominatorCm
 

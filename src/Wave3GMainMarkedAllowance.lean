@@ -24,7 +24,6 @@ SOFTWARE.
 module
 
 public import Wave3GMainPooledCells
-import all Wave3GMainPooledCells
 import all MainRoutedPoolPrices
 
 @[expose] public section

@@ -2,7 +2,6 @@
 module
 
 public import WideDirectScheduleRateCm
-import all WideDirectScheduleRateCm
 
 @[expose] public section
 

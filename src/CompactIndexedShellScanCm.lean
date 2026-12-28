@@ -4,8 +4,7 @@ module
 public import CompactIndexedSourceScanCm
 public import BandShellBulkRoundCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactIndexedSourceScanCm
-import all BandShellBulkRoundCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
 
 public section
@@ -39,11 +38,11 @@ private def idle := Order.Control.one (fun (_ : View Tape Cell) _ => .stay)
 private def trim : T := .pair (.branch T.arg.fst
     (.literal (.pair .nil (.bit false))) (.mk T.arg (.literal (.bit false)))) .nil
 
-def received : T → Bool
+@[expose] def received : T → Bool
   | .pair (.pair _ _) _ => true
   | _ => false
 
-def payload (out : T) : List Cell := if received out then tape out else []
+@[expose] def payload (out : T) : List Cell := if received out then tape out else []
 
 private theorem trim_call (out : T) :
     Call trim out (.pair (if received out then out else .nil) (.bit false)) 10 := by

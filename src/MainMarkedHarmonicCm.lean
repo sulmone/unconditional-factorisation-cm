@@ -3,7 +3,6 @@ module
 
 public import MainMarkedOctavePricedCm
 public import Mathlib.NumberTheory.Harmonic.Bounds
-import all MainMarkedOctavePricedCm
 
 @[expose] public section
 

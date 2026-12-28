@@ -5,10 +5,6 @@ public import MainMarkedOrdinaryCenterCm
 public import MainMarkedFarPairCm
 public import MainMarkedNearPairCm
 public import MainMarkedProxyPointCm
-import all MainMarkedOrdinaryCenterCm
-import all MainMarkedFarPairCm
-import all MainMarkedNearPairCm
-import all MainMarkedProxyPointCm
 
 @[expose] public section
 

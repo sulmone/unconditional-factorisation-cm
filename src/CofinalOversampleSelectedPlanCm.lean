@@ -2,7 +2,8 @@
 module
 
 public import CofinalSplitPrivateColumnPlanCm
-import all CofinalSplitPrivateColumnPlanCm
+import all RationalBandSpecsCm
+import all CofinalExecutablePlanCm
 
 @[expose] public section
 

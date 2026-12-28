@@ -5,8 +5,6 @@ public import MainRoutedRational
 public import Wave3GMainPooledCells
 public import Wave3GMainMarkedAllowance
 import all MainRoutedRational
-import all Wave3GMainPooledCells
-import all Wave3GMainMarkedAllowance
 
 @[expose] public section
 

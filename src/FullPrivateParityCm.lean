@@ -3,8 +3,6 @@ module
 
 public import TenScreenPrivateParityCm
 public import ReachedSignedEvaluatorCm
-import all TenScreenPrivateParityCm
-import all ReachedSignedEvaluatorCm
 
 public section
 
@@ -79,7 +77,7 @@ theorem prepared : Fast (fun r => result (augmented r)) room
     (fun r => ReachedSignedEvaluatorCm.tree (.signed (entries r))) :=
   (Fast.const (.bit false)).pair ((Fast.const (.bit false)).pair packed)
 
-def extractor : T := .pair (.mk (BitYSeed.body prepared) (.literal (.bit true))) .nil
+@[expose] def extractor : T := .pair (.mk (BitYSeed.body prepared) (.literal (.bit true))) .nil
 
 theorem signed (r : PrivateRow) :
     (TreeIO.body extractor).Exec (TreeIO.state (result (augmented r)) true)

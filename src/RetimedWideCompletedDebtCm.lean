@@ -3,7 +3,6 @@ module
 
 public import RetimedWideRootTransferCm
 public import AuxiliaryCompletedLaw
-import all RetimedWideRootTransferCm
 import all AuxiliaryCompletedLaw
 
 @[expose] public section

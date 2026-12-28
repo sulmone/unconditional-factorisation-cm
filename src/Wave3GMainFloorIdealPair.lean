@@ -27,10 +27,6 @@ public import Wave3GMainFloorPreparedCells
 public import Wave3GMainFloorGaussian
 public import Wave3GMainRetimedPairDebts
 public import Wave3GMainRetimedAxisShape
-import all Wave3GMainFloorPreparedCells
-import all Wave3GMainFloorGaussian
-import all Wave3GMainRetimedPairDebts
-import all Wave3GMainRetimedAxisShape
 import all OriginalMainPhysicalVolume
 
 @[expose] public section

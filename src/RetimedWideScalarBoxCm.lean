@@ -3,8 +3,6 @@ module
 
 public import RetimedWideScalarScalesCm
 public import Stage2PhysicalScales
-import all RetimedWideScalarScalesCm
-import all Stage2PhysicalScales
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import NarrowBandTargetDenseMountCm
 public import BitTapeZeroBits
-import all NarrowBandTargetDenseMountCm
 import all BitTapeZeroBits
 
 public section
@@ -24,13 +23,13 @@ inductive Port where
   | requests | source | scratch | reversed | output
   deriving DecidableEq
 
-instance : Fintype Port := ⟨{.requests,.source,.scratch,.reversed,.output},by intro i; cases i <;> decide⟩
+@[expose] instance : Fintype Port := ⟨{.requests,.source,.scratch,.reversed,.output},by intro i; cases i <;> decide⟩
 
 private inductive PC
   | key | sep | body (carry : Bool) | turn | close | done
   deriving DecidableEq, Fintype
 
-def bank (requests source scratch reversed output : List Cell) : Store Port Cell
+@[expose] def bank (requests source scratch reversed output : List Cell) : Store Port Cell
   | .requests=>requests
   | .source=>source
   | .scratch=>scratch
@@ -153,11 +152,11 @@ private def flush := injection (fun b : Bool=>if b then Port.output else Port.re
 
 def block := (copy.seq scan).seq (flush.subcall PrivateRowChronologyCm.flush)
 
-def start (w : ℕ) (targets : List ℕ) := bank (Lookup.requests w targets.zipIdx) [] [] [] []
-def done (w : ℕ) (targets : List ℕ) :=
+@[expose] def start (w : ℕ) (targets : List ℕ) := bank (Lookup.requests w targets.zipIdx) [] [] [] []
+@[expose] def done (w : ℕ) (targets : List ℕ) :=
   bank (Lookup.requests w targets.zipIdx) [] [] [] (NarrowBandTargetDenseMountCm.targetFences w targets)
 
-def price (w : ℕ) (targets : List ℕ) :=
+@[expose] def price (w : ℕ) (targets : List ℕ) :=
   3*(Lookup.requests w targets.zipIdx).length+4+1+(targets.length*(3*w+5)+1)+1+
     (NarrowBandTargetDenseMountCm.targetFences w targets).length+1
 

@@ -2,7 +2,7 @@
 module
 
 public import NarrowOddSourceNeedCm
-import all NarrowOddSourceNeedCm
+import all NarrowOddHitSelectCm
 
 @[expose] public section
 

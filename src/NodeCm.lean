@@ -2,7 +2,6 @@ module
 
 public import PanelCmCost
 public import BitTapeNodeCost
-import all PanelCmCost
 import all BitTapeNodeCost
 
 @[expose] public section

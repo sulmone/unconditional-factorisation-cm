@@ -3,8 +3,6 @@ module
 
 public import Wave3GPhysicalBadSite
 public import Wave3GProjectedSingleLaw
-import all Wave3GPhysicalBadSite
-import all Wave3GProjectedSingleLaw
 import all Wave3GAncestorBadBudget
 
 @[expose] public section

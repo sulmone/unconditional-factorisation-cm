@@ -5,10 +5,6 @@ public import CofinalMainTotalSampleSettingCm
 public import CofinalMainCappedPrefixDebitCm
 public import CofinalOversampleMainTrimCm
 public import MainHybridFairReaderCm
-import all CofinalMainTotalSampleSettingCm
-import all CofinalMainCappedPrefixDebitCm
-import all CofinalOversampleMainTrimCm
-import all MainHybridFairReaderCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import NarrowGroupedStripRationalSoundCm
-import all NarrowGroupedStripRationalSoundCm
 
 @[expose] public section
 

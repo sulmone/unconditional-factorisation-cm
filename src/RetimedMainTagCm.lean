@@ -2,8 +2,6 @@ module
 
 public import RetimedMainRootCm
 public import TenScreenNumericCm
-import all RetimedMainRootCm
-import all TenScreenNumericCm
 
 @[expose] public section
 

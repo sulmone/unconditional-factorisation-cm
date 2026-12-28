@@ -4,8 +4,6 @@ module
 public import CompactCandidateBitsCm
 public import CompactFinalCheckCm
 public import BitTapePrivateRawPair
-import all CompactCandidateBitsCm
-import all CompactFinalCheckCm
 import all BitTapePrivateRawPair
 
 public section
@@ -24,8 +22,8 @@ set_option maxHeartbeats 5900000
 abbrev Tape := Compact.Stack ⊕ Unit
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (s : Store Compact.Stack Cell) (original : List Cell) : Store Tape Cell := Sum.elim s (fun _=>original)
-def modulus (s : Store Compact.Stack Cell) (saved : List Cell) : Store Compact.Stack Cell
+@[expose] def bank (s : Store Compact.Stack Cell) (original : List Cell) : Store Tape Cell := Sum.elim s (fun _=>original)
+@[expose] def modulus (s : Store Compact.Stack Cell) (saved : List Cell) : Store Compact.Stack Cell
   | .x=>saved
   | i=>s i
 

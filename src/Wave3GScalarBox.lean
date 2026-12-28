@@ -3,8 +3,6 @@ module
 
 public import Wave3GPairRates
 public import Stage2PhysicalScales
-import all Wave3GPairRates
-import all Stage2PhysicalScales
 
 @[expose] public section
 

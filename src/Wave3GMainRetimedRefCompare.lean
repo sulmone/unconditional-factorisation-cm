@@ -25,7 +25,6 @@ module
 
 public import Wave3GMainRetimedAxisBounds
 public import MainOuterReferences
-import all Wave3GMainRetimedAxisBounds
 import all MainOuterReferences
 
 @[expose] public section

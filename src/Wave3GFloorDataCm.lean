@@ -2,7 +2,6 @@
 module
 
 public import Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
-import all Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
 
 @[expose] public section
 

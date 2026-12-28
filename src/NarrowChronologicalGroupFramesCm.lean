@@ -4,9 +4,9 @@ module
 public import NarrowOrderedGroupReaderCm
 public import NarrowGroupedPassCm
 public import BitTapeGenusWord
-import all NarrowOrderedGroupReaderCm
-import all NarrowGroupedPassCm
 import all BitTapeGenusWord
+import all NarrowGroupFramesCm
+import all NarrowGroupedPassCm
 
 @[expose] public section
 

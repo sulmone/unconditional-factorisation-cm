@@ -4,9 +4,6 @@ module
 public import Wave3GMainRoutedWidth
 public import Wave3GMainNoiseLimit
 public import Wave3GMainRetimedProgression
-import all Wave3GMainRoutedWidth
-import all Wave3GMainNoiseLimit
-import all Wave3GMainRetimedProgression
 import all Wave3GTerminalLaw
 
 @[expose] public section

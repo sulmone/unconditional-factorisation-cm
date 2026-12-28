@@ -4,7 +4,6 @@ module
 public import Wave3GAncestorPlaneLaw
 public import PhysicalAuxiliaryLatticeTail
 public import OriginalPhysicalSetupPool
-import all Wave3GAncestorPlaneLaw
 import all PhysicalAuxiliaryLatticeTail
 import all OriginalPhysicalSetupPool
 

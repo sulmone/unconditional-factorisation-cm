@@ -5,9 +5,6 @@ public import Wave3GConcreteGoldenOddNarrowLossCm
 public import Wave3GConcreteGoldenOddNarrowBandExecCm
 public import Wave3GConcreteGoldenPhysReadersCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenOddNarrowLossCm
-import all Wave3GConcreteGoldenOddNarrowBandExecCm
-import all Wave3GConcreteGoldenPhysReadersCm
 
 @[expose] public section
 

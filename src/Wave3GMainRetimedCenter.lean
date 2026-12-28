@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedSite
-import all Wave3GMainRetimedSite
 
 @[expose] public section
 

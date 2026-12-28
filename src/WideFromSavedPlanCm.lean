@@ -5,7 +5,6 @@ public import AuxiliaryFromPlanCm
 public import CofinalWideNumericCm
 public import Batteries.Tactic.OpenPrivate
 import all AuxiliaryFromPlanCm
-import all CofinalWideNumericCm
 
 public section
 
@@ -27,9 +26,9 @@ def block := ((decodeWith CofinalWideNumericCm.program).seq
     (geometry.subcall (ResidentTreeProjectionCm.block [false]))).seq
   (probe.subcall (ResidentTreeProjectionCm.block [true]))
 
-def start (q : Query) := bank (tape (CofinalWideNumericCm.input q)) [] [] [] [] empty
+@[expose] def start (q : Query) := bank (tape (CofinalWideNumericCm.input q)) [] [] [] [] empty
 
-def finished (q : Query) :=
+@[expose] def finished (q : Query) :=
   let out := CofinalWideNumericCm.output q
   bank (tape (CofinalWideNumericCm.input q)) (tape out) (tape out.left) [] (tape out.right) empty
 

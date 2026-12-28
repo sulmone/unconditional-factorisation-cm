@@ -3,8 +3,9 @@ module
 
 public import AfterNumericSetupCm
 public import Batteries.Tactic.OpenPrivate
-import all AfterNumericSetupCm
 import all FreshSetupEntryCm
+import all AfterNumericSetupCm
+import all FreshSetupPacketCm
 
 @[expose] public section
 

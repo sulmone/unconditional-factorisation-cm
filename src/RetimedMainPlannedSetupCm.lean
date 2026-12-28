@@ -3,9 +3,9 @@ module
 public import MainCofinalTailNoiseMountCm
 public import RetimedMainExactSetupCm
 public import Batteries.Tactic.OpenPrivate
-import all MainCofinalTailNoiseMountCm
-import all RetimedMainExactSetupCm
+public import PlannedCompactSetupCm
 import all PlannedCompactSetupCm
+public import FreshSetupEntryCm
 import all FreshSetupEntryCm
 
 public section

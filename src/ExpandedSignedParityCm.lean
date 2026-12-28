@@ -3,8 +3,6 @@ module
 public import ExpandedSignedSplitCm
 public import ExpandedLedgerSurveyCm
 public import BitYReconstructEncounterNumbers
-import all ExpandedSignedSplitCm
-import all ExpandedLedgerSurveyCm
 import all BitYReconstructEncounterNumbers
 
 public section
@@ -27,10 +25,10 @@ open BitYReconstructEncounter (pairCode pair_run arith)
 set_option maxRecDepth 29000
 set_option maxHeartbeats 850000
 
-def rationalTerms (es : List Entry) : List (SparseParityRuns.Entry ℕ) :=
+@[expose] def rationalTerms (es : List Entry) : List (SparseParityRuns.Entry ℕ) :=
   es.map fun e => (code (rational e.1),(e.2 : ZMod 2))
 
-def atomTerms (flags : StampedAtom → List (SparseParityRuns.Entry Column))
+@[expose] def atomTerms (flags : StampedAtom → List (SparseParityRuns.Entry Column))
     (es : List ExpandedSignedSplitCm.SignedAtom) : List (SparseParityRuns.Entry ℕ) :=
   es.flatMap fun e => (flags e.1).map fun f => (code f.1, f.2 * (e.2 : ZMod 2))
 
@@ -142,7 +140,7 @@ private theorem packed_append (es : List Entry) (field : List (SparseParityRuns.
     have rest := Within.app Within.self (input.left.right.mk input.right) ih
     exact (input.left.yes (flag.mk rest)).mono (by simp only [appendFee]; omega)
 
-def frameInput (r : Row StampedAtom) (original : T) (retained : Bool)
+@[expose] def frameInput (r : Row StampedAtom) (original : T) (retained : Bool)
     (field : List (SparseParityRuns.Entry ℕ)) : T :=
   .pair (.pair (.bit retained) original) (.pair (ExpandedSignedSplitCm.output r) (BitYFlag.pack id field))
 

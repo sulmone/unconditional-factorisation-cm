@@ -3,6 +3,7 @@ module
 public import PrivatePrefixSparseCm
 public import Batteries.Tactic.OpenPrivate
 import all PrivatePrefixSparseCm
+public import LedgerWiedemannCm
 import all LedgerWiedemannCm
 
 public section

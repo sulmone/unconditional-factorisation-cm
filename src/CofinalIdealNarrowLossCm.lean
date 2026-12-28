@@ -5,10 +5,6 @@ public import NarrowBandTargetCoverageCm
 public import NarrowBandCommitTraceCm
 public import FreshAuxFairDebitCm
 public import CofinalIdealWinningFloorCm
-import all NarrowBandTargetCoverageCm
-import all NarrowBandCommitTraceCm
-import all FreshAuxFairDebitCm
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

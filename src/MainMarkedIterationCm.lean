@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedOctavePricedCm
-import all MainMarkedOctavePricedCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import MainMarkedReferenceCm
 public import Wave3GMainRetimedAxisShape
-import all MainMarkedReferenceCm
-import all Wave3GMainRetimedAxisShape
 
 @[expose] public section
 

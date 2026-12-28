@@ -3,8 +3,7 @@ module
 
 public import Wave3GCRTSelectedScalars
 public import SelectedItineraryRootsCm
-import all Wave3GCRTSelectedScalars
-import all SelectedItineraryRootsCm
+import all AlignedItineraryCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import CofinalNarrowHistoryOrdinalCm
 public import CofinalStockTicketCapacityCm
-import all CofinalNarrowHistoryOrdinalCm
-import all CofinalStockTicketCapacityCm
 
 @[expose] public section
 

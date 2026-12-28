@@ -2,7 +2,6 @@
 module
 
 public import WideMainDemandCm
-import all WideMainDemandCm
 
 @[expose] public section
 

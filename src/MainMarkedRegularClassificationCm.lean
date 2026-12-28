@@ -3,8 +3,6 @@ module
 
 public import MainMarkedRegularObservationsCm
 public import MainMarkedLateStepCm
-import all MainMarkedRegularObservationsCm
-import all MainMarkedLateStepCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import NarrowNonemptyShellDebit
-import all NarrowNonemptyShellDebit
 
 @[expose] public section
 

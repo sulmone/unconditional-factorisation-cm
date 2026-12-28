@@ -3,8 +3,6 @@ module
 
 public import CofinalMainCleanMaskCm
 public import CofinalMainLiveDeletionDebitCm
-import all CofinalMainCleanMaskCm
-import all CofinalMainLiveDeletionDebitCm
 
 @[expose] public section
 

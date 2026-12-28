@@ -4,7 +4,6 @@ module
 public import SharedRootDrawCm
 public import BitYPreScan
 public import BitTapeTreeCubic
-import all SharedRootDrawCm
 import all BitYPreScan
 import all BitTapeTreeCubic
 

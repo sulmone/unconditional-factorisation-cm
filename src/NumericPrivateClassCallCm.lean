@@ -3,7 +3,6 @@ module
 
 public import NumericPrivateClassCm
 public import BitTapePrivateCaptureClass
-import all NumericPrivateClassCm
 import all BitTapePrivateCaptureClass
 
 @[expose] public section

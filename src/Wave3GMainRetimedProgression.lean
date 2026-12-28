@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRetimedScalar
 public import Wave3GMainTerminalProgression
-import all Wave3GMainRetimedScalar
-import all Wave3GMainTerminalProgression
 
 @[expose] public section
 

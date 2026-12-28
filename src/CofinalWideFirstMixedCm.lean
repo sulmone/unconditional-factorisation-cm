@@ -7,11 +7,6 @@ public import CofinalWinningPostNarrowCm
 public import CofinalWinningMixedDriverCm
 public import CofinalWinningMixedCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideFirstHistoryCm
-import all CofinalPostNarrowMultiRulesCm
-import all CofinalWinningPostNarrowCm
-import all CofinalWinningMixedDriverCm
-import all CofinalWinningMixedCm
 
 public section
 
@@ -35,12 +30,12 @@ set_option synthInstance.maxSize 175000
 
 private def idle := (Order.Control.one (fun (_ : View Tape Cell) _=>.stay)).draw
 
-def installDemand := mirrorMain.seq install
+@[expose] def installDemand := mirrorMain.seq install
 
-def mixed := (((CofinalPostNarrowMultiRulesCm.block.seq CofinalPostNarrowRecipeSlotsCm.block).seq
+@[expose] def mixed := (((CofinalPostNarrowMultiRulesCm.block.seq CofinalPostNarrowRecipeSlotsCm.block).seq
   mirrorWide).seq CofinalWinningMixedCm.block)
 
-def tail : Draw.Block Tape := mixed.draw.seq resume
+@[expose] def tail : Draw.Block Tape := mixed.draw.seq resume
 
 def recover : Draw.Block Tape := scan.draw.seq (Draw.Block.choose found idle tail)
 

@@ -6,11 +6,6 @@ public import Wave3GGoldenWholeRunCm
 public import Wave3GConcreteTotalClockCm
 public import CofinalGeneratedRoomCm
 public import Wave3GConcretePrivateSourceCm
-import all Wave3GConcretePublicBudgetRoomCm
-import all Wave3GGoldenWholeRunCm
-import all Wave3GConcreteTotalClockCm
-import all CofinalGeneratedRoomCm
-import all Wave3GConcretePrivateSourceCm
 
 @[expose] public section
 

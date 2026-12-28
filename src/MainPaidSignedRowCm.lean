@@ -4,7 +4,7 @@ module
 public import MainPaidFactorScanCm
 public import InitialMainSignedReachedCm
 public import Batteries.Tactic.OpenPrivate
-import all MainPaidFactorScanCm
+public import CappedPrivateDescendantSlotCm
 import all CappedPrivateDescendantSlotCm
 import all InitialMainSignedReachedCm
 

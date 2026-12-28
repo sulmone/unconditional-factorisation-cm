@@ -4,8 +4,6 @@ module
 public import Wave3GTerminalRank
 public import Link1PrintedGuard
 public import PhysicalAuxiliaryCountLaw
-import all Wave3GTerminalRank
-import all Link1PrintedGuard
 import all PhysicalAuxiliaryCountLaw
 
 @[expose] public section

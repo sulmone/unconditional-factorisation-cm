@@ -4,7 +4,6 @@ module
 public import Wave3GPrivateTenStockGap
 public import Wave3GPrivateTenMainInputs
 import all Wave3GPrivateTenStockGap
-import all Wave3GPrivateTenMainInputs
 import all Wave3GPrivateTenCutoffs
 import all Wave3GPrivateTenEntropy
 import all MainRoutedSchedule

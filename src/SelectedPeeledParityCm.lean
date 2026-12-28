@@ -5,10 +5,8 @@ public import MixedExpandedFlagsCm
 public import ReachedSignedEndpointCm
 public import CorrectedArchiveFrameCm
 public import PairedBandTargetQueueCm
-import all MixedExpandedFlagsCm
 import all ReachedSignedEndpointCm
-import all CorrectedArchiveFrameCm
-import all PairedBandTargetQueueCm
+import all ExpandedSignedParityCm
 
 @[expose] public section
 

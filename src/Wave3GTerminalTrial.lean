@@ -3,8 +3,6 @@ module
 
 public import Wave3GTerminalNorm
 public import Wave3FReaderFair
-import all Wave3GTerminalNorm
-import all Wave3FReaderFair
 
 @[expose] public section
 

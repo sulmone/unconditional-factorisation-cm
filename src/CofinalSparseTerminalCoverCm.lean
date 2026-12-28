@@ -4,7 +4,6 @@ module
 public import CofinalFormedSparseQuotaCm
 public import ProbeRootEnumeration
 public import Mathlib.NumberTheory.PrimeCounting
-import all CofinalFormedSparseQuotaCm
 import all ProbeRootEnumeration
 
 @[expose] public section

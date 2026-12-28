@@ -3,8 +3,6 @@ module
 
 public import CofinalPrivateQuotaHistoryJoinCm
 public import NumericPrivateParityRoomCm
-import all CofinalPrivateQuotaHistoryJoinCm
-import all NumericPrivateParityRoomCm
 
 @[expose] public section
 

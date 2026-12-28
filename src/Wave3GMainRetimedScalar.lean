@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainRetimedSmoothTail
 public import MainRoutedOwnScalar
-import all Wave3GMainRetimedSmoothTail
 import all MainRoutedOwnScalar
 import all Wave3GTerminalLaw
 

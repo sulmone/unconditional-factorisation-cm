@@ -3,7 +3,6 @@ module
 public import BitYExact
 public import CoppersmithConstants
 import all BitYExact
-import all CoppersmithConstants
 
 @[expose] public section
 

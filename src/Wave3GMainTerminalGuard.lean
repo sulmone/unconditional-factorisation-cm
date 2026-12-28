@@ -2,7 +2,6 @@
 module
 
 public import Link1PrintedGuard
-import all Link1PrintedGuard
 import all PhysicalCrtGuardTransfer
 import all OriginalPhysicalSetupPool
 

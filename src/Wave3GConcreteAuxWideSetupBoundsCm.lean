@@ -14,32 +14,44 @@ public import BitTapeTreeCubic
 public import BitYBinaryRate
 public import BitYParameters
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideSetupCm
-import all WideEnumeratedSetupReceiptCm
 import all CofinalGroupedAuxCm
-import all WideCanonicalSetupFromGeometryCm
-import all WideCanonicalFreshOpenCm
-import all WideProbeSavedRowCm
-import all Wave3GFixedProbeMountCm
-import all FixedCompactProbeBudgetCm
 import all BitTapePairCost
 import all BitTapeTreeCubic
 import all BitYBinaryRate
 import all BitYParameters
+public import CofinalFreshAuxCm
 import all CofinalFreshAuxCm
+public import GroupedAuxSetupFromGeometryCm
 import all GroupedAuxSetupFromGeometryCm
+public import GroupedAuxProbeMountCm
 import all GroupedAuxProbeMountCm
+public import FreshAuxProbeMountCm
 import all FreshAuxProbeMountCm
+public import AcceptedFieldArchiveCm
 import all AcceptedFieldArchiveCm
+public import ProbeBookEntryCm
 import all ProbeBookEntryCm
+public import CompactProbeArchiveCm
 import all CompactProbeArchiveCm
+public import AuxiliaryFromPlanCm
 import all AuxiliaryFromPlanCm
+public import ProbePreparationPortsCm
 import all ProbePreparationPortsCm
+public import ExactAuxProbeInputCm
 import all ExactAuxProbeInputCm
+public import CofinalWideNumericCm
 import all CofinalWideNumericCm
-import all CofinalAuxInputCm
+public import CofinalAuxInputCm
+public import GroupedAuxNumeralsCm
 import all GroupedAuxNumeralsCm
+public import GroupedAuxGeometryPortsCm
 import all GroupedAuxGeometryPortsCm
+import all CofinalWideSetupCm
+import all WideFromSavedPlanCm
+import all WideActualFreshSetupGeometryCm
+import all SetupPacketSplitCm
+import all FreshAuxPoolCm
+import all FreshAuxSetupFromGeometryCm
 
 public section
 
@@ -468,7 +480,7 @@ theorem planWidth_of_fixed_schedulePlan {X : ℕ → Type}
 
 /-! ### 2. Explicit-work executions and rate bounds for deterministic setup blocks -/
 
-def decodeWithPrice (input : T) (work : ℕ) : ℕ :=
+@[expose] def decodeWithPrice (input : T) (work : ℕ) : ℕ :=
   (((3 * TreeIO.width input + 4) + 1 + 1) + 1 + work) + 1 + 3
 
 open AuxiliaryFromPlanCm (empty) in
@@ -602,7 +614,7 @@ theorem probePrep_rate {X : ℕ → Type} {a : ℝ} {n A clock : Cost X}
   have eRate := expand_price_rate hclock
   exact ((pRate.widen hclock.sign).add ((Rate.c 1).widen hclock.sign)).add eRate
 
-def wideFromSavedPlanPrice (q : ProbePlanNumbersCm.Query) : ℕ :=
+@[expose] def wideFromSavedPlanPrice (q : ProbePlanNumbersCm.Query) : ℕ :=
   ((decodeWithPrice (CofinalWideNumericCm.input q) (CofinalWideNumericCm.work q) + 1 +
     ResidentTreeProjectionCm.fee [false] (CofinalWideNumericCm.output q)) + 1 +
     ResidentTreeProjectionCm.fee [true] (CofinalWideNumericCm.output q))

@@ -2,8 +2,7 @@ module
 
 public import WideReachedGateCm
 public import WideReachedChildBookCm
-import all WideReachedGateCm
-import all WideReachedChildBookCm
+import all RelaxedTerminalReaderCm
 
 @[expose] public section
 

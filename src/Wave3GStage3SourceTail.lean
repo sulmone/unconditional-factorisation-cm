@@ -5,8 +5,6 @@ public import Wave3GStage3Bulk
 public import Wave3GSourceRepresentative
 public import Wave3GSourcePointDebit
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GStage3Bulk
-import all Wave3GSourceRepresentative
 import all Wave3GSourcePointDebit
 
 @[expose] public section

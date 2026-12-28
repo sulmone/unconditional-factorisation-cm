@@ -5,10 +5,6 @@ public import Wave3GActualBulkTail
 public import Wave3GBulkBase
 public import Wave3GBulkTags
 public import Wave3GRationalGuardRate
-import all Wave3GActualBulkTail
-import all Wave3GBulkBase
-import all Wave3GBulkTags
-import all Wave3GRationalGuardRate
 
 @[expose] public section
 

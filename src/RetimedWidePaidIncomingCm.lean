@@ -2,7 +2,6 @@
 module
 
 public import RetimedWidePaidOctaveCm
-import all RetimedWidePaidOctaveCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import Wave3FCleanWitness
-import all Wave3FCleanWitness
 
 @[expose] public section
 

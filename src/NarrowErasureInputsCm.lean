@@ -3,8 +3,6 @@ module
 
 public import NarrowTwoPassCommitCm
 public import ReachedNarrowDriverCm
-import all NarrowTwoPassCommitCm
-import all ReachedNarrowDriverCm
 
 public section
 
@@ -26,16 +24,16 @@ abbrev Tape (W : Type) := Narrow ⊕ (W ⊕ Base)
 
 local instance {W : Type} : DecidableEq (Tape W) := Classical.decEq _
 
-def bank {W : Type} (n : Store Narrow Cell) (wide : Store W Cell) (run : Store Base Cell) :
+@[expose] def bank {W : Type} (n : Store Narrow Cell) (wide : Store W Cell) (run : Store Base Cell) :
     Store (Tape W) Cell := Sum.elim n (Sum.elim wide run)
 
-def firstLog {W : Type} : Tape W := .inr (.inr firstAt)
-def laterLog {W : Type} : Tape W := .inr (.inr laterAt)
-def firstLatch {W : Type} : Tape W := .inr (.inr (gateAt .firstFailure))
-def laterLatch {W : Type} : Tape W := .inr (.inr (.inl bandFailure))
-def wideLog {W : Type} : Tape W := .inr (.inr (gateAt .wide))
+@[expose] def firstLog {W : Type} : Tape W := .inr (.inr firstAt)
+@[expose] def laterLog {W : Type} : Tape W := .inr (.inr laterAt)
+@[expose] def firstLatch {W : Type} : Tape W := .inr (.inr (gateAt .firstFailure))
+@[expose] def laterLatch {W : Type} : Tape W := .inr (.inr (.inl bandFailure))
+@[expose] def wideLog {W : Type} : Tape W := .inr (.inr (gateAt .wide))
 
-def write {W : Type} (m : Store (Tape W) Cell) (dst : Tape W) (data : List Cell) : Store (Tape W) Cell :=
+@[expose] def write {W : Type} (m : Store (Tape W) Cell) (dst : Tape W) (data : List Cell) : Store (Tape W) Cell :=
   fun i=>if i=dst then data else m i
 
 private theorem at_dst {W : Type} (m : Store (Tape W) Cell) (dst : Tape W) (data : List Cell) :

@@ -9,24 +9,28 @@ public import Wave3GConcreteGoldenOddNarrowReachCm
 public import Wave3GConcreteGoldenPostScan2WorkCm
 public import Wave3GConcreteGoldenDriverWorkCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenFibreMemberCm
-import all Wave3GConcreteGoldenStage4ViewBridgeCm
-import all Wave3GConcreteGoldenWideExecBridgeCm
-import all Wave3GConcreteGoldenStage1BridgeCm
-import all Wave3GConcreteGoldenOddNarrowReachCm
-import all Wave3GConcreteGoldenPostScan2WorkCm
-import all Wave3GConcreteGoldenDriverWorkCm
+public import CofinalWinningMixedCm
 import all CofinalWinningMixedCm
+public import CofinalDriverLayoutCm
 import all CofinalDriverLayoutCm
-import all CofinalWinningRecoveryBootCm
+public import CofinalWinningRecoveryBootCm
+public import CofinalMixedEndLiveCm
 import all CofinalMixedEndLiveCm
+public import PrivateMixedErasureDriverCm
 import all PrivateMixedErasureDriverCm
+public import PrivateMixedRecoveryTailCm
 import all PrivateMixedRecoveryTailCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalWinningDriverCm
+import all CofinalOddNarrowRunCm
 import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenOddNarrowReachCm
+import all RelaxedTerminalReaderCm
+import all Wave3GConcreteGoldenExecInstCm_draft
 
 public section
 
@@ -385,7 +389,7 @@ theorem installed_raw_contexts (s : Store Full Cell) (x : CofinalMixedInstallExe
     rfl
 
 /-- List of the 22 `Tape` ports written by `CofinalMixedInstallExecCm.installed`. -/
-def installedWrittenPorts : List Tape :=
+@[expose] def installedWrittenPorts : List Tape :=
   [CofinalPostNarrowRulesCm.mixedAt,
    CofinalPostNarrowRecipeSlotsCm.recipeContext,
    CofinalCRTResidentContextsCm.rationalHeader,
@@ -481,7 +485,7 @@ private theorem mark_raw_zero (st : BitTape.Pipeline.Stack) :
     | _ => rfl
 
 /-- Helper: `Tape` port for a `InitialMainSignedLedgerCm.Port` inside the driver store. -/
-def signedTapePort (sp : InitialMainSignedLedgerCm.Port) : Tape :=
+@[expose] def signedTapePort (sp : InitialMainSignedLedgerCm.Port) : Tape :=
   CofinalPrepareReceiptsCm.recoveryAt (.inr (.inr (PrivateMixedDriverTailCm.liveAt (.inl (.inl (.inl (.inl (.inr sp))))))))
 
 /-- **Complete 28/28-Port `viewEqExact` Alignment Theorem**:
@@ -1215,7 +1219,7 @@ theorem viewEqExact_of_mMix {N k : ℕ} [NeZero N]
 /-! ### Section 3. Single 1-Call `buildMemberOfAndAnchorEq` Builder for `Stage34ExecInstBundle` -/
 
 /-- Exact `Tape` port read by `wideStoreOfMix mMix WideReachedMainErasureCm.certPort`. -/
-def wideCertPort : Tape :=
+@[expose] def wideCertPort : Tape :=
   .inr (.inr (.inr (.inl (.inl (.inr (.inl WideReachedMainErasureCm.certPort))))))
 
 theorem wideStoreOfMix_certPort (mMix : Store Tape Cell) :
@@ -1243,7 +1247,7 @@ theorem wideCertPort_not_mem_installedWrittenPorts :
 
 /-- Deterministic upper bound on `Wave3GConcreteMixedWorkBoundsCm.copyWorkBound` for
 `preResumeBase` built from `mMix` on `postScan2MirroredStore dT rowCount accCount`. -/
-def resumeCopyWorkCap {N : ℕ} (dT : TwoPassOddNarrowData N) (rowCount accCount : ℕ) : ℕ :=
+@[expose] def resumeCopyWorkCap {N : ℕ} (dT : TwoPassOddNarrowData N) (rowCount accCount : ℕ) : ℕ :=
   ((((3 * (PrivateCompletionDictionaryCm.frames
       (dT.firstMulti.map ReachedNarrowMultiRuleFramesCm.Multi.certificate)).length + 4) + 1 +
      (3 * (PrivateCompletionDictionaryCm.frames

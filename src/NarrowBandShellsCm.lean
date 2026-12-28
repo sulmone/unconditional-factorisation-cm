@@ -2,6 +2,7 @@
 module
 
 public import NarrowShellWindowQueueCm
+import all CorrectedBandTargetQueueCm
 import all NarrowShellWindowQueueCm
 
 public section
@@ -35,9 +36,9 @@ def bank (band : Store Band Cell) (source template cap : List Cell) : Store Tape
   | .inr .bulkCap=>cap
 
 def sourceAt : Tape := .inr .source
-def bulkAt : Tape := .inl outputAt
-def bulkWindowAt : Tape := .inr .bulkWindow
-def bulkCapAt : Tape := .inr .bulkCap
+@[expose] def bulkAt : Tape := .inl outputAt
+@[expose] def bulkWindowAt : Tape := .inr .bulkWindow
+@[expose] def bulkCapAt : Tape := .inr .bulkCap
 
 private def source := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def save := Block.move bulkAt sourceAt (by nofun)
@@ -54,8 +55,8 @@ def sources := (source.drawSub NarrowShellWindowQueueCm.block).seq (save.seq rea
 def block := sources.seq
   (Draw.Block.choose accept (even.seq odd) idle)
 
-def context (cap : ℕ) := tape (NarrowGroupFramesCm.context none cap)
-def window (bulk : Option Window) := bulk.elim [] (fun w=>CorrectedBandTargetQueueCm.queue [w])
+@[expose] def context (cap : ℕ) := tape (NarrowGroupFramesCm.context none cap)
+@[expose] def window (bulk : Option Window) := bulk.elim [] (fun w=>CorrectedBandTargetQueueCm.queue [w])
 
 def start (s : Store FreshSetupEntryCm.Tape Cell) (b : T) (sourceCap bulkCap : ℕ)
     (windows : List Window) (bulk : Option Window) : Store Tape Cell :=

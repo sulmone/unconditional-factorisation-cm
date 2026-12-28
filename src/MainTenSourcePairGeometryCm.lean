@@ -2,7 +2,6 @@
 module
 
 public import MainTenSourceAxisOneCm
-import all MainTenSourceAxisOneCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import MainMarkedOctaveReferenceCm
 public import Wave3GRetimedQuotaDensity
-import all MainMarkedOctaveReferenceCm
-import all Wave3GRetimedQuotaDensity
 
 @[expose] public section
 

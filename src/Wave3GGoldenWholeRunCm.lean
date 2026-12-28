@@ -5,9 +5,19 @@ public import CompactCandidateGuardBillCm
 public import Wave3GOpeningExecCm
 public import Wave3GActualStoreCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactCandidateGuardBillCm
-import all Wave3GOpeningExecCm
-import all Wave3GActualStoreCm
+import all CompactCandidateGuardCm
+import all CofinalOversampleMainTrimCm
+import all CofinalMainSuccessTallyCm
+import all CofinalPrepareReceiptsCm
+import all CofinalWideFirstMainFactorMountCm
+import all CofinalWinningMixedCm
+import all CofinalOddNarrowRunCm
+import all CompactCandidateBitsCm
+import all CompactFactorReturnCm
+import all CompactFinalCheckCm
+import all CompactCheckedEpilogueCm
+import all CofinalPostNarrowMultiRulesCm
+import all CofinalClockedGuardCm
 
 @[expose] public section
 

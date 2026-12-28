@@ -4,9 +4,6 @@ module
 public import ScheduledThresholdCm
 public import NarrowScheduledCapsCm
 public import NarrowGroupFramesCm
-import all ScheduledThresholdCm
-import all NarrowScheduledCapsCm
-import all NarrowGroupFramesCm
 
 public section
 
@@ -24,9 +21,9 @@ set_option maxHeartbeats 5200000
 
 abbrev Input := {N : ℕ // 0<N}
 
-def input (N : Input) := num N.val
-def size (N : Input) := N.val.size
-def output (N : ℕ) := T.pair (context none (sourceCap N)) (context none (bulkCap N))
+@[expose] def input (N : Input) := num N.val
+@[expose] def size (N : Input) := N.val.size
+@[expose] def output (N : ℕ) := T.pair (context none (sourceCap N)) (context none (bulkCap N))
 
 theorem source_eq (N : ℕ) : cutoff N 3 4=sourceCap N := by
   rw [cutoff_eq _ _ _ (by decide)]

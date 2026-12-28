@@ -4,7 +4,6 @@ module
 public import Wave3GBulkRadius
 public import PhysicalAuxiliaryBaseCenter
 public import FifthSourcePairCase
-import all Wave3GBulkRadius
 import all PhysicalAuxiliaryBaseCenter
 import all FifthSourcePairCase
 

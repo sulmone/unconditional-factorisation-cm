@@ -3,8 +3,9 @@ module
 
 public import GroupedAuxReachedLawCm
 public import Batteries.Tactic.OpenPrivate
-import all GroupedAuxReachedLawCm
 import all AddressPoolCm
+import all LiveSharedPoolCm
+import all BandCandidateStreamCm
 
 @[expose] public section
 

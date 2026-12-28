@@ -2,15 +2,14 @@
 module
 
 public import Wave3GConcreteGoldenStage1MainCm
-import all Wave3GConcreteGoldenStage1MainCm
-import all PrivateThenSetupCm
+public import PrivateThenSetupCm
 import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 import all BitSeedSelection
 import all AddressPoolCm
-import all FreshAuxAfterMainCm
+public import FreshAuxAfterMainCm
 import all Wave3GConcreteGoldenStage1PoolsCm
 
 @[expose] public section

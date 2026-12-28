@@ -5,10 +5,6 @@ public import CofinalGuardedPlanDepthCm
 public import CofinalPrivateScreenDebitCm
 public import CofinalMainPoolAdmissionCm
 public import CofinalWideFirstClosedReplayCm
-import all CofinalGuardedPlanDepthCm
-import all CofinalPrivateScreenDebitCm
-import all CofinalMainPoolAdmissionCm
-import all CofinalWideFirstClosedReplayCm
 
 @[expose] public section
 

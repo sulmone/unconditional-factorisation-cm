@@ -3,8 +3,8 @@ module
 
 public import NarrowGroupedStripRankReplayCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowGroupedStripRankReplayCm
-import all BandParentCm
+public import BandParentCm
+public import BandRationalCarrierCm
 import all BandRationalCarrierCm
 
 public section
@@ -26,7 +26,7 @@ open private extract extracted finish finishBody from BandRationalCarrierCm
 set_option maxRecDepth 35500
 set_option maxHeartbeats 5900000
 
-def rankPrice {N : ℕ} (R : Request N) (ctx : T) (field i fuel cap smallWork : ℕ) :=
+@[expose] def rankPrice {N : ℕ} (R : Request N) (ctx : T) (field i fuel cap smallWork : ℕ) :=
   let req := Trial.request (.pair (num field) ctx) R
   Suspend.roundFee NarrowCarrierRankWalkCm.openRank NarrowCarrierRankWalkCm.closeRank
     (header req i (fuel+1) cap) (Trial.drawn (.pair (num field) ctx) R i) T.nil (packet req i fuel cap none)

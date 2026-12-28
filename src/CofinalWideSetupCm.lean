@@ -4,7 +4,6 @@ module
 public import WideFromSavedPlanCm
 public import CofinalFreshAuxCm
 public import Batteries.Tactic.OpenPrivate
-import all WideFromSavedPlanCm
 import all CofinalFreshAuxCm
 
 public section

@@ -4,9 +4,6 @@ module
 public import NarrowGroupedStripCountCm
 public import GroupedAuxReachedLawCm
 public import AcceptedFieldArchiveCm
-import all NarrowGroupedStripCountCm
-import all GroupedAuxReachedLawCm
-import all AcceptedFieldArchiveCm
 
 @[expose] public section
 

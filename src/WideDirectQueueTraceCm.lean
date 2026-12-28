@@ -3,8 +3,8 @@ module
 
 public import WideDirectSourceCm
 public import WideReachedQueueCapCm
-import all WideDirectSourceCm
-import all WideReachedQueueCapCm
+import all WideAuxJobQueueCm
+import all WideAuxSignedCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import NarrowSourceRepliesCm
-import all NarrowSourceRepliesCm
 
 public section
 
@@ -25,10 +24,10 @@ abbrev Table := BulkMarkedRadixCm.Tape
 abbrev Replies := NarrowSourceRepliesCm.Tape
 abbrev Tape := Table ⊕ (Walk.Port ⊕ Replies)
 
-def bank (lookup : Store Table Cell) (fences : Store Walk.Port Cell) (localState : Store Replies Cell) :
+@[expose] def bank (lookup : Store Table Cell) (fences : Store Walk.Port Cell) (localState : Store Replies Cell) :
     Store Tape Cell := Sum.elim lookup (Sum.elim fences localState)
 
-def resultAt : Tape := .inr (.inr NarrowSourceRepliesPairCm.ledgerAt)
+@[expose] def resultAt : Tape := .inr (.inr NarrowSourceRepliesPairCm.ledgerAt)
 
 private def emitLink : Link Walk.Port Tape where
   toSlot i:=some (.inr (.inl i))
@@ -53,7 +52,7 @@ private def chooseLink := injection choosePort (by
 def block := (emitLink.subcall NarrowSourceRepliesFencesCm.block).seq
   (chooseLink.subcall NarrowSourceRepliesCm.block)
 
-def drained (state : Store Table Cell) : Store Table Cell
+@[expose] def drained (state : Store Table Cell) : Store Table Cell
   | .inl .result=>[]
   | p=>state p
 

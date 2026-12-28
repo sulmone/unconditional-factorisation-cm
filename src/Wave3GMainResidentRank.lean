@@ -5,10 +5,6 @@ public import Wave3GTerminalRank
 public import Wave3GMainFloorRational
 public import Wave3GMainWidenedRoom
 public import Wave3GBulkCandidate
-import all Wave3GTerminalRank
-import all Wave3GMainFloorRational
-import all Wave3GMainWidenedRoom
-import all Wave3GBulkCandidate
 
 @[expose] public section
 

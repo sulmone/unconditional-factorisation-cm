@@ -2,7 +2,6 @@
 module
 
 public import ReachedNarrowCRTPublicCm
-import all ReachedNarrowCRTPublicCm
 
 @[expose] public section
 

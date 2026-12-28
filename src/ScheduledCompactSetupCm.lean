@@ -6,8 +6,6 @@ public import SetupFromGeometryCm
 public import ScheduledNativeClockCm
 public import Batteries.Tactic.OpenPrivate
 import all PlannedCompactSetupCm
-import all SetupFromGeometryCm
-import all ScheduledNativeClockCm
 
 @[expose] public section
 

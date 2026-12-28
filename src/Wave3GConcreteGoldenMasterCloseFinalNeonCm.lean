@@ -3,22 +3,36 @@ module
 
 public import Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
-import all ReachedSignedEvaluatorCm
+public import ReachedSignedEvaluatorCm
+public import CappedPrivateDescendantWalkCm
 import all CappedPrivateDescendantWalkCm
+public import BandLowerDependenciesCm
 import all BandLowerDependenciesCm
+public import ExpandedSignedParityCm
 import all ExpandedSignedParityCm
+public import MainTerminalSurveyFormatCm
 import all MainTerminalSurveyFormatCm
-import all FreshAuxAfterMainCm
+public import FreshAuxAfterMainCm
+public import Wave3GConcreteMainSetupBoundsCm
 import all Wave3GConcreteMainSetupBoundsCm
+public import NativeProbeMetadata
 import all NativeProbeMetadata
+public import Wave3GConcreteGoldenStage1Cm
 import all Wave3GConcreteGoldenStage1Cm
+public import Wave3GConcreteGoldenStage1LiteralCm
 import all Wave3GConcreteGoldenStage1LiteralCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all ResidentAcceptedFamilyCm
+import all Wave3GConcreteGoldenStage2ReadyCm
+import all Wave3GConcreteGoldenMasterCloseCm
+import all MixedFamilyRouteCm
+import all CofinalCRTResidentContextsCm
+import all CompactSourceTemplateCm
+import all Wave3GConcreteGoldenStage2ReadyBaseCm
 
 public section
 
@@ -701,7 +715,7 @@ theorem wideItem_raw_rule_room_le {N : ℕ}
 /-- Deterministic `Rate 0` upper bound on `stage2FrameCap` depending ONLY on
 `(column, privateRates, margin, kClock, N)` (so `oddNarrowTotalParamsOf_rate` and
 `bandItemsCap_rate` apply directly without pointwise monotonicity!). -/
-def stage2MCap (column privateRates : Parameters) (margin : ℚ) (kClock N : ℕ) : ℕ :=
+@[expose] def stage2MCap (column privateRates : Parameters) (margin : ℚ) (kClock N : ℕ) : ℕ :=
   if h : 0 < N then
     stage2FrameCap N (stage2ConcreteW column privateRates margin kClock N h)
       (stage2ArchWCap N)
@@ -760,7 +774,7 @@ theorem stage2MCap_rate0 {X : ℕ → Type}
   · exact Nat.zero_le _
 
 /-- `Rate 0` bound on `HistoryDemandSurveyCm.mainFrame` across BOTH `mainRecs` and `wideRecs`! -/
-def stage23MainAllFrameWCap (column privateRates : Parameters) (margin : ℚ) (kClock : ℕ)
+@[expose] def stage23MainAllFrameWCap (column privateRates : Parameters) (margin : ℚ) (kClock : ℕ)
     (wideWordCap : ℕ → ℕ) (N : ℕ) : ℕ :=
   stage2MCap column privateRates margin kClock N +
     (wideWordCap N + 1) * (wideWordCap N + 1) *
@@ -793,7 +807,7 @@ theorem oddNarrowItemArchFrame_rate0 {X : ℕ → Type}
 /-- Bundled witness at `N` for `stage1234_fibre_bill_fits_publicBudget_eventual`!
 Carries the exact Stage 1–4 objects of a fibre replay (matching `ConcreteFibreReplayDataFixedSplit`)
 together with the elementary structural caps proved deterministically during replay. -/
-def encBookSlotW (N : ℕ) : ℕ :=
+@[expose] def encBookSlotW (N : ℕ) : ℕ :=
   width BitTape.Probe.Cache.dispatch +
     (N.size ^ 8 * (width BitTape.Probe.Cache.dispatch + (8 * ((20 * N.size ^ 6) ^ 8 + 1) + 30) + 6) + 1) +
     (6 + width BitTape.Probe.Cache.choose + 20)
@@ -1253,11 +1267,11 @@ structure FibreBillWitness
       wFirst wGrouped wPrelude wFeed wideWordCap where
   huv : u * v = N
 
-instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
+@[expose] instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
     (w : FibreBillWitness rh grh (target := target) (g := g) room column privateRates z margin kClock
       wFirst wGrouped wPrelude wFeed wideWordCap N) : Fact (2 < w.u) := w.hu
 
-instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
+@[expose] instance {rh grh target g room column privateRates z margin kClock wFirst wGrouped wPrelude wFeed wideWordCap N}
     (w : FibreBillWitness rh grh (target := target) (g := g) room column privateRates z margin kClock
       wFirst wGrouped wPrelude wFeed wideWordCap N) : Fact (2 < w.v) := w.hv
 

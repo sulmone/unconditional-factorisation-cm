@@ -4,9 +4,9 @@ public import RetimedMainNoiseSlotCm
 public import LiveSharedPoolCm
 public import Wave3GPrivateTenMainInputs
 public import Batteries.Tactic.OpenPrivate
-import all RetimedMainNoiseSlotCm
+import all SharedSlotTapeCm
 import all LiveSharedPoolCm
-import all Wave3GPrivateTenMainInputs
+import all FreshAddressTapeCm
 
 @[expose] public section
 

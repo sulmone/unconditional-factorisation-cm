@@ -2,7 +2,6 @@
 module
 
 public import NarrowGroupedStripCarriersCm
-import all NarrowGroupedStripCarriersCm
 
 @[expose] public section
 

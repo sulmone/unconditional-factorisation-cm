@@ -5,8 +5,9 @@ public import NumericPrivateOuterRateCm
 public import NumericPrivatePaidHistoryCm
 public import Batteries.Tactic.OpenPrivate
 import all NumericPrivateOuterRateCm
-import all NumericPrivatePaidHistoryCm
 import all PrivateSharedBootCm
+import all NumericPrivatePaidTraceCm
+import all NumericPrivatePaidAcquisitionCm
 
 @[expose] public section
 

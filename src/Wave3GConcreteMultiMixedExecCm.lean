@@ -8,12 +8,6 @@ public import CofinalPostNarrowRecipeSlotsCm
 public import CofinalWinningMixedCm
 public import CofinalMixedCoreLiveCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideFirstMixedCm
-import all CofinalNativeMixedReachedCm
-import all CofinalPostNarrowMultiRulesCm
-import all CofinalPostNarrowRecipeSlotsCm
-import all CofinalWinningMixedCm
-import all CofinalMixedCoreLiveCm
 
 @[expose] public section
 

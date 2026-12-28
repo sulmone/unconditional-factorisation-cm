@@ -4,9 +4,6 @@ module
 public import Wave3GCRTParityLabels
 public import PrivateLedgerColumnCm
 public import MaterializedRecordEncoder
-import all Wave3GCRTParityLabels
-import all PrivateLedgerColumnCm
-import all MaterializedRecordEncoder
 
 @[expose] public section
 

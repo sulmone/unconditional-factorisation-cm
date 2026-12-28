@@ -4,6 +4,7 @@ module
 public import PrivateArchiveCapMountCm
 public import Batteries.Tactic.OpenPrivate
 import all PrivateArchiveCapMountCm
+public import PrivateQuotaPortsCm
 import all PrivateQuotaPortsCm
 
 public section

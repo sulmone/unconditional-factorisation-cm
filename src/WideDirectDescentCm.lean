@@ -3,9 +3,6 @@ module
 public import WideDirectCoefficientCm
 public import RelaxedDispatchCm
 public import TerminalAuxiliaryCm
-import all WideDirectCoefficientCm
-import all RelaxedDispatchCm
-import all TerminalAuxiliaryCm
 
 @[expose] public section
 

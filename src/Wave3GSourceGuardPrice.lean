@@ -3,8 +3,6 @@ module
 
 public import Wave3GSourceLabelDebit
 public import Wave3GRationalBulkGrid
-import all Wave3GSourceLabelDebit
-import all Wave3GRationalBulkGrid
 
 @[expose] public section
 

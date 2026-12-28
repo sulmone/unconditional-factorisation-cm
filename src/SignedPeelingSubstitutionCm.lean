@@ -2,7 +2,6 @@
 module
 
 public import Wave3GCRTArchiveCorrection
-import all Wave3GCRTArchiveCorrection
 
 @[expose] public section
 

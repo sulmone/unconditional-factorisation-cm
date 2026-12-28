@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import CoppersmithConstants
-import all CoppersmithConstants
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import ScheduledCompactEvenBatchCm
 public import ScheduledPreliminaryMixCm
-import all ScheduledCompactEvenBatchCm
-import all ScheduledPreliminaryMixCm
 
 @[expose] public section
 

@@ -4,8 +4,6 @@ module
 public import MainUnmarkedSourceUnitCm
 public import MainRetimedMarkedReserveCm
 public import FifthOwnSource
-import all MainUnmarkedSourceUnitCm
-import all MainRetimedMarkedReserveCm
 import all FifthOwnSource
 
 @[expose] public section

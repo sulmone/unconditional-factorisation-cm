@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainTopRational10
-import all Wave3GMainTopRational10
 
 @[expose] public section
 

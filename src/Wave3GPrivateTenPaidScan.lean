@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPaidReport
-import all Wave3GPrivateTenPaidReport
 import all MainPrivateScreenReports
 
 @[expose] public section

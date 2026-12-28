@@ -6,9 +6,6 @@ public import Wave3GMainTerminalTape
 public import Wave3GPhysicalFibreTape
 public import LateAuxiliaryMarkNormalization
 public import NativeAuxiliarySamplerLaw
-import all Wave3GTerminalAddress
-import all Wave3GMainTerminalTape
-import all Wave3GPhysicalFibreTape
 import all LateAuxiliaryMarkNormalization
 import all NativeAuxiliarySamplerLaw
 import all Wave3GTerminalLaw

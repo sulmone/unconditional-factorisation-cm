@@ -3,8 +3,6 @@ module
 
 public import CofinalQuotaGuardPlanCm
 public import CofinalPrivateHistoryPlanCm
-import all CofinalQuotaGuardPlanCm
-import all CofinalPrivateHistoryPlanCm
 
 @[expose] public section
 

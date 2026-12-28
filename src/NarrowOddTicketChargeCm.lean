@@ -4,8 +4,6 @@ module
 public import NarrowOddNativeLocalRateCm
 public import NarrowScheduledCapsCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddNativeLocalRateCm
-import all NarrowScheduledCapsCm
 import all BandShellRequestsCm
 
 @[expose] public section

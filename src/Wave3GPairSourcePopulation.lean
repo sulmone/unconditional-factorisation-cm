@@ -5,8 +5,6 @@ public import AuxiliaryRationalReference
 public import Wave3GSourceGuardPrice
 public import Wave3GSourcePointDebit
 import all AuxiliaryRationalReference
-import all Wave3GSourceGuardPrice
-import all Wave3GSourcePointDebit
 
 @[expose] public section
 

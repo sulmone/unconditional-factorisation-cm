@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainFloorMean
-import all Wave3GMainFloorMean
 
 @[expose] public section
 

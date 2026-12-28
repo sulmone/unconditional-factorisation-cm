@@ -3,8 +3,8 @@ module
 public import CompletedChronologicalSparseCm
 public import ChronologicalRecoveryCm
 public import Batteries.Tactic.OpenPrivate
-import all CompletedChronologicalSparseCm
 import all ChronologicalRecoveryCm
+public import ReachedRecoverStageCm
 import all ReachedRecoverStageCm
 
 public section
@@ -50,25 +50,25 @@ private def recoveryLink : Link Recovery Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_ | _) i h <;> cases h; rfl
 
-def store (s : Store Sparse Cell) (r : Store Recovery Cell) : Store Tape Cell
+@[expose] def store (s : Store Sparse Cell) (r : Store Recovery Cell) : Store Tape Cell
   | .inl i => r i
   | .inr (.inl (some w)) => s (.inl (.inl (.inr w)))
   | .inr (.inl none) => s (.inl (.inr ()))
   | .inr (.inr a) => s (.inr a)
 
-def recoveryInput (s : Store Sparse Cell) (c : Store Compact.Stack Cell)
+@[expose] def recoveryInput (s : Store Sparse Cell) (c : Store Compact.Stack Cell)
     (p : Store Pub Cell) (f : Store Itinerary Cell) :=
   ChronologicalRecoveryCm.recoveryInput (fun i => s (.inl i)) c p f
 
-def readySlot : Tape := .inr (.inr .ready)
+@[expose] def readySlot : Tape := .inr (.inr .ready)
 def replySlot : Tape := .inl (port SolverItineraryJoinCm.sparseAnswer)
 def statusSlot : Tape := .inl (port SolverItineraryJoinCm.sparseStatus)
-def publicSlot (i : Compact.Stack) : Tape := .inl (.inl i)
+@[expose] def publicSlot (i : Compact.Stack) : Tape := .inl (.inl i)
 
 def eligible (v : View Tape Cell) :=
   (v readySlot == some (.bit true)) && (v statusSlot == some (.bit true))
 
-def ready (s : Store Sparse Cell) : Prop := (s (.inr .ready)).head? = some (.bit true)
+@[expose] def ready (s : Store Sparse Cell) : Prop := (s (.inr .ready)).head? = some (.bit true)
 def solved (s : Store Sparse Cell) : Prop := (s CompletedChronologicalSparseCm.status).head? = some (.bit true)
 
 def emptyReturn : Block Recovery := (status false).seq returnFactor
@@ -79,14 +79,14 @@ def dispatch := Draw.Block.choose eligible active empty
 
 def block := (sparseLink.drawSub CompletedChronologicalSparseCm.block).seq dispatch
 
-def sparseBase (s : Store Sparse Cell) : Store RationalFromSolvedCm.Base Cell :=
+@[expose] def sparseBase (s : Store Sparse Cell) : Store RationalFromSolvedCm.Base Cell :=
   fun i => s (.inl (.inl (.inl i)))
 
-def signedInput (N : ℕ) (s : Store Sparse Cell) (before : Store SolverSignedJoinCm.SignedTape Cell) : Store Pub Cell :=
+@[expose] def signedInput (N : ℕ) (s : Store Sparse Cell) (before : Store SolverSignedJoinCm.SignedTape Cell) : Store Pub Cell :=
   ReachedRationalPortCm.staged
     (SolverSignedJoinCm.bank (sparseBase s) (SelectedItineraryRootsCm.blankReply before)) (Compact.bin N)
 
-def signedOutput {N : ℕ} (s : Store Sparse Cell) (after : Store SolverSignedJoinCm.SignedTape Cell)
+@[expose] def signedOutput {N : ℕ} (s : Store Sparse Cell) (after : Store SolverSignedJoinCm.SignedTape Cell)
     (y : Outcome N (ZMod N)) (tick : ℕ) : Store Pub Cell :=
   ReachedRationalPortCm.published (SolverSignedJoinCm.bank (sparseBase s) after) (ReachedRationalPortCm.output y tick)
 
@@ -147,7 +147,7 @@ private theorem enter {t : Store Sparse Cell} {c : Store Compact.Stack Cell}
     (fun _ => rfl) (fun _ => rfl) (by rintro (_|((_ | _)|_)) e <;> first | rfl | cases e)
   exact Draw.Block.choose_yes (cond := eligible) (D := empty) check mounted
 
-def emptyPrice (N : ℕ) (c : ReachedRecoverStageCm.Scratch) :=
+@[expose] def emptyPrice (N : ℕ) (c : ReachedRecoverStageCm.Scratch) :=
   1 + 1 + CompactFactorReturnCm.price N c.index c.limit c.clock none
 
 private theorem empty_exec (N : ℕ) (c : ReachedRecoverStageCm.Scratch) (p : Store Pub Cell)

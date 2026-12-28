@@ -6,10 +6,9 @@ public import NarrowGroupWireFareCm
 public import RelaxedTerminalReaderCm
 public import SmallFactorStreamedGuarantee
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOrderedGroupReaderCm
-import all NarrowGroupWireFareCm
 import all RelaxedTerminalReaderCm
 import all SmallFactorStreamedGuarantee
+import all NarrowGroupWireFareCm
 
 @[expose] public section
 

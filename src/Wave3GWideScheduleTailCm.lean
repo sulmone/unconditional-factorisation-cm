@@ -6,12 +6,8 @@ public import WideReachedSourceLossCm
 public import RetimedWidePaidSourceChildCm
 public import RetimedWideSourceDirectDebitCm
 public import RetimedWideSourceExcludedSlotCm
-import all Wave3GWideInternalRowCm
-import all WideReachedSourceLossCm
-import all RetimedWidePaidSourceChildCm
-import all RetimedWideSourceDirectDebitCm
-import all RetimedWideSourceExcludedSlotCm
-import all WideAuxNumericScheduleCm
+public import WideAuxNumericScheduleCm
+import all WideReachedGateCm
 
 @[expose] public section
 

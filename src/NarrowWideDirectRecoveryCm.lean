@@ -5,7 +5,6 @@ public import NarrowWideFactorMountCm
 public import WideEnumeratedReachedPrefixCm
 public import Batteries.Tactic.OpenPrivate
 import all NarrowWideFactorMountCm
-import all WideEnumeratedReachedPrefixCm
 
 public section
 
@@ -28,16 +27,16 @@ abbrev Direct := WideEnumeratedReachedPrefixCm.Port
 abbrev Recover := NarrowWideFactorMountCm.Tape
 abbrev Tape := Recover ⊕ Context
 
-def bank (recovery : Store Recover Cell) (context : Store Context Cell) : Store Tape Cell :=
+@[expose] def bank (recovery : Store Recover Cell) (context : Store Context Cell) : Store Tape Cell :=
   Sum.elim recovery context
 
-def directPort : Direct → Tape
+@[expose] def directPort : Direct → Tape
   | .inl p=>.inr p
   | .inr p=>.inl (wideAt p)
 
-def wide := injection directPort (by
+@[expose] def wide := injection directPort (by
   rintro (i|i) (j|j) same <;> cases same <;> rfl)
-def recovery := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
+@[expose] def recovery := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 
 def tail := scan.draw.seq (Draw.Block.choose found stop recover)
 def block (front : Draw.Block Direct) := (wide.drawSub front).seq (recovery.drawSub tail)

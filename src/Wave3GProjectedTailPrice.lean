@@ -5,7 +5,6 @@ public import Wave3GProjectedBadMass
 public import AuxiliaryActualRootLaw
 public import OriginalMainProxyRadial
 public import OriginalUniformSignedScales
-import all Wave3GProjectedBadMass
 import all AuxiliaryActualRootLaw
 import all OriginalMainProxyRadial
 import all OriginalUniformSignedScales

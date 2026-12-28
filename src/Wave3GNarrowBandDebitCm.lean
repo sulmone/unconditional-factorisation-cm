@@ -6,11 +6,6 @@ public import NarrowNativeShellGroupedCm
 public import CofinalIdealNarrowLossCm
 public import Wave3GAuxiliaryLossCm
 public import Wave3GSetupLossCm
-import all NarrowGroupedStripCensoredLawCm
-import all NarrowNativeShellGroupedCm
-import all CofinalIdealNarrowLossCm
-import all Wave3GAuxiliaryLossCm
-import all Wave3GSetupLossCm
 
 @[expose] public section
 

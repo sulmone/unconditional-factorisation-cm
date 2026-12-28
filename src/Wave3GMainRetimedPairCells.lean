@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedPairKernel
-import all Wave3GMainRetimedPairKernel
 
 @[expose] public section
 

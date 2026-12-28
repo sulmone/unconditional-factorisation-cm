@@ -6,11 +6,6 @@ public import NarrowScheduledCapsCm
 public import CofinalOddNarrowCostCm
 public import CofinalFixedIndexClosureCm
 public import ScheduledNativeClockCm
-import all NarrowReachedGroupBillsCm
-import all NarrowScheduledCapsCm
-import all CofinalOddNarrowCostCm
-import all CofinalFixedIndexClosureCm
-import all ScheduledNativeClockCm
 
 @[expose] public section
 

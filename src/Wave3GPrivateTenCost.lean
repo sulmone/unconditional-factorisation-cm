@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenSplit
 public import MainPrivateEntropyCost
-import all Wave3GPrivateTenSplit
 import all MainPrivateEntropyCost
 import all MainPrivateScreenPrice
 

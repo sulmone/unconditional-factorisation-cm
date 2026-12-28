@@ -4,8 +4,6 @@ module
 public import BandRationalCarrierCm
 public import Wave3GPhysicalSourceObs
 public import FifthChildRationalPopulation
-import all BandRationalCarrierCm
-import all Wave3GPhysicalSourceObs
 import all FifthChildRationalPopulation
 
 @[expose] public section

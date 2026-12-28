@@ -5,7 +5,6 @@ public import PairedPublicTargetCm
 public import PairedBandKeyCm
 public import Batteries.Tactic.OpenPrivate
 import all PairedPublicTargetCm
-import all PairedBandKeyCm
 
 public section
 
@@ -29,7 +28,7 @@ set_option maxRecDepth 32000
 abbrev Local := PairedPublicTargetCm.Port
 abbrev Port := Local ⊕ Unit
 
-def bank (scan : Store Local Cell) (certs : List Cell) : Store Port Cell :=
+@[expose] def bank (scan : Store Local Cell) (certs : List Cell) : Store Port Cell :=
   Sum.elim scan (fun _ => certs)
 
 /-- Both raw archives belong to the reached target. Descendant

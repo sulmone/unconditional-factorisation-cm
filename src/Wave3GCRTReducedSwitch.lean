@@ -3,8 +3,6 @@ module
 
 public import Wave3GCRTEndpointCertificate
 public import Wave3GCRTItineraryPort
-import all Wave3GCRTEndpointCertificate
-import all Wave3GCRTItineraryPort
 
 @[expose] public section
 

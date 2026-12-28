@@ -3,9 +3,9 @@ module
 public import ScheduledPrivateClassGuardCm
 public import CompactFactorReturnCm
 public import BitTapePrePad
-import all ScheduledPrivateClassGuardCm
-import all CompactFactorReturnCm
 import all BitTapePrePad
+import all CompactFactorReturnCm
+import all ScheduledPrivateFactorCm
 
 public section
 
@@ -135,7 +135,7 @@ private theorem port_exec (N d : ℕ) (j f c : List Cell) (old : T) (fit : d < N
 
 abbrev Tape := Compact.Stack ⊕ ScheduledPrivateTraceCm.Tape
 
-def bank (c : Store Compact.Stack Cell) (s : Store ScheduledPrivateTraceCm.Tape Cell) : Store Tape Cell :=
+@[expose] def bank (c : Store Compact.Stack Cell) (s : Store ScheduledPrivateTraceCm.Tape Cell) : Store Tape Cell :=
   Sum.elim c s
 
 private def mounted : Link Port Tape where

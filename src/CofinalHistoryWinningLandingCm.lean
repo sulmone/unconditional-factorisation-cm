@@ -3,8 +3,6 @@ module
 
 public import CofinalPrivateHistoryReceiptCm
 public import CofinalClockedBoundedCm
-import all CofinalPrivateHistoryReceiptCm
-import all CofinalClockedBoundedCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import WideReachedQueueCoverageCm
-import all WideReachedQueueCoverageCm
 
 @[expose] public section
 

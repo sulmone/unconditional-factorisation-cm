@@ -4,9 +4,6 @@ module
 public import Wave3GSetupLossCm
 public import Wave3GAuxOneSlotAndProbeCm
 public import Wave3GConstantBatch
-import all Wave3GSetupLossCm
-import all Wave3GAuxOneSlotAndProbeCm
-import all Wave3GConstantBatch
 
 @[expose] public section
 

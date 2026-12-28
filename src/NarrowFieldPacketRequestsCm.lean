@@ -7,11 +7,9 @@ public import PrivateRowChronologyCm
 public import BitTapePackReader
 public import ExpandedRadixRecoveryCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowBulkParityTemplateCm
-import all CompactIndexedArchivePlanCm
 import all PrivateRowChronologyCm
 import all BitTapePackReader
-import all ExpandedRadixRecoveryCm
+import all CompactSourceTemplateCm
 
 public section
 
@@ -34,7 +32,7 @@ inductive Kind where
   | source | evenBulk | oddBulk
   deriving DecidableEq
 
-instance : Fintype Kind := ⟨{.source,.evenBulk,.oddBulk},by intro k;cases k <;> simp⟩
+@[expose] instance : Fintype Kind := ⟨{.source,.evenBulk,.oddBulk},by intro k;cases k <;> simp⟩
 
 abbrev Tape := Walk.Port ⊕ (Unit ⊕ (Kind ⊕ Kind))
 
@@ -45,14 +43,14 @@ def bank (reader : Store Walk.Port Cell) (scratch : List Cell)
   | .inr (.inr (.inl k))=>reversed k
   | .inr (.inr (.inr k))=>output k
 
-def pendingAt : Tape := .inl .src
-def sourceAt : Tape := .inr (.inr (.inr .source))
-def evenAt : Tape := .inr (.inr (.inr .evenBulk))
-def oddAt : Tape := .inr (.inr (.inr .oddBulk))
+@[expose] def pendingAt : Tape := .inl .src
+@[expose] def sourceAt : Tape := .inr (.inr (.inr .source))
+@[expose] def evenAt : Tape := .inr (.inr (.inr .evenBulk))
+@[expose] def oddAt : Tape := .inr (.inr (.inr .oddBulk))
 private def activeAt : Tape := .inl .ctx
 private def spareAt : Tape := .inr (.inl ())
 private def revAt (k : Kind) : Tape := .inr (.inr (.inl k))
-def requestAt (k : Kind) : Tape := .inr (.inr (.inr k))
+@[expose] def requestAt (k : Kind) : Tape := .inr (.inr (.inr k))
 
 private def reader := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def treePort : Pair.Port→Tape
@@ -81,16 +79,16 @@ structure Job where
   coefficients : ∀ j,Call field.code (num j.val) (integer (form j)) coefficientWork
   bound : ∀ j,(form j).natAbs.size≤coefficientWidth
 
-def Job.context (j : Job) : T := .pair (num j.index) j.field.code
-def Job.packet (j : Job) : T := CompactIndexedArchivePlanCm.packet j.index j.field
-def Job.trial (j : Job) (bulk : Bool) : BitYSource.Rank.Request j.field.N :=
+@[expose] def Job.context (j : Job) : T := .pair (num j.index) j.field.code
+@[expose] def Job.packet (j : Job) : T := CompactIndexedArchivePlanCm.packet j.index j.field
+@[expose] def Job.trial (j : Job) (bulk : Bool) : BitYSource.Rank.Request j.field.N :=
   CompactSourceTemplateCm.request bulk j.field j.form j.coefficientWidth j.coefficientWork j.coefficients j.bound
-def Job.source (j : Job) : T := Trial.request j.context (j.trial false)
-def Job.bulkInput (j : Job) : T := NarrowBulkParityTemplateCm.input (j.trial true) j.context j.field.window.upper
-def Job.bulk (j : Job) (odd : Bool) : T :=
+@[expose] def Job.source (j : Job) : T := Trial.request j.context (j.trial false)
+@[expose] def Job.bulkInput (j : Job) : T := NarrowBulkParityTemplateCm.input (j.trial true) j.context j.field.window.upper
+@[expose] def Job.bulk (j : Job) (odd : Bool) : T :=
   Trial.request j.context (NarrowBulkParityTemplateCm.request (j.trial true) j.field.window.upper odd)
 
-def Job.request (j : Job) : Kind→T
+@[expose] def Job.request (j : Job) : Kind→T
   | .source=>j.source
   | .evenBulk=>j.bulk false
   | .oddBulk=>j.bulk true
@@ -131,8 +129,8 @@ private def lap :=
 
 def block := (((lap.loop pendingAt).seq (orient .source)).seq (orient .evenBulk)).seq (orient .oddBulk)
 
-def input (js : List Job) := batch Job.packet js
-def requests (k : Kind) (js : List Job) := batch (fun j=>j.request k) js
+@[expose] def input (js : List Job) := batch Job.packet js
+@[expose] def requests (k : Kind) (js : List Job) := batch (fun j=>j.request k) js
 def start (js : List Job) : Store Tape Cell :=
   bank (Walk.place (input js) .nil []) [] (fun _=>[]) (fun _=>[])
 def done (js : List Job) : Store Tape Cell :=
@@ -205,7 +203,7 @@ private theorem localTree (left saved : List Cell) (rev : Kind→List Cell)
     | flag=>exact (absent tree _ off .second rfl).elim
   · rcases p with (⟨⟩|(_|_)) <;> rfl
 
-def add (rev : Kind→List Cell) (k : Kind) (x : T) : Kind→List Cell :=
+@[expose] def add (rev : Kind→List Cell) (k : Kind) (x : T) : Kind→List Cell :=
   fun i=>if i=k then (segment x).reverse++rev k else rev i
 
 private theorem emitted (left saved : List Cell) (rev : Kind→List Cell) (k : Kind) (x : T) :

@@ -6,6 +6,7 @@ public import MainActualLevelTapeCm
 public import Batteries.Tactic.OpenPrivate
 import all MainMarkedLevelTapeNumbersCm
 import all MainActualLevelTapeCm
+public import MainLevelTapeNumbersCm
 import all MainLevelTapeNumbersCm
 
 public section

@@ -3,8 +3,6 @@ module
 public import Mathlib
 public import CorankFreeConstant
 public import RelaxedAuxiliaryTree
-import all CorankFreeConstant
-import all RelaxedAuxiliaryTree
 
 @[expose] public section
 

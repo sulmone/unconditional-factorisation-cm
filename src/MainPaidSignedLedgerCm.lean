@@ -4,9 +4,10 @@ module
 public import MainPaidSignedRowCm
 public import InitialMainSignedLedgerCm
 public import Batteries.Tactic.OpenPrivate
-import all MainPaidSignedRowCm
 import all InitialMainSignedLedgerCm
+public import CappedPrivateDescendantWalkCm
 import all CappedPrivateDescendantWalkCm
+public import CappedPrivateDescendantBatchCm
 import all CappedPrivateDescendantBatchCm
 
 public section

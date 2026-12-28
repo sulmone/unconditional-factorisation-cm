@@ -5,9 +5,6 @@ public import Wave3GConditionedPrice
 public import Wave3GAncestorCofactor
 public import Wave3GProjectedEndpoint
 public import AuxiliaryFieldGeometry
-import all Wave3GConditionedPrice
-import all Wave3GAncestorCofactor
-import all Wave3GProjectedEndpoint
 import all AuxiliaryFieldGeometry
 
 @[expose] public section

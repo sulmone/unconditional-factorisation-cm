@@ -4,7 +4,6 @@ module
 public import ReachedNarrowCRTLiveSquareCm
 public import PairedBandRuleSemanticsCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedNarrowCRTLiveSquareCm
 import all PairedBandRuleSemanticsCm
 
 @[expose] public section

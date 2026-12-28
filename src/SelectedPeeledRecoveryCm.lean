@@ -3,7 +3,6 @@ module
 
 public import SelectedPeeledSquareCm
 public import ReachedSignedEndpointCm
-import all SelectedPeeledSquareCm
 import all ReachedSignedEndpointCm
 
 @[expose] public section

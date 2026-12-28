@@ -7,9 +7,6 @@ public import ExactAuxProbeSourceMountCm
 public import SetupFromGeometryCm
 public import Batteries.Tactic.OpenPrivate
 import all PlannedCompactSetupCm
-import all EnumeratedExactAuxNumericCm
-import all ExactAuxProbeSourceMountCm
-import all SetupFromGeometryCm
 
 public section
 

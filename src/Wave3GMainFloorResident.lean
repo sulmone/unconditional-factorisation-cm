@@ -7,12 +7,6 @@ public import Wave3GMainFloorVariance
 public import Wave3GMainFloorResidentTail
 public import Wave3GMainFloorTypical
 public import Wave3GMainTerminalTape
-import all Wave3GMainFloorMean
-import all Wave3GMainFloorRef
-import all Wave3GMainFloorVariance
-import all Wave3GMainFloorResidentTail
-import all Wave3GMainFloorTypical
-import all Wave3GMainTerminalTape
 import all MainRoutedOwnTail
 
 @[expose] public section

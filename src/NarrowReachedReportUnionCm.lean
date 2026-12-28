@@ -3,8 +3,6 @@ module
 
 public import NarrowAlgebraicReaderReachedCm
 public import NarrowReportMissCm
-import all NarrowAlgebraicReaderReachedCm
-import all NarrowReportMissCm
 
 @[expose] public section
 

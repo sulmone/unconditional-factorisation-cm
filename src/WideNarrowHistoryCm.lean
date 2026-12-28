@@ -5,7 +5,6 @@ public import WideNarrowReceiptCm
 public import BitTapePackSurvey
 public import BitTapePackWire
 public import Batteries.Tactic.OpenPrivate
-import all WideNarrowReceiptCm
 import all BitTapePackSurvey
 import all BitTapePackWire
 

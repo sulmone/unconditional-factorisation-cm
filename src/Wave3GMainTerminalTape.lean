@@ -4,9 +4,6 @@ module
 public import Wave3GResidentMainPoint
 public import Wave3GPhysicalFibreTape
 public import Wave3GMainTerminalGuard
-import all Wave3GResidentMainPoint
-import all Wave3GPhysicalFibreTape
-import all Wave3GMainTerminalGuard
 
 @[expose] public section
 

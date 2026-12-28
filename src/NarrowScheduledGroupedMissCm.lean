@@ -2,7 +2,6 @@
 module
 
 public import NarrowScheduledCapsCm
-import all NarrowScheduledCapsCm
 
 @[expose] public section
 

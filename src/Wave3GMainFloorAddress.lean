@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainTerminalAddress
-import all Wave3GMainTerminalAddress
 import all LateAuxiliaryMarkNormalization
 import all NativeAuxiliarySamplerLaw
 

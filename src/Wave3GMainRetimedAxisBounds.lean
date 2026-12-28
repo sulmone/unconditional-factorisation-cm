@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRetimedAxisShape
 public import Wave3GMainRoutedCrop
-import all Wave3GMainRetimedAxisShape
-import all Wave3GMainRoutedCrop
 
 @[expose] public section
 

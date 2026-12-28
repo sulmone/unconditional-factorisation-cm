@@ -5,9 +5,7 @@ public import MainMarkedCofinalLevelCm
 public import MainCofinalResidentMountCm
 public import MainMarkedResidentInstallCm
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedCofinalLevelCm
 import all MainCofinalResidentMountCm
-import all MainMarkedResidentInstallCm
 
 public section
 
@@ -47,7 +45,7 @@ private def combine (tableCode floorCode : T) : T := .pair (start tableCode floo
 
 def program : T := combine tableProgram MainActualFloorPacketCm.program
 
-def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def fare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   tableFare q a b positive lo+MainActualFloorPacketCm.fare (query q a b positive lo)+100
 
 private theorem combined (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) (tail tag : T)

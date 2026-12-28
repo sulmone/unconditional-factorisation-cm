@@ -3,8 +3,6 @@ module
 
 public import MainHybridReturnedRationalCm
 public import CappedPrivateDescendantDemandCm
-import all MainHybridReturnedRationalCm
-import all CappedPrivateDescendantDemandCm
 
 @[expose] public section
 

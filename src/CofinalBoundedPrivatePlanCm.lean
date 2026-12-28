@@ -4,9 +4,6 @@ module
 public import CofinalQuotaGuardPlanCm
 public import CofinalPrivateHistoryPlanCm
 public import Wave3GPrivateTenArray64
-import all CofinalQuotaGuardPlanCm
-import all CofinalPrivateHistoryPlanCm
-import all Wave3GPrivateTenArray64
 
 @[expose] public section
 

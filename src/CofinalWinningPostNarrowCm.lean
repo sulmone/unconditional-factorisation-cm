@@ -4,10 +4,9 @@ module
 public import CofinalWinningDriverCm
 public import WideEnumeratedReachedPrefixCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWinningDriverCm
-import all WideEnumeratedReachedPrefixCm
+public import CofinalNarrowWideStageCm
 import all CofinalNarrowWideStageCm
-import all NarrowWideDirectRecoveryCm
+public import NarrowWideDirectRecoveryCm
 
 public section
 

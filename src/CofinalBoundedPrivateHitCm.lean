@@ -4,8 +4,6 @@ module
 public import CofinalBoundedPrivatePlanCm
 public import CofinalQuotaPathHistoryCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalBoundedPrivatePlanCm
-import all CofinalQuotaPathHistoryCm
 
 @[expose] public section
 

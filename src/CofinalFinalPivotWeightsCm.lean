@@ -2,7 +2,6 @@
 module
 
 public import PairedBandRuleSemanticsCm
-import all PairedBandRuleSemanticsCm
 
 @[expose] public section
 

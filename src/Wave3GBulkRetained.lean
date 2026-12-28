@@ -4,9 +4,6 @@ module
 public import Wave3GRationalNearGuard
 public import Wave3GCollisionRate
 public import Wave3GBulkMass
-import all Wave3GRationalNearGuard
-import all Wave3GCollisionRate
-import all Wave3GBulkMass
 
 @[expose] public section
 

@@ -7,12 +7,6 @@ public import CofinalOversampleProductionObservedCm
 public import Wave3GAuxOneSlotAndProbeCm
 public import Wave3GSharedUnitSpillCm
 public import Wave3GGoldenPathExecCm
-import all CofinalNativeCRTOutputCm
-import all CofinalRealizedNativeCRTReceiptCm
-import all CofinalOversampleProductionObservedCm
-import all Wave3GAuxOneSlotAndProbeCm
-import all Wave3GSharedUnitSpillCm
-import all Wave3GGoldenPathExecCm
 
 public section
 
@@ -154,7 +148,7 @@ theorem FibrePackage.toReceipt
     pkg.earlyReturn pkg.visitedEndpoint pkg.ran
 
 /-- Construct the realized CRT `View` from `FibrePackage` and an explicit `actual` output store. -/
-def realizedView
+@[expose] def realizedView
     (C : CofinalPublicWinningTailCm.Checked)
     (privateRates : Parameters) (clock before fresh budget : ℕ)
     (actual : Classes u v → Draws u v (raw (u * v) (B privateRates) (ζ privateRates)) → List Bool → Store Compact.Stack Cell)

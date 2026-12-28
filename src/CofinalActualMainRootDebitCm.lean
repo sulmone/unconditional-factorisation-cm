@@ -2,7 +2,6 @@
 module
 
 public import MainTenSourceQuotaCm
-import all MainTenSourceQuotaCm
 
 @[expose] public section
 

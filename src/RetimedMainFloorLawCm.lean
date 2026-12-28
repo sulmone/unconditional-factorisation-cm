@@ -1,7 +1,6 @@
 module
 
 public import RetimedMainFloorOrdinaryCm
-import all RetimedMainFloorOrdinaryCm
 
 @[expose] public section
 

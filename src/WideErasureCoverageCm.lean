@@ -5,8 +5,6 @@ public import WideCompletionGateCm
 public import SuccessfulDescendantMaskCm
 public import HistoryDemandInitialCoverageCm
 public import Batteries.Tactic.OpenPrivate
-import all WideCompletionGateCm
-import all SuccessfulDescendantMaskCm
 import all HistoryDemandInitialCoverageCm
 import all HistoryDemandClosureCm
 import all PrivateRadixTableCm

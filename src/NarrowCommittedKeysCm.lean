@@ -5,7 +5,6 @@ public import ReachedNarrowCRTCommitRulesCm
 public import WideReachedQueueCoverageCm
 public import Batteries.Tactic.OpenPrivate
 import all ReachedNarrowCRTCommitRulesCm
-import all WideReachedQueueCoverageCm
 
 @[expose] public section
 

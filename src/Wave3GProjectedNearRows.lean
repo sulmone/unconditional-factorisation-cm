@@ -27,7 +27,6 @@ module
 
 public import Wave3GPositiveRows
 public import OriginalMainProxyRadial
-import all Wave3GPositiveRows
 import all OriginalMainProxyRadial
 
 @[expose] public section

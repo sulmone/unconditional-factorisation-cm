@@ -3,8 +3,6 @@ module
 
 public import NarrowCensusRankCountCm
 public import Wave3GPairSourcePopulation
-import all NarrowCensusRankCountCm
-import all Wave3GPairSourcePopulation
 
 @[expose] public section
 

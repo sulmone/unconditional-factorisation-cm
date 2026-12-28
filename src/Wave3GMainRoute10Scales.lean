@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRoute10
 public import CoppersmithUnaryPeeling
-import all Wave3GMainRoute10
-import all CoppersmithUnaryPeeling
 
 @[expose] public section
 

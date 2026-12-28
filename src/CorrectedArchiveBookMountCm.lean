@@ -5,8 +5,6 @@ public import CorrectedArchiveFrameCm
 public import CompactProbeSlotGuardCm
 public import CompactSourcePlanCm
 public import Batteries.Tactic.OpenPrivate
-import all CorrectedArchiveFrameCm
-import all CompactProbeSlotGuardCm
 import all CompactSourcePlanCm
 
 public section
@@ -30,12 +28,12 @@ set_option maxRecDepth 28000
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def input (book : T) (archive : Archive) : T := .pair book archive.tree
+@[expose] def input (book : T) (archive : Archive) : T := .pair book archive.tree
 
 private def countBody : T :=
   .branch .arg (.literal (num 0)) (.app succCode (.app .self T.arg.snd.snd))
 
-def countFee : ℕ → ℕ
+@[expose] def countFee : ℕ → ℕ
   | 0 => 8
   | n + 1 => countFee n + 15 * n.size + 24
 
@@ -69,10 +67,10 @@ private def body : T :=
 
 def program : T := .pair body .nil
 
-def visits (r : Request) :=
+@[expose] def visits (r : Request) :=
   CompactProbeSlotGuardCm.fee r.archive.field + countFee r.count + CorrectedArchiveFrameCm.visits r + 75
 
-def savedBook (r : Request) := Wave3GCompactProbeMount.encoded r.fields (some r.probes)
+@[expose] def savedBook (r : Request) := Wave3GCompactProbeMount.encoded r.fields (some r.probes)
 
 theorem ready (r : Request) :
     Call program (input (savedBook r) r.archive) (.pair (frame r) (.bit true)) (visits r) := by
@@ -117,7 +115,7 @@ def build := TreeIO.body program
 
 def block := ((addPart bookPort).seq arm).seq (pairLink.subcall build)
 
-def mountFee (s : Store FreshSetupEntryCm.Tape Cell) (work : ℕ) :=
+@[expose] def mountFee (s : Store FreshSetupEntryCm.Tape Cell) (work : ℕ) :=
   5 * (s bookPort).length + 9 + 1 + 1 + 1 + work
 
 theorem mounted (s : Store FreshSetupEntryCm.Tape Cell) (book : T) (archive : Archive)

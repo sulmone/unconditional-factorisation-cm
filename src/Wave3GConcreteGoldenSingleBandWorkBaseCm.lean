@@ -15,33 +15,41 @@ public import NarrowOrderedGroupDepthCm
 public import NarrowUniformCarrierRateCm
 public import NarrowFieldPacketWidthCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenNarrowPlanBridgeCm
-import all CofinalOddNarrowReachedClockCm
-import all NarrowOddReentryCostCm
-import all NarrowOddCommitOrdinalRateCm
-import all NarrowPacketControlRateCm
-import all NarrowPaidGroupRateCm
-import all NarrowSizedPlannerBudgetCm
-import all BulkMarkedBatchRateCm
-import all NarrowOddTicketChargeCm
-import all NarrowOddTrieEnvelopeCm
-import all NarrowOrderedGroupDepthCm
 import all NarrowUniformCarrierRateCm
-import all NarrowFieldPacketWidthCm
+public import NarrowBandCommitQueueCm
 import all NarrowBandCommitQueueCm
+public import BandShellRequestsCm
 import all BandShellRequestsCm
+public import NarrowSourceTicketCellsCm
 import all NarrowSourceTicketCellsCm
+public import BulkMarkedRadixEmitCm
 import all BulkMarkedRadixEmitCm
+public import NarrowOddSourceNeedCm
 import all NarrowOddSourceNeedCm
+public import NarrowOddHitSelectCm
 import all NarrowOddHitSelectCm
+public import NarrowAllHitChronologyCm
 import all NarrowAllHitChronologyCm
+public import CompactSourceTemplateCm
 import all CompactSourceTemplateCm
+public import NarrowCensusCapsWireCm
 import all NarrowCensusCapsWireCm
+public import CompactIndexedSourceScanCm
 import all CompactIndexedSourceScanCm
+public import NarrowSourceTicketBatchCm
 import all NarrowSourceTicketBatchCm
+public import BulkMarkedReportBatchCm
 import all BulkMarkedReportBatchCm
+public import NarrowHistoryCapsMountCm
 import all NarrowHistoryCapsMountCm
+public import NarrowHistoryBandWireMountCm
 import all NarrowHistoryBandWireMountCm
+import all NarrowOddHistoryCallbackCm
+import all NarrowOddCertificateCommitCm
+import all NarrowOddLiveCommitCm
+import all NarrowOddTargetCommitQueueCm
+import all NarrowCensusFieldsCm
+import all BandCandidateCm
 
 public section
 
@@ -465,7 +473,7 @@ theorem archive_components_le (a : Archive) :
 /-! ### Section 2. Cubic Caps & `Rate` Bounds for `shiftBookFee` and `NarrowOddLedgerCommitCm.price` -/
 
 /-- Constant structural overhead in `width (shiftedBook book)`. -/
-def shiftedBookBaseConst : ℕ :=
+@[expose] def shiftedBookBaseConst : ℕ :=
   width BitTape.Probe.Cache.choose + 2 * width BitTape.Probe.Cache.dispatch + 20
 
 /-- Explicit `width (shiftedBook book)` bound linear in `width book`. -/
@@ -484,7 +492,7 @@ theorem width_shiftedBook_le (book : T) :
   omega
 
 /-- Monotone cubic upper bound on `shiftBookFee book` avoiding `(TreeIO.each _).choose`! -/
-def shiftBookFeeCap (bookWidth : ℕ) : ℕ :=
+@[expose] def shiftBookFeeCap (bookWidth : ℕ) : ℕ :=
   3 * bookWidth + 7 +
     TreeIO.cubic shiftBookProgram
       (40 * bookWidth + 40 * (4 * bookWidth + shiftedBookBaseConst) + 64 + 40)
@@ -684,7 +692,7 @@ theorem commitSlotFeeCap_rate {X : ℕ → Type} {η_b η_v η_max : ℝ}
 
 /-- Bound `NarrowOddCertificateSurveyCm.visits xs` from `xs.length ≤ maxItems`, per-item `oneFee ≤ oneFeeCap`,
 and per-item `width (CorrectedArchiveFrameCm.frame it.job) ≤ frameWidthCap`. -/
-def slotSurveyVisitsCap (maxItems oneFeeCap frameWidthCap : ℕ) : ℕ :=
+@[expose] def slotSurveyVisitsCap (maxItems oneFeeCap frameWidthCap : ℕ) : ℕ :=
   maxItems * (oneFeeCap + 48 * (frameWidthCap + 2) + 50) + 23
 
 theorem slotSurveyVisitsCap_mono {m₁ m₂ f₁ f₂ w₁ w₂ : ℕ}
@@ -750,7 +758,7 @@ theorem survey_display_len_le (xs : List NarrowOddCertificateSurveyCm.Item)
 
 /-- Coin-independent `Rate 0` upper bound on `width r.archive.tree` for every request `r`
 decoded from any `NarrowOrderedGroupReaderCm.reader` pass at trial limit `L`! -/
-def decodedArchiveRoom (N L : ℕ) : ℕ :=
+@[expose] def decodedArchiveRoom (N L : ℕ) : ℕ :=
   BandCandidateCm.jobWidth N L + NarrowRationalCarrierWidthCm.room N L +
     Trial.fs (3 * N.size + 1) + 3
 
@@ -1014,11 +1022,11 @@ theorem label_sizes_of_key_lt {l : Label} {w : ℕ} (hk : BulkMarkedDictionaryCm
   omega
 
 /-- Upper bound on `width (BandShellRequestsCm.input r)` when `width r.archive.tree ≤ A`. -/
-def shellInputWidthCap (A loSize hiSize : ℕ) : ℕ :=
+@[expose] def shellInputWidthCap (A loSize hiSize : ℕ) : ℕ :=
   A + 4 * loSize + 4 * hiSize + 4
 
 /-- Upper bound on `BandShellRequestsCm.room r` when `width r.archive.tree ≤ A`. -/
-def shellBasicRoomCap (A loSize hiSize : ℕ) : ℕ :=
+@[expose] def shellBasicRoomCap (A loSize hiSize : ℕ) : ℕ :=
   6 * A + loSize + hiSize + 2
 
 theorem shell_request_basic_bounds (r : Request) {A loSize hiSize : ℕ}
@@ -1057,7 +1065,7 @@ theorem shell_request_basic_bounds (r : Request) {A loSize hiSize : ℕ}
   exact ⟨hBndW, hInpW, hRoom, hVis, hLabLen⟩
 
 /-- 1. `Rate 0` majorant for `NarrowPacketShellPassCm.fits lo hi M rs`. -/
-def shellFrameRoomCap (A loSize hiSize : ℕ) : ℕ :=
+@[expose] def shellFrameRoomCap (A loSize hiSize : ℕ) : ℕ :=
   100 * (shellInputWidthCap A loSize hiSize + 1) + 60
 
 theorem shellFrameRoomCap_mono {A₁ A₂ l₁ l₂ h₁ h₂ : ℕ}
@@ -1236,7 +1244,7 @@ theorem srcTicketItemRoomCap_fits (srcReports : List NarrowSourceTicketBatchCm.R
   · unfold srcTicketItemRoomCap; omega
 
 /-- 3. `Rate 0` majorant for `width (BulkMarkedArchiveCm.marked ordinary tag).tree` (`bOrd` & `OOrd`). -/
-def markedWitnessByteRoomCap (A wNum : ℕ) : ℕ :=
+@[expose] def markedWitnessByteRoomCap (A wNum : ℕ) : ℕ :=
   7 * A + 12 * wNum + 20
 
 theorem markedWitnessByteRoomCap_mono {A₁ A₂ w₁ w₂ : ℕ} (hA : A₁ ≤ A₂) (hw : w₁ ≤ w₂) :
@@ -1313,13 +1321,13 @@ theorem marked_archive_width_le (ordinary : Archive) (tag : Label) {A wNum : ℕ
   omega
 
 /-- 4. `Rate 0` majorant for `MOrd = ordReportCap wNum ordReports` in `NarrowOddOrdinarySupplyCm.reached`. -/
-def ordEmitJobRoomCap (A loSize wNum : ℕ) : ℕ :=
+@[expose] def ordEmitJobRoomCap (A loSize wNum : ℕ) : ℕ :=
   wNum + markedWitnessByteRoomCap A wNum +
     (A * (300 * (wNum + 2 * A + 1)) + 98) +
     (A * (100 * loSize + 150) + 10) +
     (270 + 5 * BitYReconstructEncounter.arith (4 * wNum)) + 150
 
-def ordEmitJobOutCap (A wNum : ℕ) : ℕ :=
+@[expose] def ordEmitJobOutCap (A wNum : ℕ) : ℕ :=
   wNum + markedWitnessByteRoomCap A wNum + 3
 
 def ordEmitOneJobCap (A loSize wNum : ℕ) : ℕ :=
@@ -1503,7 +1511,7 @@ theorem ordReportCap_le_room (wNum : ℕ) (ordReports : List BulkMarkedReportBat
   · unfold ordEmitItemRoomCap; omega
 
 /-- 5. `Rate 0` majorant for `UOrd = sourceFencesCap wNum srcReqs hSpanFit`. -/
-def sourceFencesItemRoomCap (A loSize hiSize wNum : ℕ) : ℕ :=
+@[expose] def sourceFencesItemRoomCap (A loSize hiSize wNum : ℕ) : ℕ :=
   (shellBasicRoomCap A loSize hiSize + A + 2 * wNum + A + 50) +
     shellInputWidthCap A loSize hiSize + 8 * wNum + 10
 
@@ -1584,10 +1592,10 @@ theorem sourceFencesCap_le_room (wNum : ℕ) (srcReqs : List Request)
 
 /-- 6. Explicit `Rate 0` per-source room majorants `(OOrd, WOrd, SOrd, BOrd)` and envelope for
 `NarrowOddSourceQueueCm.Trace` + `NarrowOddSourceLapCm.price`. -/
-def sourceTrieWidthCap (A : ℕ) : ℕ :=
+@[expose] def sourceTrieWidthCap (A : ℕ) : ℕ :=
   1 + A * (4 * A + 8)
 
-def sourceHeaderWidthCap (A : ℕ) : ℕ :=
+@[expose] def sourceHeaderWidthCap (A : ℕ) : ℕ :=
   A + (4 * A + 1) + (sourceTrieWidthCap A + (4 * A + 1) + 1) + 2
 
 def sourceScanRoomCap (A wNum : ℕ) : ℕ :=
@@ -1596,11 +1604,11 @@ def sourceScanRoomCap (A wNum : ℕ) : ℕ :=
     80 * markedWitnessByteRoomCap A wNum + 15 * A + 260 +
     sourceHeaderWidthCap A + markedWitnessByteRoomCap A wNum + 10
 
-def sourceCollectRoomCap (A wNum : ℕ) : ℕ :=
+@[expose] def sourceCollectRoomCap (A wNum : ℕ) : ℕ :=
   80 + markedWitnessByteRoomCap A wNum +
     (2 * (4 * A + 1) + A + (A * (markedWitnessByteRoomCap A wNum + 1) + 1) + 4)
 
-def certRecordRoomCap (A wNum : ℕ) : ℕ :=
+@[expose] def certRecordRoomCap (A wNum : ℕ) : ℕ :=
   (4 * A + 1) + (A + 1 + A * (markedWitnessByteRoomCap A wNum + 1) + 1) + 2
 
 def sourceLapEnvelopeRoomCap (A loSize hiSize wNum : ℕ) : ℕ :=
@@ -1750,7 +1758,7 @@ theorem sourceLapEnvelopeRoomCap_rate {X : ℕ → Type} {A loSize hiSize wNum :
   exact hLoc.add hHit
 
 /-- 7. `Rate 0` majorant for `MDense = denseRowCap denseJobs` in `NarrowOddTargetDenseSupplyCm.reached`. -/
-def denseRowRoomCap (A wNum wTarget : ℕ) : ℕ :=
+@[expose] def denseRowRoomCap (A wNum wTarget : ℕ) : ℕ :=
   wTarget + certRecordRoomCap A wNum + (4 * wTarget + 1) + 40
 
 theorem denseRowRoomCap_mono {A₁ A₂ w₁ w₂ t₁ t₂ : ℕ}
@@ -2412,7 +2420,7 @@ theorem width_follow_le : ∀ (path : List Bool) (t : T),
   | false :: rest, t => (width_follow_le rest t.left).trans (width_left_le t)
   | true :: rest, t => (width_follow_le rest t.right).trans (width_right_le t)
 
-def residentProjFeeCap (path : List Bool) (inW outW : ℕ) : ℕ :=
+@[expose] def residentProjFeeCap (path : List Bool) (inW outW : ℕ) : ℕ :=
   3 * inW + 4 * outW + 15 +
     TreeIO.cubic (RunBandPlanCm.select path)
       (40 * inW + 40 * (outW + 4) + RunBandPlanCm.selectFee path + 40)
@@ -2606,7 +2614,7 @@ theorem capsMount_exec_bounded (m : Store NarrowHistoryShellMountCm.Tape Cell)
   omega
 
 /-- 2. `NarrowHistoryBandWireMountCm.block` bounded execution & `Rate 0` cap. -/
-def bandWireMountCap (bandW : ℕ) : ℕ :=
+@[expose] def bandWireMountCap (bandW : ℕ) : ℕ :=
   10 * bandW +
     TreeIO.cubic NarrowBandContextWireCm.boundProgram
       (40 * bandW + 40 * (bandW + 4) + 40 + 40) +

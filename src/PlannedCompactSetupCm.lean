@@ -3,8 +3,6 @@ module
 
 public import AfterNumericSetupCm
 public import ProbeSourceMountCm
-import all AfterNumericSetupCm
-import all ProbeSourceMountCm
 
 public section
 
@@ -25,11 +23,11 @@ set_option maxHeartbeats 5300000
 abbrev Core := FreshSetupEntryCm.Tape
 abbrev Tape := Core ⊕ (Unit ⊕ ProbeSourceMountCm.Port)
 
-def probeHeader : Core := .inl (.inr (.inr (some false)))
-def probeClock : Core := .inl (.inr (.inr (some true)))
-def geometryTape : Core := .inl (.inl .d)
+@[expose] def probeHeader : Core := .inl (.inr (.inr (some false)))
+@[expose] def probeClock : Core := .inl (.inr (.inr (some true)))
+@[expose] def geometryTape : Core := .inl (.inl .d)
 
-def store (m : Store Core Cell) (plan : List Cell) (scratch : Store ProbeSourceMountCm.Port Cell) :
+@[expose] def store (m : Store Core Cell) (plan : List Cell) (scratch : Store ProbeSourceMountCm.Port Cell) :
     Store Tape Cell
   | .inl i => m i
   | .inr (.inl ()) => plan
@@ -81,11 +79,11 @@ def block :=
   ((entry.subcall EnumeratedFreshNumericCm.block).seq (probes.subcall ProbeSourceMountCm.block)).draw.seq
     (setup.drawSub AfterNumericSetupCm.full)
 
-def schedulePlan (q : Query) := EnumeratedFreshNumericCm.plan q.knobs (ProbePlanNumbersCm.rest q)
+@[expose] def schedulePlan (q : Query) := EnumeratedFreshNumericCm.plan q.knobs (ProbePlanNumbersCm.rest q)
 
-def index (q : Query) (padding : ℕ) := EnumeratedScheduleCm.index (schedulePlan q) padding
+@[expose] def index (q : Query) (padding : ℕ) := EnumeratedScheduleCm.index (schedulePlan q) padding
 
-def begin (q : Query) (padding : ℕ) :=
+@[expose] def begin (q : Query) (padding : ℕ) :=
   let k := index q padding
   store (bank (source q.N (BitTapeClockCm.packedIndex k q.N) (BitYCutoffCm.f k q.N)) (blank [] 0) [] [])
     [] (fun _ => [])

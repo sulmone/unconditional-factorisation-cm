@@ -5,7 +5,7 @@ public import CofinalMixedSourcesLiveCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalMixedSourcesLiveCm
 import all CofinalWinningMixedCm
-import all CofinalWinningRecoveryBootCm
+public import CofinalWinningRecoveryBootCm
 
 @[expose] public section
 

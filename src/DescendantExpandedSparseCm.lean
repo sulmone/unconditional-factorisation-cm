@@ -5,10 +5,6 @@ public import SuccessfulDescendantMaskCm
 public import ExpandedSparseCm
 public import ExpandedSignedLedgerAppendCm
 public import CompletedPrivateQuotaGateCm
-import all SuccessfulDescendantMaskCm
-import all ExpandedSparseCm
-import all ExpandedSignedLedgerAppendCm
-import all CompletedPrivateQuotaGateCm
 
 public section
 
@@ -34,16 +30,16 @@ abbrev Port := Count ⊕ (Frames ⊕ (Sparse ⊕ (Bool ⊕ Unit)))
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def sparsePacket (rs : List Record) (n : ℕ) (stream : Stream) (cursor : ℕ) :=
+@[expose] def sparsePacket (rs : List Record) (n : ℕ) (stream : Stream) (cursor : ℕ) :=
   let A := rows rs
   let r := Fintype.card (Fin A.length)
   let c := Fintype.card (Fin (LatePublicSparseErasure.keys id A).length)
   Packet.sample n.log2 r c (width r) stream cursor
 
-def sparseCoins (rs : List Record) (n : ℕ) (stream : Stream) (cursor : ℕ) :=
+@[expose] def sparseCoins (rs : List Record) (n : ℕ) (stream : Stream) (cursor : ℕ) :=
   LiteralSparsePacket.write (sparsePacket rs n stream cursor)
 
-def sparseAnswer (rs : List Record) {n : ℕ} (positive : 0 < n) (fit : n ≤ (rows rs).length)
+@[expose] def sparseAnswer (rs : List Record) {n : ℕ} (positive : 0 < n) (fit : n ≤ (rows rs).length)
     (stream : Stream) (cursor : ℕ) :=
   let pattern := LedgerWiedemannCm.rowPattern (rows rs) (ExpandedLedgerSurveyCm.sortedRows rs)
   let packet := sparsePacket rs n stream cursor
@@ -52,11 +48,11 @@ def sparseAnswer (rs : List Record) {n : ℕ} (positive : 0 < n) (fit : n ≤ (r
   let vectors := Law.seeds seed pattern ((), packet.2)
   (canonical seed pattern mark vectors).reply
 
-def answerAt : Sparse := .inl CorrectedPrefixSolveCm.answer
-def statusAt : Sparse := .inl CorrectedPrefixSolveCm.status
+@[expose] def answerAt : Sparse := .inl CorrectedPrefixSolveCm.answer
+@[expose] def statusAt : Sparse := .inl CorrectedPrefixSolveCm.status
 
 
-def bank (count : Store Count Cell) (frames : Store Frames Cell) (solve : Store Sparse Cell)
+@[expose] def bank (count : Store Count Cell) (frames : Store Frames Cell) (solve : Store Sparse Cell)
     (quota ready tmp : List Cell) : Store Port Cell
   | .inl p => count p
   | .inr (.inl p) => frames p
@@ -65,13 +61,13 @@ def bank (count : Store Count Cell) (frames : Store Frames Cell) (solve : Store 
   | .inr (.inr (.inr (.inl true))) => ready
   | .inr (.inr (.inr (.inr ()))) => tmp
 
-def frameSource : Frames := .inr (.inr ())
-def countDest : Sparse := .inl (.inr false)
+@[expose] def frameSource : Frames := .inr (.inr ())
+@[expose] def countDest : Sparse := .inl (.inr false)
 private def frameDest : Sparse := .inl (.inl (.inl (.inl (some .forward))))
 private def scratch : Port := .inr (.inr (.inr (.inr ())))
 private def readyWire : Port := .inr (.inr (.inr (.inl true)))
 
-def copyCount := Block.copy (.inl SuccessfulDescendantMaskCm.cleanCount : Port)
+@[expose] def copyCount := Block.copy (.inl SuccessfulDescendantMaskCm.cleanCount : Port)
   (.inr (.inr (.inl countDest))) (by nofun)
 private def copyRows := Block.copy (.inr (.inl frameSource) : Port) scratch (by nofun)
 
@@ -135,7 +131,7 @@ private def accept := installFrames.draw.seq (solveLink.drawSub ExpandedSparseCm
 private def passes (v : View Port Cell) := v readyWire == some (.bit true)
 def block := (copyCount.seq gate).draw.seq (Draw.Block.choose passes accept reject)
 
-def selected {A : Type} (rows : List A) (mask : List Bool) : List A :=
+@[expose] def selected {A : Type} (rows : List A) (mask : List Bool) : List A :=
   ((rows.zip mask).filter Prod.snd).map Prod.fst
 
 theorem selected_count {A : Type} (rows : List A) (mask : List Bool) (shape : rows.length = mask.length) :
@@ -152,7 +148,7 @@ theorem selected_count {A : Type} (rows : List A) (mask : List Bool) (shape : ro
       simp only [selected, List.length_map] at tail
       cases b <;> simp [selected, tail]
 
-def gateFee (n q : ℕ) :=
+@[expose] def gateFee (n q : ℕ) :=
   3*n.size+4+1+CompletedPrivateQuotaGateCm.price n q
 
 theorem measured (count : Store Count Cell) (frames : Store Frames Cell) (n q : ℕ)
@@ -182,7 +178,7 @@ theorem measured (count : Store Count Cell) (frames : Store Frames Cell) (n q : 
     (by rintro (_|(_|(_|(b|u)))) h; rfl; rfl; rfl; cases b <;> cases h; cases u; rfl)
   simpa only [gateFee, safe, copyCount, gate, Compact.bin_len] using copied.seq checked
 
-def frameFee (rs : List Record) :=
+@[expose] def frameFee (rs : List Record) :=
   3*(ExpandedSignedLedgerAppendCm.stream rs).length+4+1+((ExpandedSignedLedgerAppendCm.stream rs).length+1)
 
 theorem installed (count : Store Count Cell) (frames : Store Frames Cell) (rs : List Record) (n : ℕ)

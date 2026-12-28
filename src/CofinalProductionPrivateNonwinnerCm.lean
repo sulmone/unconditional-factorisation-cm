@@ -3,8 +3,6 @@ module
 
 public import CofinalGuardedIdealFloorCm
 public import CofinalIdealPrivatePrefixCm
-import all CofinalGuardedIdealFloorCm
-import all CofinalIdealPrivatePrefixCm
 
 @[expose] public section
 

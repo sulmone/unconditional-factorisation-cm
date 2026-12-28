@@ -4,9 +4,6 @@ module
 public import MainMarkedOctaveNormalizationCm
 public import Wave3GMainRetimedRefCompare
 public import Wave3GMainRetimedSite
-import all MainMarkedOctaveNormalizationCm
-import all Wave3GMainRetimedRefCompare
-import all Wave3GMainRetimedSite
 
 @[expose] public section
 

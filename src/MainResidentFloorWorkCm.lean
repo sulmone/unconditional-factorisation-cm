@@ -2,7 +2,6 @@ module
 
 public import MainResidentFloorDispatchCm
 public import MainFloorHybridTrialCm
-import all MainResidentFloorDispatchCm
 import all MainFloorHybridTrialCm
 
 @[expose] public section

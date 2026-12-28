@@ -2,8 +2,6 @@ module
 
 public import PrivateParityColumnCm
 public import SparseRecordEncoder
-import all PrivateParityColumnCm
-import all SparseRecordEncoder
 
 @[expose] public section
 

@@ -5,14 +5,18 @@ public import ScheduledFullPrivateSlotCm
 public import NumericPrivateSlotCm
 public import ScheduledPrivateFactorCm
 public import Batteries.Tactic.OpenPrivate
-import all ScheduledFullPrivateSlotCm
-import all NumericPrivateSlotCm
-import all ScheduledPrivateFactorCm
+public import TenScreenLiveSlotCm
 import all TenScreenLiveSlotCm
+public import TenScreenLiveParityCm
 import all TenScreenLiveParityCm
+public import ChronologicalPrivateSlotCm
 import all ChronologicalPrivateSlotCm
+public import ScheduledChronologicalPrivateCm
 import all ScheduledChronologicalPrivateCm
+public import TenScreenScheduledSlotCm
 import all TenScreenScheduledSlotCm
+import all ScheduledPrivateFactorCm
+import all TenScreenNumericCm
 
 public section
 
@@ -166,7 +170,7 @@ private def appendIfKept := Draw.Block.choose retained appended halt
 
 def block := (slotLink.drawSub Live.block).seq appendIfKept
 
-def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
+@[expose] def returnBank (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row)
     (r : PrivateChronological.Row N) (response : Option (State r.endpoint.a)) : Store Tape Cell :=
   response.elim (output windows .nil false rs) (fun s => committed windows (rs ++ [row r s]))
 

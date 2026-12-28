@@ -6,8 +6,6 @@ public import PairedBandOrdinalCm
 public import PairedArchiveParityOrdinalCm
 public import Batteries.Tactic.OpenPrivate
 import all ReachedNarrowCRTCommitRulesCm
-import all PairedBandOrdinalCm
-import all PairedArchiveParityOrdinalCm
 
 @[expose] public section
 

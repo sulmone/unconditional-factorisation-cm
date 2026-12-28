@@ -2,7 +2,6 @@
 module
 
 public import EnumeratedScheduleCm
-import all EnumeratedScheduleCm
 
 @[expose] public section
 

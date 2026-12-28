@@ -4,9 +4,7 @@ module
 public import NarrowActualCensusChargesCm
 public import NarrowGroupedStripCleanupCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowActualCensusChargesCm
-import all NarrowGroupedStripCleanupCm
-import all NarrowGroupQueueCm
+public import NarrowGroupQueueCm
 
 @[expose] public section
 

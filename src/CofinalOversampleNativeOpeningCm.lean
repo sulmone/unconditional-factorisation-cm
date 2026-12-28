@@ -4,12 +4,16 @@ module
 public import CofinalNativePrivateLandingCm
 public import ScheduledPrivateOversampleEntryCm
 public import Batteries.Tactic.OpenPrivate
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
 import all CofinalNativePrivateLandingCm
-import all ScheduledPrivateOversampleEntryCm
 import all PrivateThenSetupCm
 import all GroupedAuxAfterMainCm
 import all CofinalGroupedAndWideCm
 import all CofinalMainSignedSchedulerCm
+import all CofinalWinningDriverCm
 
 public section
 
@@ -31,7 +35,7 @@ set_option autoImplicit false
 set_option maxRecDepth 39000
 set_option maxHeartbeats 8600000
 
-def opening (entry : Draw.Block PlannedPrivateEntryCm.Tape) : Draw.Block Tape :=
+@[expose] def opening (entry : Draw.Block PlannedPrivateEntryCm.Tape) : Draw.Block Tape :=
   let first := (privateLink.drawSub entry).seq firstRest
   let grouped := (front.drawSub first).seq groupedRest
   let prelude := (oldLink.drawSub grouped).seq preludeRest
@@ -42,7 +46,7 @@ theorem original : opening PlannedPrivateEntryCm.block=CofinalNativeCoreCm.openi
 
 @[expose] def scheduled := opening ScheduledPrivateOversampleEntryCm.block
 
-def cut (entry : Draw.Block PlannedPrivateEntryCm.Tape)
+@[expose] def cut (entry : Draw.Block PlannedPrivateEntryCm.Tape)
     (start : Store Compact.Stack Cell) (out : Store PlannedPrivateEntryCm.Tape Cell) :
     Cut (opening entry) :=
   let collected := Cut.final entry out

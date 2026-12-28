@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainFloorAxes
 public import Wave3GMainFloorOuterComparison
-import all Wave3GMainFloorAxes
-import all Wave3GMainFloorOuterComparison
 
 @[expose] public section
 

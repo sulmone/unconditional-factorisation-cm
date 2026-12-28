@@ -4,11 +4,10 @@ public import InstalledPrivateRadixMaskCm
 public import CompletedChronologicalRecoveryCm
 public import PublicLedgerRecoveryCm
 public import Batteries.Tactic.OpenPrivate
-import all InstalledPrivateRadixMaskCm
-import all CompletedChronologicalRecoveryCm
-import all PublicLedgerRecoveryCm
+public import PrivateRadixCompletionCm
 import all PrivateRadixCompletionCm
-import all ReachedRecoverStageCm
+public import ReachedRecoverStageCm
+public import ChronologicalRecoveryCm
 import all ChronologicalRecoveryCm
 
 public section
@@ -38,19 +37,19 @@ private def capPort (i : Cap) : Mask := .inl (.inl (.inl (.inl i)))
 
 def capLedger : Mask := capPort (.inl PrivateArchiveCapMountCm.ledger)
 def capQuota : Mask := capPort (.inr .minimum)
-def maskResult : Mask := InstalledPrivateRadixMaskCm.maskSlot
+@[expose] def maskResult : Mask := InstalledPrivateRadixMaskCm.maskSlot
 
-def privateLedger : Recovery := .inr (.inl none)
-def decisions : Recovery := .inr (.inr .decisions)
-def quota : Recovery := .inr (.inr .quota)
+@[expose] def privateLedger : Recovery := .inr (.inl none)
+@[expose] def decisions : Recovery := .inr (.inr .decisions)
+@[expose] def quota : Recovery := .inr (.inr .quota)
 def publicForward : Recovery := .inl (port PublicLedgerRecoveryCm.forwardAt)
-def publicSlot (i : Compact.Stack) : Tape := .inr (.inl (CompletedChronologicalRecoveryCm.publicSlot i))
+@[expose] def publicSlot (i : Compact.Stack) : Tape := .inr (.inl (CompletedChronologicalRecoveryCm.publicSlot i))
 
 private theorem separateLD : capLedger ≠ maskResult := by nofun
 private theorem separateLQ : capLedger ≠ capQuota := by nofun
 private theorem separateDQ : maskResult ≠ capQuota := by nofun
 
-def bank (m : Store Mask Cell) (s : Store Recovery Cell) (publicTape : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store Mask Cell) (s : Store Recovery Cell) (publicTape : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr (.inl i) => if i = privateLedger ∨ i = decisions ∨ i = quota then [] else s i
   | .inr (.inr _) => publicTape
@@ -231,7 +230,7 @@ theorem joined {start ready : Store Mask Cell} {s out : Store Recovery Cell}
   have opened := orient ready s publicTape forward
   simpa only [block, List.nil_append] using (first.seq opened).draw.seq (mounted shared recover)
 
-def entries (rs : List PrivateRow) (certs : List Certificate) : List CompletedPrivatePrefixCm.Entry :=
+@[expose] def entries (rs : List PrivateRow) (certs : List Certificate) : List CompletedPrivatePrefixCm.Entry :=
   rs.map fun r => (FullPrivateParityCm.augmented r, PrivateCompletionMaskCm.complete certs r)
 
 theorem entry_rows (rs : List PrivateRow) (certs : List Certificate) :
@@ -243,7 +242,7 @@ theorem entry_mask (rs : List PrivateRow) (certs : List Certificate) :
   simp only [CompletedPrivatePrefixCm.decisionBits, entries, List.map_map, Function.comp_def,
     PrivateCompletionMaskCm.complete, PrivateRadixCompletionCm.mask]
 
-def publicData (qs : List CorrectedPrivateSurveyCm.Public) :=
+@[expose] def publicData (qs : List CorrectedPrivateSurveyCm.Public) :=
   batch CorrectedPrivateSurveyCm.input (qs.map Sum.inr)
 
 def recoveryStart (rs : List PrivateRow) (certs : List Certificate)

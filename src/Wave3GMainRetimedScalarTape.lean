@@ -25,7 +25,6 @@ module
 
 public import Wave3GMainRetimedScalarBad
 public import Wave3GMainRetimedMarkRoot
-import all Wave3GMainRetimedScalarBad
 import all Wave3GMainRetimedMarkRoot
 import all Wave3GTerminalLaw
 

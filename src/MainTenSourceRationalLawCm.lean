@@ -4,8 +4,6 @@ module
 public import MainTenSourceRationalShapeCm
 public import MainTenSourceRelativeCm
 public import OriginalWeightedExcess
-import all MainTenSourceRationalShapeCm
-import all MainTenSourceRelativeCm
 import all OriginalWeightedExcess
 
 @[expose] public section

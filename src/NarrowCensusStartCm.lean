@@ -22,7 +22,7 @@ open private fuel_num from NarrowCarrierRankWalkCm
 set_option maxRecDepth 30000
 set_option maxHeartbeats 4300000
 
-def input {N : ℕ} (ctx : T) (R : Request N) (cap : ℕ) :=
+@[expose] def input {N : ℕ} (ctx : T) (R : Request N) (cap : ℕ) :=
   T.pair (Trial.request ctx R) (num cap)
 
 private def body : T :=

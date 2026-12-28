@@ -3,8 +3,6 @@ module
 
 public import BandShellRequestsCm
 public import BandCandidateReportsCm
-import all BandShellRequestsCm
-import all BandCandidateReportsCm
 
 public section
 
@@ -31,10 +29,10 @@ theorem targets (R : Request N) (label : Label) :
       (retarget R label).params.p = label.prime ∧ (retarget R label).F = R.F :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-noncomputable def input (field : ℕ) (ctx : T) (R : Request N) (label : Label) : T :=
+@[expose] noncomputable def input (field : ℕ) (ctx : T) (R : Request N) (label : Label) : T :=
   .pair (Trial.request (.pair (num field) ctx) R) label.tree
 
-noncomputable def ready (field : ℕ) (ctx : T) (R : Request N) (label : Label) : T :=
+@[expose] noncomputable def ready (field : ℕ) (ctx : T) (R : Request N) (label : Label) : T :=
   if field = label.field then Trial.request (.pair (num field) ctx) (retarget R label) else .nil
 
 private noncomputable def body : T :=
@@ -54,7 +52,7 @@ private noncomputable def body : T :=
 
 private noncomputable def program := T.pair body .nil
 
-def visits (field : ℕ) (label : Label) := 76 * min field.size label.field.size + 500
+@[expose] def visits (field : ℕ) (label : Label) := 76 * min field.size label.field.size + 500
 
 private theorem decode_run (field : ℕ) (ctx : T) (R : Request N) (label : Label) :
     Call program (input field ctx R label)

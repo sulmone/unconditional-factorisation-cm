@@ -25,7 +25,6 @@ module
 
 public import Wave3GMainRetimedProxy
 public import OriginalMainScalarTypical
-import all Wave3GMainRetimedProxy
 import all OriginalMainScalarTypical
 
 @[expose] public section

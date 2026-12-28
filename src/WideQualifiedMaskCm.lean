@@ -5,10 +5,10 @@ public import MainStockErasureRequestsCm
 public import WideCompletionGateCm
 public import SuccessfulDescendantBitsCm
 public import Batteries.Tactic.OpenPrivate
-import all MainStockErasureRequestsCm
-import all WideCompletionGateCm
-import all SuccessfulDescendantBitsCm
+public import LiveDescendantRadixMaskCm
 import all LiveDescendantRadixMaskCm
+import all SuccessfulDescendantMaskCm
+import all PrivateRadixCompletionCm
 
 public section
 
@@ -34,12 +34,12 @@ abbrev Port := Mask ⊕ (Demand ⊕ (Gate ⊕ Unit))
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (mask : Store Mask Cell) (demands : Store Demand Cell) (gate : Store Gate Cell)
+@[expose] def bank (mask : Store Mask Cell) (demands : Store Demand Cell) (gate : Store Gate Cell)
     (scratch : List Cell) : Store Port Cell :=
   Sum.elim mask (Sum.elim demands (Sum.elim gate (fun _=>scratch)))
 
-def maskPort : Port := .inl SuccessfulDescendantMaskCm.cleanMask
-def countPort : Port := .inl SuccessfulDescendantMaskCm.cleanCount
+@[expose] def maskPort : Port := .inl SuccessfulDescendantMaskCm.cleanMask
+@[expose] def countPort : Port := .inl SuccessfulDescendantMaskCm.cleanCount
 private def querySlot : Port := .inl (.inl queryWire)
 private def certSlot : Port := .inl (.inl tableWire)
 private def scratchSlot : Port := .inr (.inr (.inr ()))
@@ -87,15 +87,15 @@ private def qualify := maskLink.subcall SuccessfulDescendantMaskCm.qualify
 
 def block := (((copyQueries.seq copyCerts).seq flip).seq radix).seq qualify
 
-def getLiveBase (band : Store LiveDescendantRadixMaskCm.Live Cell)
+@[expose] def getLiveBase (band : Store LiveDescendantRadixMaskCm.Live Cell)
     (kernel : Store DescendantInstalledRadixMaskCm.Tape Cell) : Store LiveDescendantRadixMaskCm.Port Cell :=
   LiveDescendantRadixMaskCm.bank band kernel []
 
-def startRadix (band : Store LiveDescendantRadixMaskCm.Live Cell) (w : ℕ)
+@[expose] def startRadix (band : Store LiveDescendantRadixMaskCm.Live Cell) (w : ℕ)
     (certs : List PrivateCompletionMaskCm.Certificate) (reqs : List (List ℕ)) : Store Mask Cell :=
   start (getLiveBase band (DescendantInstalledRadixMaskCm.input LiveDescendantRadixMaskCm.blank w certs reqs))
 
-def setupFee (reqs : List (List ℕ)) (certs : List PrivateCompletionMaskCm.Certificate) :=
+@[expose] def setupFee (reqs : List (List ℕ)) (certs : List PrivateCompletionMaskCm.Certificate) :=
   (3*(Survey.records reqs 0).length+4+1+(3*(PrivateCompletionDictionaryCm.frames certs).length+4)) + 1 +
     ((PrivateCompletionDictionaryCm.frames certs).length+1)
 

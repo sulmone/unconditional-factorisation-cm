@@ -4,7 +4,6 @@ module
 public import NarrowGroupedStripPaidCm
 public import NarrowGroupQueueCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowGroupedStripPaidCm
 import all NarrowGroupQueueCm
 
 public section

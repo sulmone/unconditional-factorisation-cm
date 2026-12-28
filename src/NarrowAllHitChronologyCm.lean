@@ -4,7 +4,6 @@ module
 public import BulkMatchedCollectAllCm
 public import BitTapePackSurvey
 public import BitTapePackFast
-import all BulkMatchedCollectAllCm
 import all BitTapePackSurvey
 import all BitTapePackFast
 
@@ -25,7 +24,7 @@ set_option autoImplicit false
 set_option maxRecDepth 34000
 set_option maxHeartbeats 7300000
 
-def room (x : T) := width x+1
+@[expose] def room (x : T) := width x+1
 
 private theorem packer : Emits id (fun _ : T=>T.nil) room (fun x=>(Packing.segment x).reverse) (fun _=>.nil) := by
   let env (x : T) := T.pair x .nil

@@ -4,9 +4,6 @@ module
 public import MainPrivatePlanCm
 public import ExactAuxDegreeMountCm
 public import ExactAuxBandFramesCm
-import all MainPrivatePlanCm
-import all ExactAuxDegreeMountCm
-import all ExactAuxBandFramesCm
 
 public section
 
@@ -28,26 +25,26 @@ structure Plan where
   algebraic : Coefficient
   bands : List Spec
 
-def Plan.auxiliary (p : Plan) : T :=
+@[expose] def Plan.auxiliary (p : Plan) : T :=
   .pair p.auxiliaryCount.tree (.pair p.algebraic.tree (ScaleBandPlanCm.specs p.bands))
 
-def Plan.tail (p : Plan) : T := .pair p.mainWidth p.auxiliary
+@[expose] def Plan.tail (p : Plan) : T := .pair p.mainWidth p.auxiliary
 
-def Plan.main (p : Plan) := MainPrivatePlanCm.query p.privateQuery p.tail
-def Plan.N (p : Plan) := p.privateQuery.N
+@[expose] def Plan.main (p : Plan) := MainPrivatePlanCm.query p.privateQuery p.tail
+@[expose] def Plan.N (p : Plan) := p.privateQuery.N
 
-def input (p : Plan) := ProbePlanNumbersCm.saved p.main
+@[expose] def input (p : Plan) := ProbePlanNumbersCm.saved p.main
 
-def Plan.numeric (p : Plan) : Stage3NumericMountCm.Query :=
+@[expose] def Plan.numeric (p : Plan) : Stage3NumericMountCm.Query :=
   ⟨p.N, 0, 1, p.auxiliaryCount.numerator, p.auxiliaryCount.denominator, p.privateQuery.positive,
     by decide, by decide, p.auxiliaryCount.positive, p.auxiliaryCount.bounded⟩
 
-def output (p : Plan) : T :=
+@[expose] def output (p : Plan) : T :=
   .pair (.pair (ExactAuxDegreeMountCm.packet p.numeric) (ScaleBandPlanCm.specs p.bands))
     (ProbePreparationPortsCm.packet p.N (Wave3GExactAuxDegree.degree p.N - 2)
       1 (FixedCompactProbeBudgetCm.fuel p.N))
 
-def width (p : Plan) := TreeIO.width (input p)
+@[expose] def width (p : Plan) := TreeIO.width (input p)
 
 structure SplitPlan where
   N : ℕ
@@ -60,25 +57,25 @@ structure SplitPlan where
   algebraic : Coefficient
   bands : List Spec
 
-def SplitPlan.auxiliary (p : SplitPlan) : T :=
+@[expose] def SplitPlan.auxiliary (p : SplitPlan) : T :=
   .pair p.auxiliaryCount.tree (.pair p.algebraic.tree (ScaleBandPlanCm.specs p.bands))
 
-def SplitPlan.input (p : SplitPlan) : T :=
+@[expose] def SplitPlan.input (p : SplitPlan) : T :=
   .pair (num p.N) (.pair p.knobsTail (.pair p.columnPair
     (.pair p.privateRates (.pair p.mainWidth p.auxiliary))))
 
-def SplitPlan.numeric (p : SplitPlan) : Stage3NumericMountCm.Query :=
+@[expose] def SplitPlan.numeric (p : SplitPlan) : Stage3NumericMountCm.Query :=
   ⟨p.N, 0, 1, p.auxiliaryCount.numerator, p.auxiliaryCount.denominator, p.positive,
     by decide, by decide, p.auxiliaryCount.positive, p.auxiliaryCount.bounded⟩
 
-def SplitPlan.output (p : SplitPlan) : T :=
+@[expose] def SplitPlan.output (p : SplitPlan) : T :=
   .pair (.pair (ExactAuxDegreeMountCm.packet p.numeric) (ScaleBandPlanCm.specs p.bands))
     (ProbePreparationPortsCm.packet p.N (Wave3GExactAuxDegree.degree p.N - 2)
       1 (FixedCompactProbeBudgetCm.fuel p.N))
 
-def SplitPlan.width (p : SplitPlan) := TreeIO.width p.input
+@[expose] def SplitPlan.width (p : SplitPlan) := TreeIO.width p.input
 
-def Plan.toSplit (p : Plan) : SplitPlan :=
+@[expose] def Plan.toSplit (p : Plan) : SplitPlan :=
   ⟨p.N, p.privateQuery.positive, MainPrivatePlanCm.mainKnobs.tail,
     .pair (num p.privateQuery.bNum) (num p.privateQuery.bDen),
     PrivatePlanInputCm.rates p.privateQuery,
@@ -107,9 +104,9 @@ theorem fast : Fast SplitPlan.input SplitPlan.width SplitPlan.output := by
   exact ((Ncode.fast.pair (d.fast.pair (h.fast.pair count.fast))).pair aux.right.right).pair
     (Ncode.fast.pair (d.fast.pair ((Fast.const (num 1)).pair clock.fast)))
 
-def program := T.pair (.mk (BitYSeed.body fast) (.literal (.bit true))) .nil
+@[expose] def program := T.pair (.mk (BitYSeed.body fast) (.literal (.bit true))) .nil
 
-def exp : ℕ := BitYSeed.exp fast
+@[expose] def exp : ℕ := BitYSeed.exp fast
 
 theorem runSplit (p : SplitPlan) :
     (TreeIO.body program).Exec (TreeIO.state p.input true) (TreeIO.state p.output true)

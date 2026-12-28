@@ -4,9 +4,20 @@ module
 public import PrivateMixedDriverTailCm
 public import FieldConfigReplayCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedDriverTailCm
+public import PrivateMixedLedgersCm
+import all PrivateMixedRecoveryTailCm
+import all QualifiedRetainedMainCm
+import all PostPeelSignedArchiveCm
+import all PrivateRadixCompletionCm
+import all CappedPrivateFirstBandCm
+import all PairedSubstitutionPeelCm
 import all FieldConfigReplayCm
 import all PrivateMixedLedgersCm
+import all PrivateMixedDriverTailCm
+import all ExpandedSignedSplitCm
+import all CompactFactorReturnCm
+import all ExpandedSignedParityCm
+import all FullExpandedFrameLedgerCm
 
 public section
 
@@ -30,7 +41,7 @@ abbrev Driver := PrivateMixedDriverTailCm.Tape
 abbrev Producer := PrivateMixedLedgersCm.Port
 abbrev Tape := Erasure ⊕ Driver
 
-def bank (erasure : Store Erasure Cell) (driver : Store Driver Cell) : Store Tape Cell :=
+@[expose] def bank (erasure : Store Erasure Cell) (driver : Store Driver Cell) : Store Tape Cell :=
   Sum.elim erasure driver
 
 private def selector (i : Erasure) : Producer := .inl (.inl (.inl (.inl i)))
@@ -48,8 +59,8 @@ private def workerLink := injection (copyPort worker) (by
 private def erasureLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def driverLink := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 
-def ports : List Erasure := Finset.univ.toList
-def empty : Store Erasure Cell := fun _=>[]
+@[expose] def ports : List Erasure := Finset.univ.toList
+@[expose] def empty : Store Erasure Cell := fun _=>[]
 
 def install := (selectLink.subcall (FieldConfigReplayCm.block ports)).seq
   (workerLink.subcall (FieldConfigReplayCm.block ports))

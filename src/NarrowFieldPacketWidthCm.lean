@@ -2,7 +2,8 @@
 module
 
 public import NarrowSizedPlannerBudgetCm
-import all NarrowSizedPlannerBudgetCm
+import all CompactSourceTemplateCm
+import all ScheduledPrivateTraceCm
 
 @[expose] public section
 

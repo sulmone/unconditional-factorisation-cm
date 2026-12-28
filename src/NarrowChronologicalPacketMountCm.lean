@@ -5,8 +5,6 @@ public import NarrowGroupedStripQueueCm
 public import NarrowChronologicalGroupFramesCm
 public import NarrowPacketGroupedPassCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowGroupedStripQueueCm
-import all NarrowChronologicalGroupFramesCm
 import all NarrowPacketGroupedPassCm
 import all NarrowGroupedPassCm
 

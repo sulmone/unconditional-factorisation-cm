@@ -4,6 +4,7 @@ module
 public import CorrectedArchiveLedgerAppendCm
 public import Batteries.Tactic.OpenPrivate
 import all CorrectedArchiveLedgerAppendCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
 
 public section

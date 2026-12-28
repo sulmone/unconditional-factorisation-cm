@@ -3,8 +3,6 @@ module
 
 public import NarrowOddSourceNeedCm
 public import PrivateCompletionDictionaryCm
-import all NarrowOddSourceNeedCm
-import all PrivateCompletionDictionaryCm
 
 public section
 
@@ -82,7 +80,7 @@ private def commitBody : T :=
 
 def commitProgram : T := .pair commitBody .nil
 
-def visits (_source : Archive) (wanted received : ℕ) (selected : List Archive) :=
+@[expose] def visits (_source : Archive) (wanted received : ℕ) (selected : List Archive) :=
   76*min wanted.size received.size+30*selected.length+220
 
 theorem counted (source : Archive) (wanted received : ℕ) (selected : List Archive) :

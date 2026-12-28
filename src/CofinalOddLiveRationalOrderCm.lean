@@ -4,7 +4,6 @@ module
 public import NarrowOddCommittedHistoryCm
 public import WideNarrowPeelingCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddCommittedHistoryCm
 import all WideNarrowPeelingCm
 
 @[expose] public section

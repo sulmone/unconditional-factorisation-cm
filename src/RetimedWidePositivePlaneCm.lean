@@ -26,8 +26,6 @@ module
 public import Wave3GMainFloorNearSetup
 public import Wave3GMainFloorGaussian
 public import PhysicalAuxiliaryLatticeTail
-import all Wave3GMainFloorNearSetup
-import all Wave3GMainFloorGaussian
 import all PhysicalAuxiliaryLatticeTail
 
 @[expose] public section

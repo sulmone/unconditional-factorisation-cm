@@ -3,8 +3,6 @@ module
 
 public import CofinalIdealGenusFloorCm
 public import ReachedTenArrayCleanCm
-import all CofinalIdealGenusFloorCm
-import all ReachedTenArrayCleanCm
 
 @[expose] public section
 

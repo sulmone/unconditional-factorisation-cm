@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainFloorCloseCells
 public import Wave3GMainMarkedAllowance
-import all Wave3GMainFloorCloseCells
-import all Wave3GMainMarkedAllowance
 import all MainRoutedPoolPrices
 
 @[expose] public section

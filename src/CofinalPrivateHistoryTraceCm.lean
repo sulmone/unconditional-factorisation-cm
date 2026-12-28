@@ -5,9 +5,6 @@ public import CofinalPrivateHistoryPlanCm
 public import NumericFullPrivateAcquisitionCm
 public import NumericPrivateEntryCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalPrivateHistoryPlanCm
-import all NumericFullPrivateAcquisitionCm
-import all NumericPrivateEntryCm
 import all ScheduledPrivateTraceCm
 import all NumericFullPrivateTraceCm
 import all PrivateAcquisitionCm

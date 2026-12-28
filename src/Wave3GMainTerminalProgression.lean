@@ -3,8 +3,6 @@ module
 
 public import Stage2RelaxedCarrier
 public import Wave3GMainRowLengths
-import all Stage2RelaxedCarrier
-import all Wave3GMainRowLengths
 
 @[expose] public section
 

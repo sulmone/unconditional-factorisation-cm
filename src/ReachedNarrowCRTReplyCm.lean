@@ -2,7 +2,6 @@
 module
 
 public import ReachedNarrowDriverCm
-import all ReachedNarrowDriverCm
 
 @[expose] public section
 

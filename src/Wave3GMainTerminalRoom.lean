@@ -3,8 +3,6 @@ module
 
 public import RelaxedAuxiliaryTree
 public import TenScreenSchedule
-import all RelaxedAuxiliaryTree
-import all TenScreenSchedule
 
 @[expose] public section
 

@@ -7,10 +7,6 @@ public import WideRelativeCarrierPriceCm
 public import RetimedWidePaidOctaveCm
 public import RetimedWideCarrierCm
 public import Batteries.Tactic.OpenPrivate
-import all RetimedWideSourceChildEnergyCm
-import all RetimedWideOctaveWeightCm
-import all WideRelativeCarrierPriceCm
-import all RetimedWidePaidOctaveCm
 import all RetimedWideCarrierCm
 
 @[expose] public section

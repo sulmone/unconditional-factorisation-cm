@@ -3,8 +3,7 @@ module
 
 public import WideNarrowHistoryCm
 public import Batteries.Tactic.OpenPrivate
-import all WideNarrowHistoryCm
-import all WideNarrowReceiptCm
+public import WideNarrowReceiptCm
 
 @[expose] public section
 

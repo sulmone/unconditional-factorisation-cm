@@ -5,8 +5,6 @@ public import CompactIndexedSourceScanCm
 public import NarrowCarrierArchiveFramesCm
 public import BulkMarkedReportBatchCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactIndexedSourceScanCm
-import all NarrowCarrierArchiveFramesCm
 import all BulkMarkedReportBatchCm
 
 public section
@@ -29,7 +27,7 @@ private def body := ((append serialized (.literal (Walk.cells [.last]))).mk
 
 def program : T := .pair body .nil
 def block := Walk.block program
-def visits (i : ℕ) := 100*(TreeIO.width (num i)+i.size+1)+150
+@[expose] def visits (i : ℕ) := 100*(TreeIO.width (num i)+i.size+1)+150
 
 theorem counted (r : T) (i : ℕ) :
     Call program (.pair r (num i))

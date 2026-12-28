@@ -3,7 +3,6 @@ module
 
 public import WideMainDemandCm
 public import LateAuxiliarySchedule
-import all WideMainDemandCm
 import all LateAuxiliarySchedule
 
 @[expose] public section

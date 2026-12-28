@@ -3,8 +3,6 @@ module
 
 public import NarrowGroupedStripRankRejectCm
 public import NarrowGroupedStripClipCm
-import all NarrowGroupedStripRankRejectCm
-import all NarrowGroupedStripClipCm
 
 @[expose] public section
 

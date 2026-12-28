@@ -10,15 +10,9 @@ public import BitYSparseRate
 public import CofinalMainCascadeDebitCm
 public import Wave3GConstantBatch
 public import CofinalIdealWinningFloorCm
-import all CofinalWideFirstFieldLawCm
-import all CofinalWideFirstErasureLawCm
-import all CofinalWideFirstErasureRelativeCm
 import all IntegerInputScales
 import all OriginalWeightedExcess
 import all BitYSparseRate
-import all CofinalMainCascadeDebitCm
-import all Wave3GConstantBatch
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

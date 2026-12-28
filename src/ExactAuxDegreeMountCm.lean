@@ -3,8 +3,6 @@ module
 
 public import Stage3NumericMountCm
 public import Wave3GExactAuxDegree
-import all Stage3NumericMountCm
-import all Wave3GExactAuxDegree
 
 public section
 
@@ -54,9 +52,9 @@ theorem degree_small (N : Num e w n) : Small w (fun s => degree (n s)) := by
 
 open Stage3NumericMountCm (Query input width fields)
 
-def height (q : Query) := BitSeedSelection.IntegerSchedule.height q.N (degree q.N)
+@[expose] def height (q : Query) := BitSeedSelection.IntegerSchedule.height q.N (degree q.N)
 
-def packet (q : Query) :=
+@[expose] def packet (q : Query) :=
   T.pair (num q.N) (.pair (num (degree q.N - 2)) (.pair (num (height q)) (num (fields q))))
 
 theorem exact (q : Query) :
@@ -81,7 +79,7 @@ theorem fast : Fast input width packet := by
   have count := ScheduledThresholdCm.fast n c d Query.positive Query.countDenominatorPos Query.countBound
   exact n.fast.pair ((deg.sub (.const 2)).fast.pair (h.fast.pair count.fast))
 
-def code := T.pair (.mk (BitYSeed.body fast) (.literal (.bit true))) .nil
+@[expose] def code := T.pair (.mk (BitYSeed.body fast) (.literal (.bit true))) .nil
 
 theorem exec (q : Query) :
     (TreeIO.body code).Exec (TreeIO.state (input q) true) (TreeIO.state (packet q) true)

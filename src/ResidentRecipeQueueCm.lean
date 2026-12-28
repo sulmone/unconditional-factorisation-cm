@@ -2,7 +2,6 @@
 module
 
 public import ReachedResidentRecipeWireCm
-import all ReachedResidentRecipeWireCm
 
 @[expose] public section
 

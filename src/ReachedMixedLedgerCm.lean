@@ -4,9 +4,12 @@ module
 public import FullExpandedFrameLedgerCm
 public import MixedMainFrameRunCm
 public import DescendantSparseUseCm
+import all ExpandedPublicFrameCm
 import all FullExpandedFrameLedgerCm
-import all MixedMainFrameRunCm
-import all DescendantSparseUseCm
+import all MixedMainFrameCallbackCm
+import all DescendantExpandedSparseCm
+import all ExpandedSignedParityCm
+import all RetainedMainSignedJobCm
 
 public section
 
@@ -42,13 +45,13 @@ structure Ready {N : ℕ} (c : MixedMainFrameCallbackCm.Resident) (field : ℕ) 
     (RetainedMainSignedJobCm.identity source) true (MainExpandedFlagsCm.terms terms)
     (fun _ h=>MainExpandedFlagsCm.terms_positive _ h)).terms, e.1.size≤width
 
-def Ready.expanded {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
+@[expose] def Ready.expanded {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
     (r : Ready (N:=N) c field report limit) : Record :=
   ⟨ExpandedSignedParityCm.expanded (peeled r.signed (eligible report c.wide++c.narrow))
     (RetainedMainSignedJobCm.identity r.source) true (MainExpandedFlagsCm.terms r.terms)
     (fun _ h=>MainExpandedFlagsCm.terms_positive _ h),r.width,r.bounded⟩
 
-def Ready.raw {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
+@[expose] def Ready.raw {N field limit : ℕ} {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
     (lo hi : ℕ) (r : Ready (N:=N) c field report limit) := r.source.output field lo hi
 
 theorem trace {N field limit : ℕ} (c : MixedMainFrameCallbackCm.Resident) (ctx : T)
@@ -70,8 +73,8 @@ structure FinalPublic where
   terminal : ∃ r bound, ∃ fit : ∀ e ∈ Wave3GCRTTerminalParity.entries r,
     (Wave3GCRTParityLabels.code e.1).size ≤ bound, row.raw = .terminal r bound fit
 
-def FinalPublic.raw (r : FinalPublic) := r.row.raw
-def FinalPublic.expanded (r : FinalPublic) := r.row.expanded
+@[expose] def FinalPublic.raw (r : FinalPublic) := r.row.raw
+@[expose] def FinalPublic.expanded (r : FinalPublic) := r.row.expanded
 
 theorem reached {N field limit : ℕ} (c : MixedMainFrameCallbackCm.Resident) (ctx : T)
     (lo hi : ℕ) (report : List Bool) (rows : List (Ready (N:=N) c field report limit))

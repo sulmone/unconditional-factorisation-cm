@@ -5,8 +5,6 @@ public import ReachedNarrowCRTFieldProductsCm
 public import ReachedNarrowCRTNormCm
 public import InitialMainSignedValueCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedNarrowCRTFieldProductsCm
-import all ReachedNarrowCRTNormCm
 
 @[expose] public section
 

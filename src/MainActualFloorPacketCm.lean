@@ -4,7 +4,7 @@ public import MainActualLevelTapeCm
 public import MainActualFloorDispatchCm
 public import Batteries.Tactic.OpenPrivate
 import all MainActualLevelTapeCm
-import all MainActualFloorDispatchCm
+public import MainLevelTapeNumbersCm
 import all MainLevelTapeNumbersCm
 
 public section

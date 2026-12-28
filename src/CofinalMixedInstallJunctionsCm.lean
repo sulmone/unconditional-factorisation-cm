@@ -3,7 +3,7 @@ module
 
 public import CofinalMixedInstallBuffersCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMixedInstallBuffersCm
+public import CofinalWinningMixedCm
 import all CofinalWinningMixedCm
 
 public section
@@ -47,7 +47,7 @@ local instance : Fintype CofinalCRTContextMountCm.Tape :=
       left_inv := by rintro (_ | _) <;> rfl
       right_inv := by rintro (_ | _) <;> rfl }
 
-def callView (m : Store Full Cell) : Store Pair.Port Cell := fun p=>m (callAt p)
+@[expose] def callView (m : Store Full Cell) : Store Pair.Port Cell := fun p=>m (callAt p)
 def callOut (m : Store Full Cell) (p : Store Pair.Port Cell) : Store Full Cell := overlay callLink m p
 
 theorem call_exact (m : Store Full Cell) (p : Store Pair.Port Cell) (i : Pair.Port) :
@@ -70,7 +70,7 @@ theorem measure_reached {n : ℕ} {xs : List (RoughInitializedSetupPacket.Accept
   have measured := CofinalMeasuredMixedInputsCm.reached N n₀ r₀ init₀ init actual b main wide narrow
   exact ⟨_,sub callLink callAt (fun _=>rfl) (m:=m) measured (fun p=>congrFun ready.symm p)⟩
 
-def armed (m : Store Full Cell) := write m (callAt .second) [Cell.bit true]
+@[expose] def armed (m : Store Full Cell) := write m (callAt .second) [Cell.bit true]
 
 theorem marked (m : Store Full Cell) (blank : m (callAt .second)=[]) : arm.Exec m (armed m) 1 := by
   apply Order.Control.exec
@@ -119,7 +119,7 @@ theorem boot_reached (m : Store Full Cell) (out : Store CofinalWinningRecoveryBo
     recoveryBoot.Exec m (bootOut m out) work :=
   sub bootLink bootPort (fun _=>rfl) (m:=m) ran (fun _=>rfl)
 
-def ordinalInput (m : Store Full Cell) (cursor stamp : T) :=
+@[expose] def ordinalInput (m : Store Full Cell) (cursor stamp : T) :=
   moved (pairResult (write (write m (pairAt .x) (tape cursor)) (pairAt .out) (tape stamp)) (.pair cursor stamp))
     (pairAt .out) packetAt (tape (.pair cursor stamp))
 
@@ -178,7 +178,7 @@ theorem ordinals_reached (m : Store Full Cell) (N lo hi base high : ℕ) (key : 
     (call_exact (armed d) (state data false) .x) targetFree
   exact ⟨_,((((((ac.seq bc).seq cc).seq dc).seq ec).seq fc).seq gc)⟩
 
-def residentView (m : Store Full Cell) : Store CofinalPostNarrowArchiveCm.Resident Cell := fun p=>m (residentAt p)
+@[expose] def residentView (m : Store Full Cell) : Store CofinalPostNarrowArchiveCm.Resident Cell := fun p=>m (residentAt p)
 def residentOut (m : Store Full Cell) (s : Store CofinalPostNarrowArchiveCm.Resident Cell) := overlay residentLink m s
 
 theorem parity_parts (m : Store Full Cell) (c : MixedExpandedFlagsCm.Resident) (main wide narrow : T)

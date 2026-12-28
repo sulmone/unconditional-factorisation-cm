@@ -3,8 +3,8 @@ module
 
 public import SelectedSignedFieldPacketCm
 public import ReachedExpandedRadixCm
-import all SelectedSignedFieldPacketCm
-import all ReachedExpandedRadixCm
+import all LedgerSelectedRowsCm
+import all PrivateRadixCompletionCm
 
 public section
 
@@ -27,14 +27,14 @@ abbrev Sparse := ExpandedSparseCm.Tape
 abbrev Field := SelectedSignedFieldPacketCm.Tape
 abbrev Tape := Sparse ⊕ Field
 
-def bank (s : Store Sparse Cell) (f : Store Field Cell) : Store Tape Cell := Sum.elim s f
+@[expose] def bank (s : Store Sparse Cell) (f : Store Field Cell) : Store Tape Cell := Sum.elim s f
 
-def answer : Field := .inl (.inl (some .answer))
-def status : Field := .inl (.inl (some .status))
+@[expose] def answer : Field := .inl (.inl (some .answer))
+@[expose] def status : Field := .inl (.inl (some .status))
 
 private theorem separate : answer ≠ status := by nofun
 
-def parked (s : Store Field Cell) : Store Field Cell :=
+@[expose] def parked (s : Store Field Cell) : Store Field Cell :=
   fun i => if i = answer ∨ i = status then [] else s i
 
 private def beforeStatus (s : Store Field Cell) : Store Field Cell :=
@@ -49,7 +49,7 @@ private def fieldLink := injection (J := Tape) Sum.inr (fun _ _ => Sum.inr.inj)
 def prepare := copyAnswer.seq copyStatus
 def block := prepare.seq (fieldLink.subcall SelectedSignedFieldPacketCm.block)
 
-def copyCost (s : Store Sparse Cell) :=
+@[expose] def copyCost (s : Store Sparse Cell) :=
   3*(s ReachedExpandedRadixCm.answerAt).length+4+1+
     (3*(s ReachedExpandedRadixCm.statusAt).length+4)
 

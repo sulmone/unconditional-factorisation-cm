@@ -3,7 +3,6 @@ module
 
 public import SignedFieldRowSelectCm
 public import BitTapeSweep
-import all SignedFieldRowSelectCm
 import all BitTapeSweep
 
 @[expose] public section

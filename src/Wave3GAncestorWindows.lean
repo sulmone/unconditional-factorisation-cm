@@ -3,7 +3,6 @@ module
 
 public import Wave3GAncestorGrid
 public import SignedPhysicalPlane
-import all Wave3GAncestorGrid
 import all SignedPhysicalPlane
 
 @[expose] public section

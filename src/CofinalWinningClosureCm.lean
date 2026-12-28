@@ -6,11 +6,9 @@ public import NumericPrivateClassLawCm
 public import ReachedCensoredExecCm
 public import BoundedPhaseLawCm
 public import Batteries.Tactic.OpenPrivate
-import all EnumeratedClosureCm
-import all NumericPrivateClassLawCm
-import all ReachedCensoredExecCm
-import all BoundedPhaseLawCm
 import all CompiledBatchCm
+import all BoundedBatchCm
+import all BatchFailureCoverageCm
 
 @[expose] public section
 

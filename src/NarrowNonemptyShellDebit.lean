@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPhysicalSourceObs
-import all Wave3GPhysicalSourceObs
 
 @[expose] public section
 

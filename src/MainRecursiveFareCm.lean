@@ -2,7 +2,6 @@ module
 
 public import MainResidentDispatchCm
 public import BitTapePrivateEntryCharge
-import all MainResidentDispatchCm
 import all BitTapePrivateEntryCharge
 
 @[expose] public section

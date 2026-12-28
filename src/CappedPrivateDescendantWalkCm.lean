@@ -4,8 +4,8 @@ module
 public import PrivateDescendantTagsCm
 public import BitTapePackQueueLap
 public import Batteries.Tactic.OpenPrivate
-import all PrivateDescendantTagsCm
 import all BitTapePackQueueLap
+public import PrivateRowChronologyCm
 import all PrivateRowChronologyCm
 
 public section
@@ -31,10 +31,10 @@ set_option maxHeartbeats 2100000
 
 variable {N : ℕ}
 
-def context (N lo hi : ℕ) (ctx : T) (i : ℕ) : T :=
+@[expose] def context (N lo hi : ℕ) (ctx : T) (i : ℕ) : T :=
   .pair (num N) (.pair (.pair (num i) ctx) (BandLowerDependenciesCm.bounds lo hi))
 
-def source (rows : List (Row N)) : List Cell := batch Row.archive rows
+@[expose] def source (rows : List (Row N)) : List Cell := batch Row.archive rows
 
 private def prepare : T :=
   let c := T.arg.fst
@@ -176,7 +176,7 @@ def lap (P : Draw.Block Pair.Port) (field : T) :=
 
 def block (P : Draw.Block Pair.Port) (field : T) := (lap P field).again Reg.src
 
-def receipt (lo hi i Q r : ℕ) (row : Row N) (o : Outcome N Records) : T :=
+@[expose] def receipt (lo hi i Q r : ℕ) (row : Row N) (o : Outcome N Records) : T :=
   PrivateDescendantTagsCm.output lo hi i (CappedPrivateDescendantSlotCm.result Q r row o)
 
 def lapPrice (field ctx : T) (lo hi i Q r C W : ℕ) (row : Row N) (o : Outcome N Records) :=

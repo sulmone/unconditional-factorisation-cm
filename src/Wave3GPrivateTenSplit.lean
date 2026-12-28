@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenMask
 public import MainTopUsableSplit
-import all Wave3GPrivateTenMask
 import all MainTopUsableSplit
 import all Wave3GPrivateTenBoxes
 import all Wave3GPrivateTenCutoffs

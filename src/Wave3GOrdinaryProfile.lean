@@ -5,7 +5,6 @@ public import Wave3GPositivePlane
 public import AuxiliaryCroppedDensity
 public import AuxiliaryFieldGeometry
 public import AuxiliaryOuterReferences
-import all Wave3GPositivePlane
 import all AuxiliaryCroppedDensity
 import all AuxiliaryFieldGeometry
 import all AuxiliaryOuterReferences

@@ -3,8 +3,23 @@ module
 
 public import CofinalMainReceiptMountCm
 public import Wave3GNativeStagesCm
+import all PrivateThenSetupCm
+import all BandPointCm
+import all CompletedChronologicalSparseCm
+import all PrivateSeededPairedBandsCm
+import all PrivateSeededRuntimeBandCm
+import all PrivateSeededBandKeysCm
+import all FirstNarrowMissCm
+import all RelaxedTerminalReaderCm
 import all CofinalMainReceiptMountCm
 import all Wave3GNativeStagesCm
+import all CofinalNarrowWideStageCm
+import all CofinalMainSignedSchedulerCm
+import all BoundedBatchCm
+import all CofinalMainResidentReadCm
+import all TaggedCensoredDrawCm
+import all CompactFinalCheckCm
+import all BulkMarkedReportBatchCm
 
 public section
 
@@ -84,7 +99,7 @@ def steps (setup : Draw.Block PrivateThenSetupCm.Setup) (resident : Block Main) 
 @[expose] def raw (setup : Draw.Block PrivateThenSetupCm.Setup) (resident : Block Main) (prepare : Block Tape) :=
   Wave3GNativeStagesCm.body (steps setup resident prepare)
 
-def workAt {setup : Draw.Block PrivateThenSetupCm.Setup} {resident : Block Main} {prepare : Block Tape} :
+@[expose] def workAt {setup : Draw.Block PrivateThenSetupCm.Setup} {resident : Block Main} {prepare : Block Tape} :
     Tape → BoundedBatchCm.Internal (raw setup resident prepare)
   | .inl p=>.inl p
   | .inr p=>.inr (.inl (.inl (.inr p)))

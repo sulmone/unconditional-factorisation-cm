@@ -4,9 +4,7 @@ module
 public import Wave3GFixedPrefix
 public import BitYFamilyRate
 public import CoppersmithConstants
-import all Wave3GFixedPrefix
 import all BitYFamilyRate
-import all CoppersmithConstants
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 
 public import NarrowChronologicalGroupFramesCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowChronologicalGroupFramesCm
+public import NarrowFieldPacketRequestsCm
 import all NarrowFieldPacketRequestsCm
 
 public section
@@ -23,7 +23,7 @@ set_option autoImplicit false
 set_option maxRecDepth 35000
 set_option maxHeartbeats 6300000
 
-def area (U : ℕ) := 4*U+8
+@[expose] def area (U : ℕ) := 4*U+8
 
 def rowBound (U : ℕ) :=
   16*area U+TreeIO.cubic sourceCode (80*area U+180)+TreeIO.cubic bulkCode (80*area U+180)+

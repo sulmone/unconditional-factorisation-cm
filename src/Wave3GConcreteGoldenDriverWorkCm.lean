@@ -2,17 +2,30 @@
 module
 
 public import Wave3GConcreteGoldenDriverSubWorkCm
-import all Wave3GConcreteGoldenDriverSubWorkCm
+public import PrivateMixedSparsePortCm
 import all PrivateMixedSparsePortCm
+public import PrivateMixedErasureDriverCm
 import all PrivateMixedErasureDriverCm
-import all PrivateMixedLiveEchoCm
+public import PrivateMixedLiveEchoCm
+public import PrivateRecipeQueueBootCm
 import all PrivateRecipeQueueBootCm
-import all RetainedScalarViewCm
+public import RetainedScalarViewCm
+public import PrivateMixedRecoveryTailCm
 import all PrivateMixedRecoveryTailCm
+public import ResidentRecipeRecoveryMountCm
 import all ResidentRecipeRecoveryMountCm
+public import PrivateMixedDriverTailCm
 import all PrivateMixedDriverTailCm
+public import ReachedBandPrivateDriverCm
 import all ReachedBandPrivateDriverCm
+public import CompletedPrivateQuotaGateCm
 import all CompletedPrivateQuotaGateCm
+import all Wave3GConcreteGoldenDriverSubWorkCm
+import all ReachedNarrowDriverCm
+import all PrivateMixedLiveEchoCm
+import all CompactFactorReturnCm
+import all CompletedPrivatePrefixCm
+import all FieldConfigReplayCm
 
 public section
 
@@ -126,7 +139,7 @@ structure DriverWorkBounds where
   crtBillCap : ℕ
   crtStreamLen : ℕ
 
-def sparseSolveCap (D : DriverWorkBounds) : ℕ :=
+@[expose] def sparseSolveCap (D : DriverWorkBounds) : ℕ :=
   let gateCap := 3 * D.ledgers.origCount.size + 5 +
     quotaGateCap D.ledgers.origCount.size D.qQuota.size
   let expStreamLen := D.ledgers.retCount * (D.ledgers.expFrameW + 1)

@@ -4,7 +4,6 @@ module
 public import EnumeratedClosureCm
 public import BitYBackendRate
 public import Batteries.Tactic.OpenPrivate
-import all EnumeratedClosureCm
 import all BitYBackendRate
 import all CompiledBatchCm
 

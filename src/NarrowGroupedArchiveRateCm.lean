@@ -5,10 +5,6 @@ public import NarrowGroupArchiveWidthCm
 public import NarrowGroupedStripChronologyCm
 public import NarrowAggregateFieldWidthCm
 public import WideSetupArchiveWidthRateCm
-import all NarrowGroupArchiveWidthCm
-import all NarrowGroupedStripChronologyCm
-import all NarrowAggregateFieldWidthCm
-import all WideSetupArchiveWidthRateCm
 
 @[expose] public section
 

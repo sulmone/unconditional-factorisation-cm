@@ -1,7 +1,6 @@
 module
 
 public import LiveSharedPoolCm
-import all LiveSharedPoolCm
 
 @[expose] public section
 

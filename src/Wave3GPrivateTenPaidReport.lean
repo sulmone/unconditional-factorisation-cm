@@ -4,7 +4,6 @@ module
 public import Wave3GPrivateTenArray
 public import LatePrivateReports
 public import BitGenusVerifiedHandoff
-import all Wave3GPrivateTenArray
 import all LatePrivateReports
 import all BitGenusVerifiedHandoff
 import all Wave3GPrivateTenCutoffs

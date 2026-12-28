@@ -7,12 +7,6 @@ public import Wave3GPhysicalSourceObs
 public import Wave3GCentralFibreGuard
 public import Wave3GSourceEighth
 public import Wave3GGuardedRetention
-import all NarrowNativeShellDebitCm
-import all Wave3GSourceMean
-import all Wave3GPhysicalSourceObs
-import all Wave3GCentralFibreGuard
-import all Wave3GSourceEighth
-import all Wave3GGuardedRetention
 
 @[expose] public section
 

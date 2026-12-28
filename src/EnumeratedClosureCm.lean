@@ -3,8 +3,6 @@ module
 
 public import EnumeratedScheduleCm
 public import Wave3GRestrictedDebit
-import all EnumeratedScheduleCm
-import all Wave3GRestrictedDebit
 
 @[expose] public section
 

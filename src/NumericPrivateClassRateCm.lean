@@ -3,7 +3,6 @@ module
 
 public import NumericPrivateClassCallCm
 public import BitTapeTreeCubic
-import all NumericPrivateClassCallCm
 import all BitTapeTreeCubic
 
 @[expose] public section

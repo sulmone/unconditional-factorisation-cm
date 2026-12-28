@@ -2,7 +2,6 @@
 module
 
 public import Wave3GOneFieldHit
-import all Wave3GOneFieldHit
 
 @[expose] public section
 

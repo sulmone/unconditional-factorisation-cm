@@ -5,7 +5,6 @@ public import ReachedSignedViewRowCm
 public import ReachedSignedEvaluatorCm
 public import Batteries.Tactic.OpenPrivate
 import all ReachedSignedViewRowCm
-import all ReachedSignedEvaluatorCm
 
 public section
 
@@ -23,9 +22,9 @@ open private reader read_exec treeLink from ReachedSignedViewRowCm
 set_option maxRecDepth 28500
 set_option maxHeartbeats 4500000
 
-def source (r : SignedRow) := ReachedSignedEvaluatorCm.Source.signed (ExpandedSignedSplitCm.rationalPart r.entries)
-def view (r : SignedRow) := ReachedSignedEvaluatorCm.fragment (source r)
-def encoded (r : SignedRow) := SignedViewPayloadCm.frame (view r)
+@[expose] def source (r : SignedRow) := ReachedSignedEvaluatorCm.Source.signed (ExpandedSignedSplitCm.rationalPart r.entries)
+@[expose] def view (r : SignedRow) := ReachedSignedEvaluatorCm.fragment (source r)
+@[expose] def encoded (r : SignedRow) := SignedViewPayloadCm.frame (view r)
 
 private def projection : T :=
   let split := T.app (.literal ExpandedSignedSplitCm.program) T.arg
@@ -33,7 +32,7 @@ private def projection : T :=
   ((T.literal (.bit false)).mk ((T.literal (.bit false)).mk rational)).mk (.literal (.bit true))
 
 def code : T := T.pair projection .nil
-def projectFee (r : SignedRow) := ExpandedSignedSplitCm.fee r.entries+40
+@[expose] def projectFee (r : SignedRow) := ExpandedSignedSplitCm.fee r.entries+40
 
 theorem projects (r : SignedRow) :
     Call code (PostPeelSignedArchiveCm.frame r) (.pair (ReachedSignedEvaluatorCm.tree (source r)) (.bit true))

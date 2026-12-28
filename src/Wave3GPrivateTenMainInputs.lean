@@ -3,8 +3,6 @@ module
 
 public import Wave3GPrivateTenDescendants
 public import TenScreenSchedule
-import all Wave3GPrivateTenDescendants
-import all TenScreenSchedule
 
 @[expose] public section
 

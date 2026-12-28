@@ -3,7 +3,6 @@ module
 
 public import MainHybridReturnedNormCm
 public import Batteries.Tactic.OpenPrivate
-import all MainHybridReturnedNormCm
 import all RelaxedAnchorWitnessCm
 import all MainFloorReturnedParityCm
 

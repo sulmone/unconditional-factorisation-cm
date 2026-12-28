@@ -3,8 +3,6 @@ module
 
 public import NarrowBandPairSupplyReadyCm
 public import NarrowBandCommitQueueCm
-import all NarrowBandPairSupplyReadyCm
-import all NarrowBandCommitQueueCm
 
 public section
 
@@ -25,7 +23,7 @@ abbrev Dense := NarrowBandPairSupplyReadyCm.Tape
 abbrev Queue := NarrowBandCommitQueueCm.Tape
 abbrev Tape := Dense ⊕ Queue
 
-def bank (d : Store Dense Cell) (q : Store Queue Cell) : Store Tape Cell := Sum.elim d q
+@[expose] def bank (d : Store Dense Cell) (q : Store Queue Cell) : Store Tape Cell := Sum.elim d q
 
 private def dense := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def queue := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)

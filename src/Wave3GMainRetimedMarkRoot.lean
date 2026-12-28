@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedChildLoss
-import all Wave3GMainRetimedChildLoss
 
 @[expose] public section
 

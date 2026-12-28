@@ -5,10 +5,6 @@ public import Wave3GModularSourceUpper
 public import Wave3GPhysicalFibreTape
 public import Wave3GExactBulkScore
 public import Wave3GRawOrdinary
-import all Wave3GModularSourceUpper
-import all Wave3GPhysicalFibreTape
-import all Wave3GExactBulkScore
-import all Wave3GRawOrdinary
 import all Wave3GFinitePair
 
 @[expose] public section

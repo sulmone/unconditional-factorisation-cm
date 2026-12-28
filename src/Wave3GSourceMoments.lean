@@ -3,8 +3,6 @@ module
 
 public import Wave3GSourceProbability
 public import Wave3GReachedPair
-import all Wave3GSourceProbability
-import all Wave3GReachedPair
 
 @[expose] public section
 

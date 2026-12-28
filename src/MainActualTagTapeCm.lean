@@ -3,8 +3,6 @@ module
 public import TenScreenNumericCm
 public import RetimedMainTagCm
 public import Batteries.Tactic.OpenPrivate
-import all TenScreenNumericCm
-import all RetimedMainTagCm
 
 public section
 

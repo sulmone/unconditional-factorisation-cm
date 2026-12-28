@@ -3,7 +3,6 @@ module
 
 public import NarrowGroupedStripRationalSoundCm
 public import BitYLocalAccess
-import all NarrowGroupedStripRationalSoundCm
 import all BitYLocalAccess
 
 @[expose] public section

@@ -4,7 +4,7 @@ module
 public import PrivateThenSetupCm
 public import RetimedMainNumeralsCm
 import all PrivateThenSetupCm
-import all RetimedMainNumeralsCm
+import all PrivateEarlyDispatchCm
 
 public section
 
@@ -16,13 +16,13 @@ open BitTape BitXCode
 open PrivateArrayQuotaMountCm (Query)
 open FreshSetupBootCm (Knobs)
 
-def mainKnobs : Knobs :=
+@[expose] def mainKnobs : Knobs :=
   ⟨409, 500, 0, 1, by decide, by decide, by decide, by decide⟩
 
-def query (q : Query) (later : T) :=
+@[expose] def query (q : Query) (later : T) :=
   PrivateThenSetupCm.withPrivate q mainKnobs q.bNum q.bDen q.bPos q.bFits later
 
-def index (q : Query) (later : T) (padding : ℕ) :=
+@[expose] def index (q : Query) (later : T) (padding : ℕ) :=
   PlannedCompactSetupCm.index (query q later) padding
 
 theorem geometry (q : Query) (later : T) :

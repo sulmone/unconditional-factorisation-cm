@@ -5,9 +5,6 @@ public import CofinalMainRootFastConfidenceCm
 public import MainTenSourceRationalShapeCm
 public import Wave3GMainTerminalNorm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMainRootFastConfidenceCm
-import all MainTenSourceRationalShapeCm
-import all Wave3GMainTerminalNorm
 import all LateAuxiliaryPoolSupport
 
 @[expose] public section

@@ -3,8 +3,9 @@ module
 
 public import DescendantInstalledRadixMaskCm
 public import PrivateSeededPairedBandsCm
-import all DescendantInstalledRadixMaskCm
-import all PrivateSeededPairedBandsCm
+import all PrivateRadixCompletionCm
+import all CorrectedRuntimeBandQueueCm
+import all CappedPrivateFirstBandCm
 
 public section
 
@@ -27,12 +28,12 @@ abbrev Port := Live ⊕ (DescendantInstalledRadixMaskCm.Tape ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (band : Store Live Cell) (radix : Store DescendantInstalledRadixMaskCm.Tape Cell)
+@[expose] def bank (band : Store Live Cell) (radix : Store DescendantInstalledRadixMaskCm.Tape Cell)
     (work : List Cell) : Store Port Cell := Sum.elim band (Sum.elim radix fun _ => work)
 
-def requestPort : Live := .inl (.inl CappedPrivateFirstBandCm.requestTape)
-def certificatePort : Live := PrivateSeededPairedBandsCm.firstKeyPort
-def maskPort : Port := .inr (.inl DescendantInstalledRadixMaskCm.maskSlot)
+@[expose] def requestPort : Live := .inl (.inl CappedPrivateFirstBandCm.requestTape)
+@[expose] def certificatePort : Live := PrivateSeededPairedBandsCm.firstKeyPort
+@[expose] def maskPort : Port := .inr (.inl DescendantInstalledRadixMaskCm.maskSlot)
 
 private def queryWire : Port := .inr (.inl (.inl (.inl (.inl (.inr (.inl .src))))))
 private def tableWire : Port := .inr (.inl (.inr (.inl .src)))
@@ -65,11 +66,11 @@ private def run := kernelLink.subcall DescendantInstalledRadixMaskCm.block
 
 def block := ((copyRequest.seq copyCertificate).seq flipCertificate).seq run
 
-def setupFee (certs : List PrivateCompletionMaskCm.Certificate) (req : List (List ℕ)) :=
+@[expose] def setupFee (certs : List PrivateCompletionMaskCm.Certificate) (req : List (List ℕ)) :=
   (3*(Survey.records req 0).length+4 + 1 + (3*(PrivateCompletionDictionaryCm.frames certs).length+4)) + 1 +
     ((PrivateCompletionDictionaryCm.frames certs).length+1)
 
-def blank : Store PrivateRadixQueriesCm.Cap Cell := fun _ => []
+@[expose] def blank : Store PrivateRadixQueriesCm.Cap Cell := fun _ => []
 
 theorem mounted (band : Store Live Cell) (req : List (List ℕ)) (tags : List Tag) (w M : ℕ)
     (liveRequests : band requestPort = Survey.records req 0)

@@ -4,9 +4,7 @@ module
 public import WideReachedMainExportCm
 public import WideReachedArchiveRoomsCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedMainExportCm
-import all WideReachedArchiveRoomsCm
-import all WideReachedQueueArchiveCm
+public import WideReachedQueueArchiveCm
 
 public section
 
@@ -56,7 +54,7 @@ theorem cert_length {N : ℕ} (xs : List (Item N)) (B : ℕ) (fits : ∀x∈xs,x
     omega
   · simp
 
-def exportCap (N B n : ℕ) :=
+@[expose] def exportCap (N B n : ℕ) :=
   let raw := n*(B+1)
   let cert := n*B
   3*raw+4+1+((3*raw+4)+1+(raw+1+1+

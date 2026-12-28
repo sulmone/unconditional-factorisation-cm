@@ -3,8 +3,6 @@ module
 
 public import WideSignedFormatterWidthCm
 public import WideDirectDescentCm
-import all WideSignedFormatterWidthCm
-import all WideDirectDescentCm
 
 @[expose] public section
 

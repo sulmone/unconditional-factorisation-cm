@@ -2,7 +2,6 @@
 module
 
 public import NarrowOneGroupReaderCm
-import all NarrowOneGroupReaderCm
 
 @[expose] public section
 

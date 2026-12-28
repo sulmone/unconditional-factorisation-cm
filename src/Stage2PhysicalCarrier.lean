@@ -2,7 +2,6 @@
 module
 
 public import Stage2PhysicalScales
-import all Stage2PhysicalScales
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import WideReachedQueueArchiveCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedQueueArchiveCm
 
 public section
 
@@ -24,10 +23,10 @@ abbrev Port := Walk.Port ⊕ Walk.Port
 
 local instance : DecidableEq Port := fun a b => Classical.decEq _ a b
 
-def bank (rule cert : Store Walk.Port Cell) : Store Port Cell := Sum.elim rule cert
+@[expose] def bank (rule cert : Store Walk.Port Cell) : Store Port Cell := Sum.elim rule cert
 
-def rulesPort : Port := .inl .src
-def certPort : Port := .inr .out
+@[expose] def rulesPort : Port := .inl .src
+@[expose] def certPort : Port := .inr .out
 
 private def ruleLink : Link Walk.Port Port where
   toSlot p := some (.inl p)
@@ -48,7 +47,7 @@ private def certificate (N : ℕ) :=
 
 def block (N : ℕ) := (duplicate.seq (layout N)).seq (certificate N)
 
-def fee {N : ℕ} (xs : List (Item N)) (M : ℕ) :=
+@[expose] def fee {N : ℕ} (xs : List (Item N)) (M : ℕ) :=
   let raw := (batch Item.raw xs).length
   let cert := (PrivateCompletionDictionaryCm.frames (certificates xs)).length
   (3*raw+4)+1+(raw+1+1+

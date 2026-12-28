@@ -4,7 +4,6 @@ module
 public import MainMarkedOctaveReferenceCm
 public import MainNativeBandCalibration
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedOctaveReferenceCm
 import all MainNativeBandCalibration
 
 @[expose] public section

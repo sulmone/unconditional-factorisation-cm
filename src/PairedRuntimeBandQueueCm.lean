@@ -4,9 +4,7 @@ module
 public import PairedBandTargetQueueCm
 public import CorrectedRuntimeBandQueueCm
 public import CorrectedBandHandoffCm
-import all PairedBandTargetQueueCm
 import all CorrectedRuntimeBandQueueCm
-import all CorrectedBandHandoffCm
 
 public section
 
@@ -34,13 +32,13 @@ set_option maxRecDepth 35000
 abbrev Local := CorrectedRuntimeBandQueueCm.Port
 abbrev Port := Local ⊕ (Unit ⊕ (Unit ⊕ Unit))
 
-def bank (m : Store Local Cell) (spare certs failed : List Cell) : Store Port Cell
+@[expose] def bank (m : Store Local Cell) (spare certs failed : List Cell) : Store Port Cell
   | .inl i => m i
   | .inr (.inl ()) => spare
   | .inr (.inr (.inl ())) => certs
   | .inr (.inr (.inr ())) => failed
 
-def failure : Port := .inr (.inr (.inr ()))
+@[expose] def failure : Port := .inr (.inr (.inr ()))
 
 private def localLink : Link Local Port where
   toSlot i := some (.inl i)
@@ -88,7 +86,7 @@ structure ReachedBand (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ) (w
     CorrectedPublicLowerDemandCm.quote j.lower j.upper r ≤ limit
   bandTrace : PairedBandTargetQueueCm.Trace s is w (windows j.band (keys (j.requests old))) [] new report certified coins work
 
-def fee (j : Job) (limit : ℕ) (old new : List Public) (work : ℕ) (report : List Bool) :=
+@[expose] def fee (j : Job) (limit : ℕ) (old new : List Public) (work : ℕ) (report : List Bool) :=
   let req := j.requests old
   let w := AnchorBandBody.codeWidth req
   readFee j + 1 + CorrectedBandHandoffCm.fee j.band j.lower j.upper limit old + 1 +

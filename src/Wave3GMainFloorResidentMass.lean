@@ -4,9 +4,6 @@ module
 public import Wave3GMainFloorResident
 public import Wave3GMainFloorAddressBudget
 public import Wave3GMainRetimedMarkedMoment
-import all Wave3GMainFloorResident
-import all Wave3GMainFloorAddressBudget
-import all Wave3GMainRetimedMarkedMoment
 import all Wave3GMainRetimedScalarTape
 
 @[expose] public section

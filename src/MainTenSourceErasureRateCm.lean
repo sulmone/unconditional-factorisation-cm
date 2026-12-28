@@ -3,8 +3,6 @@ module
 
 public import MainTenSourceErasureCm
 public import MainMarkedHarmonicCm
-import all MainTenSourceErasureCm
-import all MainMarkedHarmonicCm
 
 @[expose] public section
 

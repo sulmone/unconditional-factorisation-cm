@@ -1,7 +1,6 @@
 module
 
 public import BatchFailureCoverageCm
-import all BatchFailureCoverageCm
 
 @[expose] public section
 

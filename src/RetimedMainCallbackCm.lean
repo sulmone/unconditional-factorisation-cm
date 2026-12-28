@@ -2,7 +2,6 @@ module
 
 public import Wave3GPrivateTenMainInputs
 public import BitTapeSharpSources
-import all Wave3GPrivateTenMainInputs
 import all BitTapeSharpSources
 
 @[expose] public section

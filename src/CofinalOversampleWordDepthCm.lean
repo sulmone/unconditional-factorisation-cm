@@ -6,11 +6,6 @@ public import CofinalProductionWordDepthCm
 public import CofinalPrivateScreenDebitCm
 public import CofinalMainPoolAdmissionCm
 public import CofinalOversampleClosedReplayCm
-import all CofinalGuardedPlanDepthCm
-import all CofinalProductionWordDepthCm
-import all CofinalPrivateScreenDebitCm
-import all CofinalMainPoolAdmissionCm
-import all CofinalOversampleClosedReplayCm
 
 @[expose] public section
 

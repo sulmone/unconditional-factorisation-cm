@@ -3,7 +3,6 @@ module
 
 public import ReachedNarrowCRTPublicCm
 public import BitTapeFairCylinder
-import all ReachedNarrowCRTPublicCm
 import all BitTapeFairCylinder
 
 @[expose] public section

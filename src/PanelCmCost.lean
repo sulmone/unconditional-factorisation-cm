@@ -2,7 +2,6 @@ module
 
 public import PanelCm
 public import BitTapePanelMean
-import all PanelCm
 import all BitTapePanelMean
 
 @[expose] public section

@@ -5,8 +5,6 @@ public import MainMarkedRationalGeometryCm
 public import Wave3GMainTerminalNorm
 public import MainPrintedNormArguments
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedRationalGeometryCm
-import all Wave3GMainTerminalNorm
 import all MainPrintedNormArguments
 import all LateAuxiliaryPoolSupport
 

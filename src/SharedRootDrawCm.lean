@@ -6,9 +6,7 @@ public import Link1SubpoolClosure
 public import OriginalFiniteCoefficientLaw
 public import RetimedOpeningCm
 import all BitYSetupWidths
-import all Link1SubpoolClosure
 import all OriginalFiniteCoefficientLaw
-import all RetimedOpeningCm
 
 @[expose] public section
 

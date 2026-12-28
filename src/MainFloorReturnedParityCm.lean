@@ -4,7 +4,6 @@ public import MainActualFloorWorkCm
 public import RelaxedTerminalParityCm
 public import AuxiliaryReturnedFactors
 public import Batteries.Tactic.OpenPrivate
-import all MainActualFloorWorkCm
 import all RelaxedTerminalParityCm
 import all AuxiliaryReturnedFactors
 import all RelaxedAnchorWitnessCm

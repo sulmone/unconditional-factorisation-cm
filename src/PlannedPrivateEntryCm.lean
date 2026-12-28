@@ -4,9 +4,7 @@ module
 public import NumericPrivateEntryCm
 public import EnumeratedScheduleCm
 public import BoundedBatchCm
-import all NumericPrivateEntryCm
-import all EnumeratedScheduleCm
-import all BoundedBatchCm
+import all PrivateStationMountCm
 
 public section
 
@@ -22,8 +20,8 @@ abbrev Tape := NumericPrivateEntryCm.Tape
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def compactPort (i : Compact.Stack) : Tape := .inl (.inr i)
-def savedPlan : Tape := .inl (.inl (.inr .x))
+@[expose] def compactPort (i : Compact.Stack) : Tape := .inl (.inr i)
+@[expose] def savedPlan : Tape := .inl (.inl (.inr .x))
 
 private def wire : Link Pair.Port Tape where
   toSlot
@@ -54,14 +52,14 @@ def prepare := (copy.seq (wire.subcall (Pair.block EnumeratedScheduleCm.code))).
 
 def block := prepare.draw.seq NumericPrivateEntryCm.block
 
-def clearSaved (s : Store Tape Cell) : Store Tape Cell
+@[expose] def clearSaved (s : Store Tape Cell) : Store Tape Cell
   | .inl (.inl (.inr .x)) => []
   | i => s i
 
-def plan (q : Query) (knobs probe rest : T) : T :=
+@[expose] def plan (q : Query) (knobs probe rest : T) : T :=
   .pair knobs (.pair probe (.pair (PrivatePlanInputCm.rates q) rest))
 
-def start (q : Query) (knobs probe rest : T) (padding : ℕ) :=
+@[expose] def start (q : Query) (knobs probe rest : T) (padding : ℕ) :=
   let k := EnumeratedScheduleCm.index (plan q knobs probe rest) padding
   clearSaved (NumericPrivateEntryCm.start q knobs probe rest (BoundedBatchCm.input q.N k))
 

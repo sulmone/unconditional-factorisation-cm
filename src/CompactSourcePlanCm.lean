@@ -6,12 +6,14 @@ public import FreshSetupEntryCm
 public import BitTapePackWire
 public import BitTapeRationalBranch
 public import Batteries.Tactic.OpenPrivate
-import all CompactSourceArchivePlanCm
-import all FreshSetupEntryCm
 import all BitTapePackWire
 import all BitTapeRationalBranch
+public import FieldArchiveDecodeCm
 import all FieldArchiveDecodeCm
+public import FreshSetupPhaseCm
 import all FreshSetupPhaseCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
 
 public section
 
@@ -32,7 +34,7 @@ set_option maxRecDepth 29000
 abbrev DecoderTape := FieldArchiveDecodeCm.Tape
 abbrev dBank (a b c d : List Cell) := FieldArchiveDecodeCm.bank a b c d
 
-def decodeRule (p : PC) (heads : View DecoderTape Cell) :=
+@[expose] def decodeRule (p : PC) (heads : View DecoderTape Cell) :=
   if p = .invalid then (.done, fun _ => Cmd.stay) else FieldArchiveDecodeCm.rule p heads
 
 theorem decode_stops : Stopped decodeRule .done := fun _ => rfl
@@ -75,7 +77,7 @@ private def decodeRaw := (Sweep.identity DecoderTape).call decodeRule .next .don
 def decoder :=
   (((decodeRaw.seq (Block.clear .source)).seq (Block.clear .pending)).seq (Block.clear .reverse))
 
-def cleanupFee (src pending rev : List Cell) := src.length + pending.length + rev.length + 9
+@[expose] def cleanupFee (src pending rev : List Cell) := src.length + pending.length + rev.length + 9
 
 private theorem decoded {before : Store DecoderTape Cell} {src pending rev out : List Cell} {cost : ℕ}
     (run : Runs decodeRule .next before .done (dBank src pending rev out) cost) :
@@ -92,7 +94,7 @@ private theorem decoded {before : Store DecoderTape Cell} {src pending rev out :
 
 open private collect flush from FieldArchiveDecodeCm
 
-def decodeFee (xs : List T) := 2 * TreeIO.width (FieldArchiveDecodeCm.listTree xs) + xs.length + 10
+@[expose] def decodeFee (xs : List T) := 2 * TreeIO.width (FieldArchiveDecodeCm.listTree xs) + xs.length + 10
 
 theorem decode_valid (xs : List T) :
     decoder.Exec (dBank (FieldArchiveDecodeCm.archive xs) [] [] [])
@@ -120,11 +122,11 @@ abbrev Tape := FreshSetupEntryCm.Tape ⊕ Pair.Port
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def archivePort : FreshSetupEntryCm.Tape := .inl (.inr (.inr none))
-def bookPort : FreshSetupEntryCm.Tape := .inl (.inr (.inl (.inl .x)))
-def headerPort : FreshSetupEntryCm.Tape := .inl (.inr (.inl (.inr (some false))))
+@[expose] def archivePort : FreshSetupEntryCm.Tape := .inl (.inr (.inr none))
+@[expose] def bookPort : FreshSetupEntryCm.Tape := .inl (.inr (.inl (.inl .x)))
+@[expose] def headerPort : FreshSetupEntryCm.Tape := .inl (.inr (.inl (.inr (some false))))
 
-def bank (setup : Store FreshSetupEntryCm.Tape Cell) (x arg window flag : List Cell) : Store Tape Cell :=
+@[expose] def bank (setup : Store FreshSetupEntryCm.Tape Cell) (x arg window flag : List Cell) : Store Tape Cell :=
   Sum.elim setup (Pair.setup x arg window flag)
 
 private def copyPart (part : FreshSetupEntryCm.Tape) :=
@@ -234,7 +236,7 @@ private def pairLink : Link Pair.Port Tape where
 def build := ((((addPart bookPort).seq (addPart headerPort)).seq addWindow).seq arm).seq
   (pairLink.subcall CompactSourceArchivePlanCm.block)
 
-def prepareFee (s : Store FreshSetupEntryCm.Tape Cell) (window : List Cell) (project : ℕ) :=
+@[expose] def prepareFee (s : Store FreshSetupEntryCm.Tape Cell) (window : List Cell) (project : ℕ) :=
   5 * (s bookPort).length + 9 + 1 +
     (5 * (s headerPort).length + 9) + 1 + (2 * window.length + 4) + 1 + 1 + 1 + project
 
@@ -317,7 +319,7 @@ open NativeInitializedField (Proposal)
 open BitYProbeCount (access)
 open private reverse_rows from FreshSetupPhaseCm
 
-def installed {N n m Q r : ℕ} (P : FieldSlot m → Proposal N n) (seed : T)
+@[expose] def installed {N n m Q r : ℕ} (P : FieldSlot m → Proposal N n) (seed : T)
     (book : Option (LateUniformProbeFamily.Tuple P)) (probeBits : List Bool) (rows : List T)
     (publicState : Store Compact.Stack Cell) (middle count : List Cell) : Store FreshSetupEntryCm.Tape Cell :=
   FreshSetupEntryCm.bank publicState

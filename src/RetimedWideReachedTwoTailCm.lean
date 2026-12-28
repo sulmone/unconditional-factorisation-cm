@@ -3,8 +3,6 @@ module
 
 public import RetimedWideOrdinaryTwoTailCm
 public import RetimedWideRationalCertificatesCm
-import all RetimedWideOrdinaryTwoTailCm
-import all RetimedWideRationalCertificatesCm
 
 @[expose] public section
 

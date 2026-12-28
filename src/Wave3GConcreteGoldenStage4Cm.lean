@@ -23,20 +23,6 @@ public import LiteralPublicFieldRoot
 public import LiteralPublicSquare
 public import LiteralPublicFlags
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteCRTDepositRootCm
-import all Wave3GConcreteAuxAndSparseWiringCm
-import all Wave3GConcreteSparseStageCm
-import all Wave3GSparseQuotaInstCm
-import all Wave3GConcretePrivMaxRateCm
-import all Wave3GConcreteStages23ExecCm
-import all Wave3GConcreteRunsFromLandingCm
-import all Wave3GConcreteMultiMixedExecCm
-import all Wave3GConcreteMixedWorkBoundsCm
-import all Wave3GConcreteWideNarrowChainCm
-import all CofinalAcceptedPrimitiveFieldCm
-import all CofinalReachedColumnOriginsCm
-import all CofinalNarrowIdealCoverCm
-import all CofinalTypedTerminalAtomCm
 import all NativeMixedPrepared
 import all NativeProbeHeight
 import all NativeRetainedField
@@ -44,13 +30,17 @@ import all SelectedFieldColumns
 import all LiteralPublicFieldRoot
 import all LiteralPublicSquare
 import all LiteralPublicFlags
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
-import all CofinalWinningMixedDriverCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalWinningMixedDriverCm
+public import ReachedSignedEndpointCm
 import all ReachedSignedEndpointCm
+import all Wave3GRealizedCRTViewCm
+import all CofinalTypedTerminalAtomCm
+import all Wave3GConcreteCRTDepositRootCm
 
 public section
 
@@ -132,7 +122,7 @@ attribute [local irreducible]
 
 /-- Two `SignedCertificates.Probe`s (possibly typed over extensionally equal polynomials)
 agree on their prime modulus `p` and residue root `r`. -/
-def ProbeSame {f₁ f₂ : Polynomial ℤ}
+@[expose] def ProbeSame {f₁ f₂ : Polynomial ℤ}
     (q₁ : SignedCertificates.Probe f₁) (q₂ : SignedCertificates.Probe f₂) : Prop :=
   ∃ hp : q₁.p = q₂.p, hp ▸ q₁.r = q₂.r
 
@@ -1330,7 +1320,7 @@ theorem depositRoot_at_bitSize_complete {N k : ℕ} [NeZero N]
 
 /-- Concrete `.sparse` phase fault predicate from a Stage 1–3 prefix reader `pfxSparse`
 producing the anchor `Ledger N`. -/
-def goldenSparseBad {E A : Type} {N rawCount fuel : ℕ}
+@[expose] def goldenSparseBad {E A : Type} {N rawCount fuel : ℕ}
     (pfxSparse : E × (Fin rawCount → E) → FairStoppedSuffix.Reader A)
     (ledgerOf : E × (Fin rawCount → E) → A → Ledger N)
     (admitSparse : E × (Fin rawCount → E) → A → Prop)
@@ -1518,7 +1508,7 @@ theorem not_goldenSparseBad_accepted {E A : Type} {N rawCount fuel : ℕ}
 
 /-- Exact total stages work entering `Wave3GConcreteRunsFromLandingCm.landingBill`
 in `stage23_non_early_runs_of_stages` when `wMix` and `wRes` execute Stage 4. -/
-def stage4TotalStagesWork {N : ℕ} (lo hi M : ℕ)
+@[expose] def stage4TotalStagesWork {N : ℕ} (lo hi M : ℕ)
     (rows : List (CappedPrivateDescendantDemandCm.Record N))
     (wFirst wGrouped wPrelude wMain wRec wPrep : ℕ)
     (wWide wScan1 wMir wInst wNar wScan2 wMix wRes : ℕ) : ℕ :=

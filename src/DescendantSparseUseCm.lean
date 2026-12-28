@@ -2,7 +2,7 @@
 module
 
 public import DescendantExpandedSparseCm
-import all DescendantExpandedSparseCm
+import all SuccessfulDescendantMaskCm
 
 @[expose] public section
 

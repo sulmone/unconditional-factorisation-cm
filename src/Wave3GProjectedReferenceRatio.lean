@@ -24,7 +24,6 @@ SOFTWARE.
 module
 
 public import Wave3GSignedParameters
-import all Wave3GSignedParameters
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import Wave3GProbeTableRate
 public import BitYCertifiedFamily
-import all Wave3GProbeTableRate
 import all BitYCertifiedFamily
 
 @[expose] public section

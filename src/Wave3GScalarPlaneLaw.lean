@@ -3,7 +3,6 @@ module
 
 public import Wave3GAncestorMarginal
 public import Wave3GAncestorPlaneLaw
-import all Wave3GAncestorMarginal
 import all Wave3GAncestorPlaneLaw
 
 @[expose] public section

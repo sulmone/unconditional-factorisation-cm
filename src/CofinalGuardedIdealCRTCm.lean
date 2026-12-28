@@ -2,7 +2,6 @@
 module
 
 public import CofinalGuardedIdealFloorCm
-import all CofinalGuardedIdealFloorCm
 
 @[expose] public section
 

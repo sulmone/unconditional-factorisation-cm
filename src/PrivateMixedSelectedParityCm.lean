@@ -3,8 +3,6 @@ module
 
 public import PrivateMixedLedgersCm
 public import SelectedPeeledParityCm
-import all PrivateMixedLedgersCm
-import all SelectedPeeledParityCm
 
 @[expose] public section
 

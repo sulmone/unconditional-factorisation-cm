@@ -3,8 +3,6 @@ module
 
 public import CofinalWideFirstErasureLawCm
 public import ReachedCRTAdaptiveCompactCm
-import all CofinalWideFirstErasureLawCm
-import all ReachedCRTAdaptiveCompactCm
 
 @[expose] public section
 

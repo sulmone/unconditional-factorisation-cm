@@ -5,8 +5,6 @@ public import CofinalActualOddRankSurplusCm
 public import ReachedNarrowBulkRuleOriginCm
 public import PhysicalProbeSourceLaw
 public import Batteries.Tactic.OpenPrivate
-import all CofinalActualOddRankSurplusCm
-import all ReachedNarrowBulkRuleOriginCm
 import all PhysicalProbeSourceLaw
 import all BulkReportPeelCm
 

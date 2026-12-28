@@ -3,9 +3,8 @@ module
 
 public import TimedChronologicalRecoveryCm
 public import Batteries.Tactic.OpenPrivate
-import all TimedChronologicalRecoveryCm
 import all RationalFromSolvedCm
-import all ReachedRecoverStageCm
+public import ReachedRecoverStageCm
 
 @[expose] public section
 

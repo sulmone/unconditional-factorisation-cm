@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainFloorFrame
-import all Wave3GMainFloorFrame
 import all Wave3GTerminalTrial
 
 @[expose] public section

@@ -2,7 +2,6 @@
 module
 
 public import RetimedWideGeometryCm
-import all RetimedWideGeometryCm
 
 @[expose] public section
 

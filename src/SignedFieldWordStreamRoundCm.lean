@@ -3,7 +3,7 @@ module
 
 public import SignedFieldWordStreamCoreCm
 public import Batteries.Tactic.OpenPrivate
-import all SignedFieldWordStreamCoreCm
+import all SignedFieldWordStreamBaseCm
 
 @[expose] public section
 

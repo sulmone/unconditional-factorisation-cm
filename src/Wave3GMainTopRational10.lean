@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRoute10Scales
-import all Wave3GMainRoute10Scales
 
 @[expose] public section
 

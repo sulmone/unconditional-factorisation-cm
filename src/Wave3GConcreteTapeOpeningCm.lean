@@ -3,12 +3,11 @@ module
 
 public import Wave3GStage1OpeningBridgeCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GStage1OpeningBridgeCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 
 public section
 
@@ -33,7 +32,7 @@ set_option maxHeartbeats 9000000
 set_option synthInstance.maxSize 178000
 
 /-- Assemble the five nested stage executions into an `OpeningTrace`. -/
-def opening_of_stages (start : Store Compact.Stack Cell)
+@[expose] def opening_of_stages (start : Store Compact.Stack Cell)
     {outPriv : Store PlannedPrivateEntryCm.Tape Cell}
     {outSetup : Store PrivateThenSetupCm.Setup Cell}
     {outAux : Store GroupedAuxAfterMainCm.Aux Cell}

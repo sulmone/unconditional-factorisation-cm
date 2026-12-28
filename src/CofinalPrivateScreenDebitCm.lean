@@ -6,9 +6,6 @@ public import CofinalIdealPrivatePrefixCm
 public import CofinalIdealWinningFloorCm
 public import Wave3GPrivateTenPaidProbability
 public import Batteries.Tactic.OpenPrivate
-import all TenScreenVerifiedRiskCm
-import all CofinalIdealPrivatePrefixCm
-import all CofinalIdealWinningFloorCm
 import all Wave3GPrivateTenPaidProbability
 
 @[expose] public section

@@ -5,9 +5,7 @@ public import CofinalMeasuredRadixBootCm
 public import ResidentTreeProjectionCm
 public import TreeNumericPortCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMeasuredRadixBootCm
-import all ResidentTreeProjectionCm
-import all TreeNumericPortCm
+public import CofinalWinningRecoveryBootCm
 import all CofinalWinningRecoveryBootCm
 
 public section
@@ -36,7 +34,7 @@ local instance : DecidableEq Full := Classical.decEq _
 
 /-- Resident Stage-1 shared-boot tape holding `TreeIO.tape (PrivateSharedBootCm.model ctx caps I)`,
 whose subtree along `[false, true, false, false]` is `num I.a = num (canonPair startClass).a`. -/
-def seedSource : Tape :=
+@[expose] def seedSource : Tape :=
   .inr (.inl (.inl (.inl (CofinalMainSignedMountCm.capPort (.inl (.inl (.inl .boot)))))))
 
 private def select : ResidentTreeProjectionCm.Tape → Full

@@ -4,7 +4,6 @@ public import BoundedBatchCm
 public import BatchFailureCoverageCm
 public import BitTapeFairPrefix
 import all BoundedBatchCm
-import all BatchFailureCoverageCm
 import all BitTapeFairPrefix
 
 @[expose] public section

@@ -15,7 +15,7 @@ namespace PrivateParityColumnCm
 open BitTape BitXCode BitYCost
 open scoped BigOperators
 
-def tags (retained : Bool) (xs : List ℕ) : List ℕ :=
+@[expose] def tags (retained : Bool) (xs : List ℕ) : List ℕ :=
   if retained then 0 :: xs.map Nat.succ else xs.map Nat.succ
 
 theorem sorted (retained : Bool) {xs : List ℕ} (ordered : xs.Pairwise (· < ·)) :
@@ -43,9 +43,9 @@ theorem selected_even {I : Type} [DecidableEq I] (selection : Finset I) (retaine
     simpa only [Nat.cast_one] using kernel
   exact even_iff_two_dvd.mpr ((ZMod.natCast_eq_zero_iff _ _).mp num)
 
-def row (xs : List ℕ) := xs.foldr (fun n tail => T.pair (num n) tail) .nil
+@[expose] def row (xs : List ℕ) := xs.foldr (fun n tail => T.pair (num n) tail) .nil
 
-def fee : List ℕ → ℕ
+@[expose] def fee : List ℕ → ℕ
   | [] => 8
   | x :: tail => 15 * x.size + 35 + fee tail
 

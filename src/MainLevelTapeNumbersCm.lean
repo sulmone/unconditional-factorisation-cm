@@ -4,8 +4,6 @@ public import MainRetimedCutRecurrenceCm
 public import RetimedMainSigmaFrameCm
 public import BitYNumberLevel
 public import Batteries.Tactic.OpenPrivate
-import all MainRetimedCutRecurrenceCm
-import all RetimedMainSigmaFrameCm
 import all BitYNumberLevel
 import all BitAuxiliaryNumberSchedule
 import all BitSeedSelection

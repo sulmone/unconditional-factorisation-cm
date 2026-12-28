@@ -4,14 +4,17 @@ module
 public import Wave3GConcreteGoldenStage1Cm
 public import Wave3GConcreteGoldenStage2ReadyCm
 public import Wave3GConcreteAdmittedUnpackCm
-import all Wave3GConcreteGoldenStage1Cm
-import all Wave3GConcreteGoldenStage2ReadyCm
-import all Wave3GConcreteAdmittedUnpackCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all CofinalMainSourcePortsCm
 import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all NumericPrivateOversampleEntryCm
+import all PrivateSharedBootCm
 
 public section
 

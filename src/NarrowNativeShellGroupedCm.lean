@@ -9,14 +9,6 @@ public import Wave3GStage3SourceTail
 public import Wave3GSourceMultiplicityRate
 public import Wave3GSourceBandSeparation
 public import Wave3GPhysicalSourceCap
-import all Wave3GPairSourcePopulation
-import all Wave3GSelectedSourceAddress
-import all NarrowNativeShellHitCm
-import all Wave3GSelectedSourcePool
-import all Wave3GStage3SourceTail
-import all Wave3GSourceMultiplicityRate
-import all Wave3GSourceBandSeparation
-import all Wave3GPhysicalSourceCap
 
 @[expose] public section
 

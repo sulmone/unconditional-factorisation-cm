@@ -4,8 +4,6 @@ module
 public import Wave3GProjectedAngle
 public import Wave3GProjectedTailPrice
 public import FifthBaseCenter
-import all Wave3GProjectedAngle
-import all Wave3GProjectedTailPrice
 import all FifthBaseCenter
 
 @[expose] public section

@@ -4,8 +4,7 @@ module
 public import NarrowBulkTicketCostCm
 public import NarrowHistoryDenseSearchCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowBulkTicketCostCm
-import all NarrowHistoryDenseSearchCm
+public import BulkMarkedBatchJoinCm
 import all BulkMarkedBatchJoinCm
 
 public section
@@ -32,21 +31,21 @@ abbrev Tape := History ⊕ Ticket
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (history : Store History Cell) (localState : Store Ticket Cell) : Store Tape Cell :=
+@[expose] def bank (history : Store History Cell) (localState : Store Ticket Cell) : Store Tape Cell :=
   Sum.elim history localState
 
-def sourceAt : Tape := .inr NarrowTicketMountCm.sourceAt
-def ordinaryAt : Tape := .inr (.inl (.inl BulkMarkedBatchJoinCm.valuePort))
-def requestsAt : Tape := .inr NarrowTicketMountCm.requestsAt
-def widthSlot : Join := .inl (.inr (.inr false))
-def widthSource : Tape := .inr (.inl widthSlot)
+@[expose] def sourceAt : Tape := .inr NarrowTicketMountCm.sourceAt
+@[expose] def ordinaryAt : Tape := .inr (.inl (.inl BulkMarkedBatchJoinCm.valuePort))
+@[expose] def requestsAt : Tape := .inr NarrowTicketMountCm.requestsAt
+@[expose] def widthSlot : Join := .inl (.inr (.inr false))
+@[expose] def widthSource : Tape := .inr (.inl widthSlot)
 private def ordinaryCtx : Tape := .inr (.inl (.inl (.inl .ctx)))
 private def sourceCtx : Tape := .inr (.inl (.inr (.inl .ctx)))
 private def ticketCtx : Tape := .inr (.inr (.inl .ctx))
 private def clockAt : Tape := .inr (.inr (.inr .counter))
 private def plainAt : Tape := .inr (.inr (.inl .src))
 
-def base (source ordinary prior bulkCtx sourceContext bulkWidth : List Cell) : Store Join Cell :=
+@[expose] def base (source ordinary prior bulkCtx sourceContext bulkWidth : List Cell) : Store Join Cell :=
   BulkMatchedOrdinaryCm.bank
     (BulkMarkedBatchJoinCm.bank (Walk.bank ordinary bulkCtx [] [] [])
       (BulkMarkedRadixCm.bank (fun _=>[]) bulkWidth []))
@@ -61,7 +60,7 @@ private def setup (history : Store History Cell) (source ordinary prior : List C
 def start (history : Store History Cell) (source ordinary prior bulkWidth : List Cell) : Store Tape Cell :=
   setup history source ordinary prior [] [] [] [] bulkWidth
 
-def primed (source ordinary prior : List Cell) (w : ℕ) : Store Join Cell :=
+@[expose] def primed (source ordinary prior : List Cell) (w : ℕ) : Store Join Cell :=
   base source ordinary prior (tape (num w)) (tape (.pair (num 0) (num w))) []
 
 def before (w : ℕ) (ordinary : List BulkMarkedReportBatchCm.Report) (source : List Request)

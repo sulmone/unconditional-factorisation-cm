@@ -5,10 +5,6 @@ public import Wave3GConcretePhaseDefsCm
 public import Wave3GConcreteRoomBoundsCm
 public import Wave3GConcretePrivCapCm
 public import Wave3GConcreteSpillReductionCm
-import all Wave3GConcretePhaseDefsCm
-import all Wave3GConcreteRoomBoundsCm
-import all Wave3GConcretePrivCapCm
-import all Wave3GConcreteSpillReductionCm
 
 @[expose] public section
 

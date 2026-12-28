@@ -4,7 +4,6 @@ module
 public import RetimedWideGridCellsCm
 public import RetimedWideCarrierCm
 public import Batteries.Tactic.OpenPrivate
-import all RetimedWideGridCellsCm
 import all RetimedWideCarrierCm
 
 @[expose] public section

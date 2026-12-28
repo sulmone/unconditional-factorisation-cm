@@ -4,9 +4,9 @@ module
 public import CofinalPrivateHistoryExtractionCm
 public import CofinalPrivateHistoryTraceCm
 public import CofinalPrivateEarlyPreludeCm
-import all CofinalPrivateHistoryExtractionCm
-import all CofinalPrivateHistoryTraceCm
-import all CofinalPrivateEarlyPreludeCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all PrivateAcquisitionCm
 
 @[expose] public section
 

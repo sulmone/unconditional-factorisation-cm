@@ -2,7 +2,7 @@
 module
 
 public import NarrowOddHistoryCallbackCm
-import all NarrowOddHistoryCallbackCm
+import all NarrowOddCertificateCommitCm
 
 @[expose] public section
 

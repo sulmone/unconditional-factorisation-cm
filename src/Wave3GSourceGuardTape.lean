@@ -4,9 +4,6 @@ module
 public import Wave3GSourceCleanPool
 public import Wave3GGuardedFieldSelection
 public import Wave3GSourceGuardAverage
-import all Wave3GSourceCleanPool
-import all Wave3GGuardedFieldSelection
-import all Wave3GSourceGuardAverage
 
 @[expose] public section
 

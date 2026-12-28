@@ -5,7 +5,6 @@ public import CofinalMainStockReceiptCm
 public import CofinalActualBookRationalOrderCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalMainStockReceiptCm
-import all CofinalActualBookRationalOrderCm
 import all InitialMainSignedLedgerCm
 import all CappedPrivateDescendantBatchCm
 

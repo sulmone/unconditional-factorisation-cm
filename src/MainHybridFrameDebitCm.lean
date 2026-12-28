@@ -3,7 +3,6 @@ module
 
 public import MainHybridFairReaderCm
 public import RoutedSourceTransactionBounds
-import all MainHybridFairReaderCm
 import all RoutedSourceTransactionBounds
 
 @[expose] public section

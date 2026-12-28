@@ -3,8 +3,6 @@ module
 
 public import MainHybridFairReaderCm
 public import WideReachedChildBookCm
-import all MainHybridFairReaderCm
-import all WideReachedChildBookCm
 
 public section
 
@@ -56,7 +54,7 @@ theorem fits (c : Plan N) (a : Setting k N) (inside : Bool) (h j q : ℕ) (s : Z
 
 abbrev Book (c : Plan N) (a : Setting k N) (inside : Bool) (h j : ℕ) := Tape Bool (depth c a inside h j)
 
-def book (c : Plan N) (a : Setting k N) (inside : Bool) (h j q : ℕ) (s : ZMod q)
+@[expose] def book (c : Plan N) (a : Setting k N) (inside : Bool) (h j q : ℕ) (s : ZMod q)
     (b : Book c a inside h j) : Outcome N Word := sample .failed (child c a inside h j q s) _ b
 
 theorem law (c : Plan N) (a : Setting k N) (inside : Bool) (h j q : ℕ) (s : ZMod q)

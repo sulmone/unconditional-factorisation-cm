@@ -4,9 +4,11 @@ module
 public import CompactIndexedArchivePlanCm
 public import CompactSourcePlanCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactIndexedArchivePlanCm
 import all CompactSourcePlanCm
+public import FreshSetupPhaseCm
 import all FreshSetupPhaseCm
+import all CompactIndexedArchivePlanCm
+import all CompactProbeArchiveCm
 
 public section
 

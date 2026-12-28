@@ -4,9 +4,6 @@ module
 public import Wave3GActivatedSource
 public import Wave3GPhysicalSourceObs
 public import Wave3GPeelingRanges
-import all Wave3GActivatedSource
-import all Wave3GPhysicalSourceObs
-import all Wave3GPeelingRanges
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ public import MainQuotaRecurrenceCm
 public import MainTenRootScannerCm
 public import RetimedMainFloorSharpRateCm
 public import Batteries.Tactic.OpenPrivate
-import all MainQuotaRecurrenceCm
-import all MainTenRootScannerCm
-import all RetimedMainFloorSharpRateCm
 import all BitAuxiliaryNumberSchedule
 
 @[expose] public section

@@ -3,7 +3,6 @@ module
 public import BitYCertifiedSparse
 public import Link4LazyPeelingTMGlue
 import all BitYCertifiedSparse
-import all Link4LazyPeelingTMGlue
 
 @[expose] public section
 

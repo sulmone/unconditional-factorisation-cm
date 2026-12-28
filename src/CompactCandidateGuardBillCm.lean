@@ -6,7 +6,6 @@ public import CompactFinalCheckBillCm
 public import BitTapeDrawSweep
 public import Batteries.Tactic.OpenPrivate
 import all CompactCandidateGuardCm
-import all CompactFinalCheckBillCm
 import all BitTapeDrawSweep
 
 @[expose] public section

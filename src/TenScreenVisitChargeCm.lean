@@ -3,8 +3,6 @@ module
 
 public import TenScreenNumericSupplyCm
 public import Wave3GPrivateTenCenteredVisit
-import all TenScreenNumericSupplyCm
-import all Wave3GPrivateTenCenteredVisit
 
 @[expose] public section
 

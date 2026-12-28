@@ -2,8 +2,6 @@ module
 
 public import ScheduledPrivateFibreCm
 public import ScheduledPrivateFactorCm
-import all ScheduledPrivateFibreCm
-import all ScheduledPrivateFactorCm
 
 @[expose] public section
 

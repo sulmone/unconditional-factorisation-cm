@@ -5,11 +5,7 @@ public import Wave3GStage3WideNarrowBridgeCm
 public import Wave3GConcreteTapeResumeCm
 public import CofinalWideFirstHistoryCm
 public import CofinalNativeMixedReachedCm
-import all Wave3GStage3WideNarrowBridgeCm
-import all Wave3GConcreteTapeResumeCm
-import all CofinalWideFirstHistoryCm
-import all CofinalNativeMixedReachedCm
-import all CofinalWinningMixedDriverCm
+public import CofinalWinningMixedDriverCm
 
 public section
 
@@ -34,7 +30,7 @@ set_option maxHeartbeats 9200000
 set_option synthInstance.maxSize 175000
 
 /-- Assemble a `WideNarrowTrace` from its eight component executions. -/
-def traceOf
+@[expose] def traceOf
     {mStart mWide mScan1 mMir mInst mNar mScan2 mMix mEnd : Store Tape Cell}
     {cWide cRes : List Bool}
     {wWide wScan1 wMir wInst wScan2 wMix wRes : ℕ}

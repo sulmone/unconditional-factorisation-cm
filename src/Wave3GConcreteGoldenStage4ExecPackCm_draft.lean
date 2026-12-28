@@ -11,26 +11,27 @@ public import CofinalCRTActualMultiReceiptsCm
 public import ReachedNarrowCRTWideRulesCm
 public import ReachedNarrowCRTCappedAlignmentCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStages23Cm
-import all Wave3GConcreteGoldenStage2InstCm
-import all Wave3GConcreteGoldenStage3InstCm
 import all Wave3GConcreteGoldenStage4Cm
-import all Wave3GConcreteGoldenStage4InstCm
-import all WideActualFreshSetupGeometryCm
-import all CofinalCRTActualMultiReceiptsCm
-import all ReachedNarrowCRTWideRulesCm
-import all ReachedNarrowCRTCappedAlignmentCm
+public import ReachedSignedEndpointCm
 import all ReachedSignedEndpointCm
+public import AcceptedFieldArchiveCm
 import all AcceptedFieldArchiveCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
+public import CofinalNativeFieldFamilyCm
 import all CofinalNativeFieldFamilyCm
+public import CofinalLiveFieldFamilyCm
 import all CofinalLiveFieldFamilyCm
+public import CofinalWinningMixedCm
 import all CofinalWinningMixedCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+import all WideActualFreshSetupGeometryCm
+import all FreshSeedMountCm
+import all WideLiteralFreshSeedCm
 
 public section
 
@@ -428,7 +429,7 @@ theorem concreteSlotTraceCertified_of_slot_eq
 /-! ## Section 2. Deterministic `projectedPayload`, Concrete `body`, `BitYFlag.Ready`, & `Caps` -/
 
 /-- Exact syntax tree emitted by `AcceptedFieldArchiveCm.code` on `(outs, rows)`. -/
-def projectedPayload {N n : ℕ} :
+@[expose] def projectedPayload {N n : ℕ} :
     List (Outcome N (Accepted n)) → List T → T
   | [], _ => .nil
   | _ :: _, [] => .nil
@@ -685,7 +686,7 @@ private theorem guard_read_size_le_foldr (xs : List (Option ℤ)) (j : ℕ) :
       exact hLe
 
 /-- Universal `ResidentAcceptedFamilyCm.Bounds` cap for any `P : Proposal N n` and callback fee. -/
-def proposalBoundCap {N n : ℕ} (P : Proposal N n) (cbFee : ℕ) : ℕ :=
+@[expose] def proposalBoundCap {N n : ℕ} (P : Proposal N n) (cbFee : ℕ) : ℕ :=
   max cbFee
     (max P.Q.size
       (max P.r.size
@@ -734,7 +735,7 @@ theorem coreReady_mono {N k C₁ C₂ : ℕ} {F : Family N k} {f : T}
 
 /-- Concrete mixed-family tree `body : T` installed by `CofinalWinningMixedCm` from `setupOut`
 and the Stage-1 Main, Wide, and GroupedAux archive row lists. -/
-def concreteBodyOfOpened
+@[expose] def concreteBodyOfOpened
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -974,7 +975,7 @@ theorem concreteFamily_ready
 
 /-- All sublists of a finite list (used to bound `keyWidths`, `exponentMass`, and rational fold
 `ticks` uniformly over every possible sparse dependency `reply : Pick.Answer`). -/
-def allSublists {α : Type} : List α → List (List α)
+@[expose] def allSublists {α : Type} : List α → List (List α)
   | [] => [[]]
   | x :: xs => allSublists xs ++ (allSublists xs).map (fun s => x :: s)
 
@@ -1021,7 +1022,7 @@ private theorem mem_of_mem_chosen {α : Type} {xs : List α} {rs : List (ℕ × 
 `ReachedSignedEvaluatorCm.header N.size N k body` installed by `CofinalCRTResidentContextsCm`),
 satisfying `PrivateMixedRationalTailCm.Fit` for EVERY `reply` and EVERY `ledger` sharing
 `Common reference ledger`! -/
-def concreteCaps {N k : ℕ} (F : Family N k) (reference : Ledger N) :
+@[expose] def concreteCaps {N k : ℕ} (F : Family N k) (reference : Ledger N) :
     PrivateMixedRationalTailCm.Caps :=
   let srcRows := ReachedSignedRationalArchiveCm.rows reference.signed
   let subs := allSublists srcRows
@@ -1069,7 +1070,7 @@ theorem concreteCaps_fit {N k : ℕ} (F : Family N k) (reference ledger : Ledger
     exact le_rfl
 
 /-- Canonical `solverLimit` for any `l : Ledger N`. -/
-def concreteSolverLimit {N : ℕ} (l : Ledger N) : ℕ :=
+@[expose] def concreteSolverLimit {N : ℕ} (l : Ledger N) : ℕ :=
   max 1 (max l.records.length.size
     (l.records.foldr (fun r acc =>
       max (width (ExpandedLedgerSurveyCm.frame r))
@@ -1115,7 +1116,7 @@ theorem concreteSolveFit {N : ℕ} (l : Ledger N) : SolveFit l (concreteSolverLi
     ((le_max_right _ _).trans (le_max_right _ _)).trans hCap⟩
 
 /-- Canonical `recoveryLimit` for any recipe slot list `slots`. -/
-def concreteRecoveryLimit {N k : ℕ} {F : Family N k} (f : T)
+@[expose] def concreteRecoveryLimit {N k : ℕ} {F : Family N k} (f : T)
     (slots : List (ResidentRecipeQueueCm.Source N k F f)) : ℕ :=
   max (width (ResidentRecipeQueueCm.context N f))
     (slots.foldr (fun s acc =>

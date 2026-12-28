@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRetimedIncidence
 public import Wave3GMainRetimedUnmarkedPair
-import all Wave3GMainRetimedIncidence
-import all Wave3GMainRetimedUnmarkedPair
 
 @[expose] public section
 

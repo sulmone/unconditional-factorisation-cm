@@ -4,8 +4,6 @@ module
 public import WideReachedErasureQuotaCm
 public import CofinalIdealWinningFloorCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedErasureQuotaCm
-import all CofinalIdealWinningFloorCm
 import all PrivateRadixTableCm
 
 @[expose] public section

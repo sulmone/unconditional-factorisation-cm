@@ -5,10 +5,7 @@ public import CofinalWideFirstMixedCm
 public import CofinalOddNarrowReachedClockCm
 public import Wave3GGoldenCandidateCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideFirstMixedCm
-import all CofinalOddNarrowReachedClockCm
-import all Wave3GGoldenCandidateCm
-import all CofinalWinningMixedDriverCm
+public import CofinalWinningMixedDriverCm
 
 public section
 

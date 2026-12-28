@@ -4,9 +4,6 @@ module
 public import ReachedNarrowCRTPublicReturnCm
 public import ReachedNarrowCRTDependencyCm
 public import ReachedNarrowCRTPhysicalCm
-import all ReachedNarrowCRTPublicReturnCm
-import all ReachedNarrowCRTDependencyCm
-import all ReachedNarrowCRTPhysicalCm
 
 @[expose] public section
 

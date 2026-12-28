@@ -4,7 +4,6 @@ module
 public import Wave3GAncestorPlaneLaw
 public import PhysicalPairOmission
 public import GaussianCellAssembly
-import all Wave3GAncestorPlaneLaw
 import all PhysicalPairOmission
 import all GaussianCellAssembly
 

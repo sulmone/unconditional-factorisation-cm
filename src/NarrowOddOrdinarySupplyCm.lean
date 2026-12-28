@@ -3,8 +3,8 @@ module
 
 public import NarrowOddSourceQueueCm
 public import NarrowBulkJoinInputCm
-import all NarrowOddSourceQueueCm
 import all NarrowBulkJoinInputCm
+import all BulkMarkedBatchJoinCm
 
 public section
 
@@ -30,13 +30,13 @@ abbrev Native := BulkMatchedOrdinaryCm.Tape
 abbrev Queue := NarrowOddSourceLapCm.Tape
 abbrev Tape := Native⊕Queue
 
-def fenceAt : Native := .inr (.inl .src)
-def repliesAt : Native := .inl BulkMarkedBatchJoinCm.resultPort
-def certificateAt : Tape := .inr NarrowOddSourceLapCm.journalAt
+@[expose] def fenceAt : Native := .inr (.inl .src)
+@[expose] def repliesAt : Native := .inl BulkMarkedBatchJoinCm.resultPort
+@[expose] def certificateAt : Tape := .inr NarrowOddSourceLapCm.journalAt
 
-def bank (native : Store Native Cell) (q : Store Queue Cell) : Store Tape Cell := Sum.elim native q
+@[expose] def bank (native : Store Native Cell) (q : Store Queue Cell) : Store Tape Cell := Sum.elim native q
 
-def initial (native : Store Native Cell) (prior : List Cell) :=
+@[expose] def initial (native : Store Native Cell) (prior : List Cell) :=
   bank native (NarrowOddSourceLapCm.state [] [] prior)
 
 private def bulkLink := injection (fun p : BulkMarkedBatchJoinCm.Tape=>(.inl (.inl p):Tape))
@@ -58,7 +58,7 @@ def block := ((bulkLink.subcall BulkMarkedBatchJoinCm.block).seq
   (fenceLink.subcall NarrowOddSourceFencesCm.block)).seq
   (queueLink.subcall NarrowOddSourceLapCm.block)
 
-def stopped (n : Store Native Cell) : Store Native Cell :=
+@[expose] def stopped (n : Store Native Cell) : Store Native Cell :=
   fun p=>if p=fenceAt ∨ p=repliesAt then [] else n p
 
 private theorem off {I : Type} (l : Link I Tape) (p : Tape) (h : l.fromSlot p=none)
@@ -66,7 +66,7 @@ private theorem off {I : Type} (l : Link I Tape) (p : Tape) (h : l.fromSlot p=no
   rw [l.forward i p on] at h
   cases h
 
-def nativeState (lookup : Store BulkMarkedBatchJoinCm.Tape Cell) (source : Store Walk.Port Cell) (prior : List Cell) :=
+@[expose] def nativeState (lookup : Store BulkMarkedBatchJoinCm.Tape Cell) (source : Store Walk.Port Cell) (prior : List Cell) :=
   BulkMatchedOrdinaryCm.bank lookup source (NarrowSourceRepliesPairCm.bank [] [] [] [] [] [] [] prior)
 
 theorem reached (w b M U O W S B : ℕ) (ordinary : List BulkMarkedReportBatchCm.Report)

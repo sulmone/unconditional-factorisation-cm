@@ -4,9 +4,6 @@ module
 public import RetimedMainNoisePoolCm
 public import MainHybridLevelGapCm
 public import MainActualReturnedColumnsCm
-import all RetimedMainNoisePoolCm
-import all MainHybridLevelGapCm
-import all MainActualReturnedColumnsCm
 
 @[expose] public section
 

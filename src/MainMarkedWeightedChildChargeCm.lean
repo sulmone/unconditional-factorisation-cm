@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedLoadDebit
-import all Wave3GMainRetimedLoadDebit
 
 @[expose] public section
 

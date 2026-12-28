@@ -3,8 +3,12 @@ module
 
 public import PrivateMixedRecoveryQueueCm
 public import ResidentRecipeReadCm
-import all PrivateMixedRecoveryQueueCm
-import all ResidentRecipeReadCm
+import all SignedFieldWordRouteCm
+import all PrivateRadixCompletionCm
+import all QualifiedRetainedMainCm
+import all PostPeelSignedArchiveCm
+import all CappedPrivateFirstBandCm
+import all PairedSubstitutionPeelCm
 
 @[expose] public section
 

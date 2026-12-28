@@ -6,11 +6,6 @@ public import Wave3GCascadeAndSparseLossCm
 public import Wave3GAuxiliaryLossCm
 public import Wave3GSparseQuotaInstCm
 public import Wave3GConstantBatch
-import all Wave3GSetupLossCm
-import all Wave3GCascadeAndSparseLossCm
-import all Wave3GAuxiliaryLossCm
-import all Wave3GSparseQuotaInstCm
-import all Wave3GConstantBatch
 
 @[expose] public section
 

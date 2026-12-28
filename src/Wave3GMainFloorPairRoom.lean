@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainFloorAxes
-import all Wave3GMainFloorAxes
 
 @[expose] public section
 

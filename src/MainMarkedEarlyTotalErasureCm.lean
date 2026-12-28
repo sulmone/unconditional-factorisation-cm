@@ -4,9 +4,6 @@ module
 public import MainMarkedPhysicalEarlyErasureCm
 public import MainMarkedLateTotalErasureCm
 public import MainMarkedHarmonicCm
-import all MainMarkedPhysicalEarlyErasureCm
-import all MainMarkedLateTotalErasureCm
-import all MainMarkedHarmonicCm
 
 @[expose] public section
 

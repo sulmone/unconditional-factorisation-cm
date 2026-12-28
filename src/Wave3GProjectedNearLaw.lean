@@ -5,9 +5,6 @@ public import Wave3GProjectedNearRows
 public import Wave3GPhysicalPairLaw
 public import Wave3GAncestorNear
 public import AuxiliaryActualRootLaw
-import all Wave3GProjectedNearRows
-import all Wave3GPhysicalPairLaw
-import all Wave3GAncestorNear
 import all AuxiliaryActualRootLaw
 
 @[expose] public section

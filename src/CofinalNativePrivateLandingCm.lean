@@ -4,12 +4,14 @@ module
 public import CofinalNativeCoreCm
 public import CofinalPublicWinningTailCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalNativeCoreCm
-import all CofinalPublicWinningTailCm
-import all PrivateThenSetupCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
 import all GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
 import all CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
 import all CofinalMainSignedSchedulerCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
 
 public section
@@ -43,24 +45,24 @@ structure Cut {I : Type} (P : Draw.Block I) where
   pc : P.PC
   store : Store (I⊕P.Aux) Cell
 
-def Cut.reached {I : Type} {P : Draw.Block I} (c : Cut P)
+@[expose] def Cut.reached {I : Type} {P : Draw.Block I} (c : Cut P)
     (start : Store I Cell) (coins : List Bool) (work : ℕ) : Prop :=
   Draw.Runs P.rule P.start (Block.fill P.Aux start) c.pc c.store coins work
 
-def Cut.final {I : Type} (P : Draw.Block I) (out : Store I Cell) : Cut P :=
+@[expose] def Cut.final {I : Type} (P : Draw.Block I) (out : Store I Cell) : Cut P :=
   ⟨P.done,Block.fill P.Aux out⟩
 
-def Cut.left {I : Type} {P : Draw.Block I} (c : Cut P) (D : Draw.Block I) : Cut (P.seq D) :=
+@[expose] def Cut.left {I : Type} {P : Draw.Block I} (c : Cut P) (D : Draw.Block I) : Cut (P.seq D) :=
   ⟨.inl c.pc,(Block.left (B:=D.Aux)).put (fun _=>[]) c.store⟩
 
-def Cut.right {I : Type} {D : Draw.Block I} (c : Cut D) (P : Draw.Block I) : Cut (P.seq D) :=
+@[expose] def Cut.right {I : Type} {D : Draw.Block I} (c : Cut D) (P : Draw.Block I) : Cut (P.seq D) :=
   ⟨.inr c.pc,(Block.right (A:=P.Aux)).put (fun _=>[]) c.store⟩
 
-def Cut.sub {I J : Type} [Fintype I] {P : Draw.Block I} (c : Cut P) (wire : Link I J)
+@[expose] def Cut.sub {I J : Type} [Fintype I] {P : Draw.Block I} (c : Cut P) (wire : Link I J)
     (start : Store J Cell) : Cut (wire.drawSub P) :=
   ⟨c.pc,(wire.extend P.Aux).ports.put (Block.fill (wire.drawSub P).Aux start) c.store⟩
 
-def Cut.hide {I A : Type} [Fintype A] {P : Draw.Block (I⊕A)} (c : Cut P) : Cut (BitTape.Private.hide P) :=
+@[expose] def Cut.hide {I A : Type} [Fintype A] {P : Draw.Block (I⊕A)} (c : Cut P) : Cut (BitTape.Private.hide P) :=
   ⟨c.pc,BitTape.Private.hidePorts.put (fun _=>[]) c.store⟩
 
 theorem Cut.reached_left {I : Type} {P D : Draw.Block I} {c : Cut P}
@@ -103,12 +105,12 @@ theorem Cut.reached_right {I : Type} {P D : Draw.Block I} {c : Cut D}
   rw [rightInput] at back
   exact front.follow (Draw.wire_stopped l P.stopped) back
 
-def searchStart (start : Store Compact.Stack Cell) : Store Tape Cell := Block.fill Aux start
-def mainStart (start : Store Compact.Stack Cell) := CofinalWinningDriverCm.main.get (searchStart start)
-def preludeStart (start : Store Compact.Stack Cell) := link.get (mainStart start)
-def groupedStart (start : Store Compact.Stack Cell) := oldLink.get (preludeStart start)
-def firstStart (start : Store Compact.Stack Cell) := front.get (groupedStart start)
-def privateStart (start : Store Compact.Stack Cell) := privateLink.get (firstStart start)
+@[expose] def searchStart (start : Store Compact.Stack Cell) : Store Tape Cell := Block.fill Aux start
+@[expose] def mainStart (start : Store Compact.Stack Cell) := CofinalWinningDriverCm.main.get (searchStart start)
+@[expose] def preludeStart (start : Store Compact.Stack Cell) := link.get (mainStart start)
+@[expose] def groupedStart (start : Store Compact.Stack Cell) := oldLink.get (preludeStart start)
+@[expose] def firstStart (start : Store Compact.Stack Cell) := front.get (groupedStart start)
+@[expose] def privateStart (start : Store Compact.Stack Cell) := privateLink.get (firstStart start)
 
 private def privateAtMain (p : PlannedPrivateEntryCm.Tape) : CofinalWinningDriverCm.Main :=
   .inl (.inl (.inl (.inl (.inl (.inl p)))))
@@ -175,7 +177,7 @@ theorem opening_reached {start : Store Compact.Stack Cell} {out : Store PlannedP
   have mainCut := Cut.reached_left (D:=mainRest) (Cut.reached_sub link (mainStart start) prelude)
   exact Cut.reached_sub CofinalWinningDriverCm.main (searchStart start) mainCut
 
-def prefixFee (start : Store Compact.Stack Cell) (work : ℕ) := (3*(start .x).length+4)+1+work
+@[expose] def prefixFee (start : Store Compact.Stack Cell) (work : ℕ) := (3*(start .x).length+4)+1+work
 
 end CofinalNativePrivateLandingCm
 

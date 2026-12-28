@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPaidDebit
-import all Wave3GPrivateTenPaidDebit
 
 @[expose] public section
 

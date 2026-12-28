@@ -2,8 +2,6 @@ module
 
 public import RetimedMainCofinalBookCm
 public import RetimedMainPlannedSetupCm
-import all RetimedMainCofinalBookCm
-import all RetimedMainPlannedSetupCm
 
 @[expose] public section
 

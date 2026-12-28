@@ -3,8 +3,6 @@ module
 
 public import CofinalPhysicalIdealCoverCm
 public import CofinalNativeTerminalCancellationCm
-import all CofinalPhysicalIdealCoverCm
-import all CofinalNativeTerminalCancellationCm
 
 @[expose] public section
 

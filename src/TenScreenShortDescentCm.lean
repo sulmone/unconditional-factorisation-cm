@@ -4,7 +4,6 @@ module
 public import TenScreenPrivateSlotCm
 public import BitTapeSharpSources
 public import BitYSparseSlot
-import all TenScreenPrivateSlotCm
 import all BitTapeSharpSources
 import all BitYSparseSlot
 
@@ -66,14 +65,14 @@ private theorem factors_eq (fs : SmallPart.Factors) : factorsTree fs = Private.L
       T.pair (T.pair (num pe.1) (num pe.2)) (Private.Log.factorsTree rest)
     rw [ih]
 
-def ready (ctx : T) (row : PrivateChronological.Row N) (out : State row.endpoint.a) : T :=
+@[expose] def ready (ctx : T) (row : PrivateChronological.Row N) (out : State row.endpoint.a) : T :=
   .pair ctx (TenScreenPrivateSlotCm.output row (some out))
 
-def reply (ctx : T) (row : PrivateChronological.Row N) (out : State row.endpoint.a)
+@[expose] def reply (ctx : T) (row : PrivateChronological.Row N) (out : State row.endpoint.a)
     (result : Outcome N Records) : T :=
   .pair ctx (.pair (rowTree row) (.pair (factorsTree out.factors) (FactorScan.tree result)))
 
-def screenOpen : T := .pair (T.arg.mk (.literal (.bit true))) .nil
+@[expose] def screenOpen : T := .pair (T.arg.mk (.literal (.bit true))) .nil
 
 private def screenCloseBody : T :=
   let result := T.arg.fst

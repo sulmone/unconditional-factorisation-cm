@@ -3,8 +3,6 @@ module
 
 public import MainTenSourceGateCm
 public import MainTenSourceErasureRateCm
-import all MainTenSourceGateCm
-import all MainTenSourceErasureRateCm
 
 @[expose] public section
 

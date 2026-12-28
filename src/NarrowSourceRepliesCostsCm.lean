@@ -2,7 +2,6 @@
 module
 
 public import NarrowSourceRepliesCm
-import all NarrowSourceRepliesCm
 
 @[expose] public section
 

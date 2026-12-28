@@ -2,8 +2,6 @@ module
 
 public import WideDirectDescentCm
 public import RelaxedTerminalPriceCm
-import all WideDirectDescentCm
-import all RelaxedTerminalPriceCm
 
 @[expose] public section
 

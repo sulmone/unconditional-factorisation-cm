@@ -2,7 +2,6 @@
 module
 
 public import CompiledBatchCm
-import all CompiledBatchCm
 
 @[expose] public section
 

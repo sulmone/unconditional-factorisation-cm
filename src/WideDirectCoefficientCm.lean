@@ -2,7 +2,6 @@
 module
 
 public import RelaxedDispatchCm
-import all RelaxedDispatchCm
 
 @[expose] public section
 

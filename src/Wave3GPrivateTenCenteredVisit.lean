@@ -3,8 +3,6 @@ module
 
 public import Wave3GPrivateTenCenteredPrefixMass
 public import Wave3GPrivateTenAggregate
-import all Wave3GPrivateTenCenteredPrefixMass
-import all Wave3GPrivateTenAggregate
 
 @[expose] public section
 

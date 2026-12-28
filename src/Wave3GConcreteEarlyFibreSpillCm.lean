@@ -3,8 +3,6 @@ module
 
 public import Wave3GSharedUnitSpillCm
 public import Wave3GFloorReductionCm
-import all Wave3GSharedUnitSpillCm
-import all Wave3GFloorReductionCm
 
 @[expose] public section
 

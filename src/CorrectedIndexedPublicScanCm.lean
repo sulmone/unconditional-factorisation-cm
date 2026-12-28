@@ -3,7 +3,7 @@ module
 
 public import CorrectedShellLedgerCm
 public import CompactIndexedShellScanCm
-import all CorrectedShellLedgerCm
+import all CompactIndexedSourceScanCm
 import all CompactIndexedShellScanCm
 
 public section
@@ -24,7 +24,7 @@ set_option maxRecDepth 25000
 abbrev ScanTape := CompactIndexedSourceScanCm.Port
 abbrev Port := ScanTape ⊕ Unit
 
-def bank (scanned : Store ScanTape Cell) (ledger : List Cell) : Store Port Cell
+@[expose] def bank (scanned : Store ScanTape Cell) (ledger : List Cell) : Store Port Cell
   | .inl i => scanned i
   | .inr () => ledger
 
@@ -46,7 +46,7 @@ private def idle := (Order.Control.one (fun (_ : View Port Cell) _ => .stay)).dr
 
 def block := (scanLink.drawSub CompactIndexedShellScanCm.block).seq (Draw.Block.choose retained append idle)
 
-def success (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (rest : List ℕ) (ledger : List Cell) :
+@[expose] def success (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (rest : List ℕ) (ledger : List Cell) :
     Store Port Cell :=
   bank (CompactIndexedSourceScanCm.store (CompactSourcePlanCm.bank s [] [] [] [.bit true])
     (CompactIndexedSourceScanCm.records rest) (tape w.tree) []) ledger

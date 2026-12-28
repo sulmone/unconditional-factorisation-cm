@@ -7,12 +7,6 @@ public import Wave3GSparseQuotaInstCm
 public import Wave3GSetupLossCm
 public import Wave3GWideScheduleTailCm
 public import Wave3GConstantBatch
-import all Wave3GPhaseFaultsCm
-import all Wave3GNarrowBandDebitCm
-import all Wave3GSparseQuotaInstCm
-import all Wave3GSetupLossCm
-import all Wave3GWideScheduleTailCm
-import all Wave3GConstantBatch
 
 @[expose] public section
 

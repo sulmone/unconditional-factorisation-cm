@@ -4,9 +4,6 @@ module
 public import Wave3GBulkRadius
 public import Wave3GProjectedTailPrice
 public import Wave3GProjectedReferenceRatio
-import all Wave3GBulkRadius
-import all Wave3GProjectedTailPrice
-import all Wave3GProjectedReferenceRatio
 
 @[expose] public section
 

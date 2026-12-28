@@ -4,9 +4,6 @@ module
 public import Wave3GSparseQuotaInstCm
 public import Wave3GConcretePhaseChronologyCm
 public import Wave3GSparseFiniteLossCm
-import all Wave3GSparseQuotaInstCm
-import all Wave3GConcretePhaseChronologyCm
-import all Wave3GSparseFiniteLossCm
 
 @[expose] public section
 

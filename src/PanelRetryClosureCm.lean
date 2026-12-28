@@ -3,9 +3,6 @@ module
 public import NodeCm
 public import BitYCutoffCm
 public import ChallengeShapeAudit
-import all NodeCm
-import all BitYCutoffCm
-import all ChallengeShapeAudit
 
 @[expose] public section
 

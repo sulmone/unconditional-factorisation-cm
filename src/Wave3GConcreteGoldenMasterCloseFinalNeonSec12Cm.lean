@@ -2,32 +2,56 @@
 module
 
 public import Wave3GConcreteGoldenMasterCloseFinalMidCm
-import all Wave3GConcreteGoldenMasterCloseFinalMidCm
+import all Wave3GConcreteGoldenMasterCloseFinalBaseCm
+public import ExpandedSignedParityCm
 import all ExpandedSignedParityCm
+public import MainTerminalSurveyFormatCm
 import all MainTerminalSurveyFormatCm
-import all FreshAuxAfterMainCm
+public import FreshAuxAfterMainCm
+public import Wave3GConcreteMainSetupBoundsCm
 import all Wave3GConcreteMainSetupBoundsCm
+public import NativeProbeMetadata
 import all NativeProbeMetadata
+public import Wave3GConcreteGoldenStage1Cm
 import all Wave3GConcreteGoldenStage1Cm
+public import Wave3GConcreteGoldenStage1LiteralCm
 import all Wave3GConcreteGoldenStage1LiteralCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import BandArchiveIdealParityCm
 import all BandArchiveIdealParityCm
+public import BandLowerDependenciesCm
 import all BandLowerDependenciesCm
+public import Wave3GConcreteGoldenNarrowPlanBridgeCm
 import all Wave3GConcreteGoldenNarrowPlanBridgeCm
-import all RetainedScalarViewCm
+public import RetainedScalarViewCm
+public import Wave3GConcreteGoldenFibreCloseBridgeCm
 import all Wave3GConcreteGoldenFibreCloseBridgeCm
+public import Wave3GConcreteGoldenFibreMemberCm
 import all Wave3GConcreteGoldenFibreMemberCm
+public import PrivateMixedRecoveryTailCm
 import all PrivateMixedRecoveryTailCm
+public import ResidentRecipeRecoveryMountCm
 import all ResidentRecipeRecoveryMountCm
+public import Wave3GConcreteGoldenDriverWorkCm
 import all Wave3GConcreteGoldenDriverWorkCm
+public import PrivateMixedDriverTailCm
 import all PrivateMixedDriverTailCm
+public import PrivateMixedSparsePortCm
 import all PrivateMixedSparsePortCm
+public import PrivateMixedErasureDriverCm
 import all PrivateMixedErasureDriverCm
+public import ReachedBandPrivateDriverCm
 import all ReachedBandPrivateDriverCm
+import all PrivateDescendantTagsCm
+import all NarrowBandWindowRequestsCm
+import all Wave3GConcreteGoldenMasterCloseWorkCm
+import all CompactSourceTemplateCm
+import all NarrowOddHitSelectCm
+import all RetimedMainSigmaNumbersCm
 
 public section
 
@@ -1172,19 +1196,19 @@ private theorem residue_pointSlope_size_le (p : ℕ) (pt : ℕ × ℕ) :
     unfold RetainedColumnCodes.residue
     exact (Nat.size_le_size (ZMod.val_lt _).le).trans (le_max_left _ _)
 
-def narrowArchWCap (N L : ℕ) : ℕ :=
+@[expose] def narrowArchWCap (N L : ℕ) : ℕ :=
   Wave3GConcreteGoldenSingleBandWorkBaseCm.markedWitnessByteRoomCap
     (Wave3GConcreteGoldenSingleBandWorkBaseCm.decodedArchiveRoom N L)
     (NarrowHistoryWidthMountCm.width N)
 
-def narrowProbeCntCap (N : ℕ) : ℕ := N.size ^ 8
+@[expose] def narrowProbeCntCap (N : ℕ) : ℕ := N.size ^ 8
 
-def narrowProbePrimeSzCap (N : ℕ) : ℕ := (20 * N.size ^ 6) ^ 8 + 1
+@[expose] def narrowProbePrimeSzCap (N : ℕ) : ℕ := (20 * N.size ^ 6) ^ 8 + 1
 
-def narrowCodeSzCap (N L m : ℕ) : ℕ :=
+@[expose] def narrowCodeSzCap (N L m : ℕ) : ℕ :=
   8 * narrowArchWCap N L + 4 * (m + 2).size + 4 * (narrowProbeCntCap N).size + 60
 
-def narrowFrameWCap (N L m : ℕ) : ℕ :=
+@[expose] def narrowFrameWCap (N L m : ℕ) : ℕ :=
   narrowArchWCap N L +
     (narrowArchWCap N L + 1 + narrowProbeCntCap N) * (4 * narrowCodeSzCap N L m + 10) + 20
 
@@ -2757,7 +2781,7 @@ theorem rate_finset_sum {X : ℕ → Type} {ι : Type} (s : Finset ι) {a : ℝ}
     exact (h0.add hRest).mono (Eventually.of_forall fun N x => by
       rw [Finset.sum_insert hNotMem])
 
-def oddNarrowBandL (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
+@[expose] def oddNarrowBandL (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
     (m Ucap : ℕ) (idx : Fin column.descending.length) : ℕ :=
   let bandJob := ExactAuxJobCodecCm.job (stockAuxPlan column margin N pos).numeric
     (column.descending[idx.val]'idx.isLt)
@@ -2766,15 +2790,15 @@ def oddNarrowBandL (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
     N.size + (nGrp N).size + (MGrp N).size + (MGrp N).size + 4
   Wave3GConcreteGoldenNarrowPlanBridgeCm.shiftedLimit (nGrp N) m N.size Ucap W
 
-def oddNarrowItemArchWCap (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
+@[expose] def oddNarrowItemArchWCap (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
     (m Ucap : ℕ) : ℕ :=
   ∑ idx : Fin column.descending.length, narrowArchWCap N (oddNarrowBandL column margin N pos m Ucap idx)
 
-def oddNarrowItemFrameWCap (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
+@[expose] def oddNarrowItemFrameWCap (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
     (m Ucap : ℕ) : ℕ :=
   ∑ idx : Fin column.descending.length, narrowFrameWCap N (oddNarrowBandL column margin N pos m Ucap idx) m
 
-def oddNarrowWTargetCap (column privateRates : Parameters) (margin : ℚ)
+@[expose] def oddNarrowWTargetCap (column privateRates : Parameters) (margin : ℚ)
     (mainKeysCap wideWordCap : ℕ → ℕ) (N : ℕ) (pos : 0 < N)
     (idx : Fin column.descending.length) : ℕ :=
   let bandJob := ExactAuxJobCodecCm.job (stockAuxPlan column margin N pos).numeric
@@ -2784,7 +2808,7 @@ def oddNarrowWTargetCap (column privateRates : Parameters) (margin : ℚ)
   let keysMax := max (max (mainKeysCap N) (wideWordCap N)) (3 * N.size)
   BitTape.Packing.Emit.space (mainLenCap + itemsCap) (keysMax * (4 * bandJob.upper.size + 3) + 1)
 
-def oddNarrowPairsCap (privateRates : Parameters)
+@[expose] def oddNarrowPairsCap (privateRates : Parameters)
     (mainKeysCap wideWordCap : ℕ → ℕ) (N : ℕ) (idx : ℕ) : ℕ :=
   let mainLenCap := 64 * wideColumns privateRates N + 64 * wideColumns privateRates N * mainKeysCap N
   let itemsCap := bandItemsCap privateRates mainKeysCap wideWordCap N idx
@@ -2806,14 +2830,14 @@ def oddNarrowBandMCap (column privateRates : Parameters) (margin : ℚ)
         (max (keysMax * (4 * bandJob.upper.size + 3) + 1)
           (max (mainFrameWCap N * rowFee + 88) ((3 * N.size) * rowFee + 50)))))
 
-def oddNarrowBandWinW (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
+@[expose] def oddNarrowBandWinW (column : Parameters) (margin : ℚ) (N : ℕ) (pos : 0 < N)
     (idx : Fin column.descending.length) : ℕ :=
   let bandJob := ExactAuxJobCodecCm.job (stockAuxPlan column margin N pos).numeric
     (column.descending[idx.val]'idx.isLt)
   max (4 * (bandJob.band.width + bandJob.upper.size) + 60)
     (max (BandTargetWindowFramesCm.suffix bandJob.band).length (4 * bandJob.upper.size + 1))
 
-def oddNarrowBandMReqCap (column privateRates : Parameters) (margin : ℚ)
+@[expose] def oddNarrowBandMReqCap (column privateRates : Parameters) (margin : ℚ)
     (mainKeysCap wideWordCap : ℕ → ℕ) (N : ℕ) (pos : 0 < N)
     (idx : Fin column.descending.length) : ℕ :=
   let bandJob := ExactAuxJobCodecCm.job (stockAuxPlan column margin N pos).numeric

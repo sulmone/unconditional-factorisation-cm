@@ -2,7 +2,6 @@
 module
 
 public import RetimedWideCroppedAxisCm
-import all RetimedWideCroppedAxisCm
 
 @[expose] public section
 

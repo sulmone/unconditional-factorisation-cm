@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedEarlyAxisCm
-import all MainMarkedEarlyAxisCm
 
 @[expose] public section
 

@@ -5,10 +5,15 @@ public import CofinalWideFirstCoreCm
 public import CofinalReachedPhaseClassifierCm
 public import CofinalProductionPublicNegativeClockCm
 public import Batteries.Tactic.OpenPrivate
+public import CofinalWinningMixedDriverCm
 import all CofinalWideFirstCoreCm
-import all CofinalReachedPhaseClassifierCm
-import all CofinalProductionPublicNegativeClockCm
+import all CofinalWideFirstMixedCm
 import all CofinalWinningMixedDriverCm
+import all CofinalNativeCoreCm
+import all CofinalWinningDriverCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalWideFirstMainFactorMountCm
+import all CofinalClockedGuardCm
 
 public section
 
@@ -74,11 +79,11 @@ def active (narrow : Draw.Block Tape) : (CofinalWideFirstCoreCm.checked narrow).
   | .inl (.inl (.inl (.inr q))) => insideAt narrow q
   | _ => .reconstruction
 
-def terminalAt : Tape := finishPort CofinalNarrowWideStageCm.terminalAt
+@[expose] def terminalAt : Tape := finishPort CofinalNarrowWideStageCm.terminalAt
 
 /-- Decode only the real status cells retained before the cleanup.
 An absent or unknown tag still requires a reached branch receipt. -/
-def terminalPhase (opening final : Store Tape Cell) : Option Phase :=
+@[expose] def terminalPhase (opening final : Store Tape Cell) : Option Phase :=
   if canContinue (peek opening) then
     match (final terminalAt).head? with
     | some (.bit false) => some .auxiliary
@@ -112,7 +117,7 @@ theorem final_compare (opening final : Store Tape Cell) (live : canContinue (pee
     terminalPhase opening final = some .reconstruction := by
   simp [terminalPhase,live,tag,PrivateMixedDriverTailCm.Exit.tag]
 
-def Deadline (narrow : Draw.Block Tape)
+@[expose] def Deadline (narrow : Draw.Block Tape)
     (land : CofinalPublicWinningTailCm.Landing (CofinalWideFirstCoreCm.checked narrow))
     (budget : ℕ) (bits : List Bool) (phase : Phase) : Prop :=
   let C := CofinalWideFirstCoreCm.checked narrow

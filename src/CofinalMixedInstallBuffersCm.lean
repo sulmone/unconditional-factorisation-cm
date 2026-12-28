@@ -48,7 +48,7 @@ local instance : Fintype CofinalPostNarrowArchiveCm.Joined :=
       left_inv := by intro x; cases x <;> rfl
       right_inv := by intro x; cases x <;> rfl }
 
-def write (m : Store Full Cell) (p : Full) (data : List Cell) : Store Full Cell :=
+@[expose] def write (m : Store Full Cell) (p : Full) (data : List Cell) : Store Full Cell :=
   fun q=>if q=p then data else m q
 
 theorem at_write (m : Store Full Cell) (p : Full) (data : List Cell) : write m p data p=data := ite_eq_left rfl
@@ -61,7 +61,7 @@ theorem copy {m : Store Full Cell} {p q : Full} {data : List Cell} (apart : p≠
     (Block.copy p q apart).Exec m (write m q data) (3*data.length+4) :=
   Block.copy_exec p q apart read blank (at_write m q data) (fun i h=>(away m q i data h).symm)
 
-def moved (m : Store Full Cell) (p q : Full) (data : List Cell) : Store Full Cell := write (write m p []) q data
+@[expose] def moved (m : Store Full Cell) (p q : Full) (data : List Cell) : Store Full Cell := write (write m p []) q data
 
 theorem move {m : Store Full Cell} {p q : Full} {data : List Cell} (apart : p≠q)
     (read : m p=data) (blank : m q=[]) :
@@ -72,7 +72,7 @@ theorem move {m : Store Full Cell} {p q : Full} {data : List Cell} (apart : p≠
   · intro i h k
     exact ((away _ q i data k).trans (away m p i [] h)).symm
 
-def joinedView (m : Store Full Cell) : Store CofinalPostNarrowArchiveCm.Joined Cell := fun p=>m (joinedPort p)
+@[expose] def joinedView (m : Store Full Cell) : Store CofinalPostNarrowArchiveCm.Joined Cell := fun p=>m (joinedPort p)
 
 def joinedOut (m : Store Full Cell) (s : Store CofinalPostNarrowArchiveCm.Joined Cell) := overlay joined m s
 
@@ -110,7 +110,7 @@ theorem books_reached (m : Store Full Cell) (M W A : T)
   refine ⟨w, ?_⟩
   exact sub joined joinedPort (fun _=>rfl) (m:=m) ran (by rintro (_|_) <;> rfl)
 
-def pairResult (m : Store Full Cell) (value : T) : Store Full Cell :=
+@[expose] def pairResult (m : Store Full Cell) (value : T) : Store Full Cell :=
   write (write m (pairAt .x) []) (pairAt .out) (tape value)
 
 theorem pair_exec (m : Store Full Cell) (a b : T)
@@ -136,9 +136,9 @@ theorem pair_exec (m : Store Full Cell) (a b : T)
       cases (off.symm.trans (pairLink.forward .out (pairAt .out) rfl))
     exact ((away _ _ _ _ noRight).trans (away m _ _ _ noLeft)).symm
 
-def familySource (k : Kind) := familyAt k CofinalLiveFieldFamilyCm.descriptor
+@[expose] def familySource (k : Kind) := familyAt k CofinalLiveFieldFamilyCm.descriptor
 
-def withFamily (m : Store Full Cell) (_k : Kind) (a b : T) :=
+@[expose] def withFamily (m : Store Full Cell) (_k : Kind) (a b : T) :=
   pairResult (write m (pairAt .x) (tape a)) (.pair a b)
 
 theorem family_added (m : Store Full Cell) (k : Kind) (a b : T)
@@ -149,7 +149,7 @@ theorem family_added (m : Store Full Cell) (k : Kind) (a b : T)
     (away m _ _ _ (by nofun)).trans rhs
   exact c.seq (pair_exec _ a b (at_write m _ _) read)
 
-def familyStage (m : Store Full Cell) (a b c main wide narrow : T) : Store Full Cell :=
+@[expose] def familyStage (m : Store Full Cell) (a b c main wide narrow : T) : Store Full Cell :=
   let p := MixedProbeBooksCm.input main wide narrow
   let z := write m (pairAt .out) (tape p)
   let w := withFamily z .narrow c p

@@ -4,11 +4,10 @@ public import MainCofinalTailNoiseMountCm
 public import RetimedMainPlannedSetupCm
 public import ScheduledCompactSetupCm
 public import Batteries.Tactic.OpenPrivate
-import all MainCofinalTailNoiseMountCm
-import all RetimedMainPlannedSetupCm
-import all ScheduledCompactSetupCm
 import all PlannedCompactSetupCm
 import all FreshSetupEntryCm
+import all RetimedMainPlannedSetupCm
+import all MainCofinalTailNoiseMountCm
 
 @[expose] public section
 

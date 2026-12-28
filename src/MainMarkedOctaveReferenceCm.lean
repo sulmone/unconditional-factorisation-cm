@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedCroppedAxisCm
-import all MainMarkedCroppedAxisCm
 
 @[expose] public section
 

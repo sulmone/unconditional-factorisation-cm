@@ -3,11 +3,17 @@ module
 
 public import NarrowRationalLapEnvelopeCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowRationalLapEnvelopeCm
+public import BandCandidateCm
 import all BandCandidateCm
+public import BandRationalCarrierCm
 import all BandRationalCarrierCm
-import all BandParentCm
+public import BandParentCm
+public import NarrowUniformCarrierRateCm
 import all NarrowUniformCarrierRateCm
+import all NarrowRationalParentFareCm
+import all NarrowGroupedStripRankRejectCm
+import all NarrowGroupedStripRankReplayCm
+import all BandScreenCm
 
 public section
 

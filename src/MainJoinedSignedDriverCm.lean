@@ -4,9 +4,6 @@ module
 public import MainHybridSignedLedgerCertifiedCm
 public import MainHybridFairReaderCm
 public import MainStreamedDebitCm
-import all MainHybridSignedLedgerCertifiedCm
-import all MainHybridFairReaderCm
-import all MainStreamedDebitCm
 
 @[expose] public section
 

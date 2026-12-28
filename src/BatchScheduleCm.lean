@@ -2,8 +2,6 @@ module
 
 public import BitYCutoffCm
 public import PeelingAggregateMargin
-import all BitYCutoffCm
-import all PeelingAggregateMargin
 
 @[expose] public section
 

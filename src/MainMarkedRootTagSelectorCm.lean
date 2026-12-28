@@ -6,9 +6,7 @@ public import MainActualRootFrameCm
 public import MainMarkedLevelTapeCm
 public import Wave3GMainRoute10
 import all MainActualTagTapeCm
-import all MainActualRootFrameCm
 import all MainMarkedLevelTapeCm
-import all Wave3GMainRoute10
 
 public section
 
@@ -46,7 +44,7 @@ private def routeBody : T :=
 
 def routeProgram : T := .pair routeBody .nil
 
-def routeFare : ℕ := 1200
+@[expose] def routeFare : ℕ := 1200
 
 theorem route_call (i : Fin 10) : Call routeProgram (num i.val) (num (routes i)) routeFare := by
   apply Call.body

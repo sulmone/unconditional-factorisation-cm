@@ -4,9 +4,6 @@ module
 public import Stage2PhysicalScales
 public import Wave3GShiftedEndpoint
 public import Wave3GMainTerminalRoom
-import all Stage2PhysicalScales
-import all Wave3GShiftedEndpoint
-import all Wave3GMainTerminalRoom
 
 @[expose] public section
 

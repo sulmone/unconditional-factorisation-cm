@@ -2,7 +2,6 @@
 module
 
 public import MainHybridFrameDebitCm
-import all MainHybridFrameDebitCm
 
 @[expose] public section
 

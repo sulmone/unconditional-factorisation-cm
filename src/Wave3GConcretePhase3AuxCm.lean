@@ -4,9 +4,6 @@ module
 public import Wave3GConcreteAuxSparseFaultCm
 public import Wave3GNarrowBandDebitCm
 public import Wave3GSetupLossCm
-import all Wave3GConcreteAuxSparseFaultCm
-import all Wave3GNarrowBandDebitCm
-import all Wave3GSetupLossCm
 
 @[expose] public section
 

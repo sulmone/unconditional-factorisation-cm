@@ -12,23 +12,18 @@ public import MainHybridReturnedNormCm
 public import MainHybridReturnedRationalCm
 public import MainFloorReturnedParityCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStage2ReadyCm
-import all Wave3GConcreteGoldenStage3ExecPackCm_draft
-import all Wave3GConcreteGoldenOddNarrowReachCm
-import all Wave3GConcreteGoldenStage4ExecPackCm_draft
-import all Wave3GConcreteGoldenExecInstCm_draft
-import all Wave3GConcreteGoldenPostScan2WorkCm
-import all CofinalMainStockReceiptCm
-import all MainHybridReturnedNormCm
-import all MainHybridReturnedRationalCm
 import all MainFloorReturnedParityCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import RelaxedAnchorWitnessCm
 import all RelaxedAnchorWitnessCm
+public import MainReachedFrameParityCm
 import all MainReachedFrameParityCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all MainPaidSignedLedgerCm
 
 public section
 
@@ -503,7 +498,7 @@ def concreteMainOriginCert_of_stage2
 
 /-- Build `Wave3GConcreteTrimmedAlignmentCm.PreTrimSource t 0 cap completed` directly from the
 Stage-1 screen visits and Stage-2 numbering/row identities. -/
-def preTrimSource_of_stage2
+@[expose] def preTrimSource_of_stage2
     {u v rawLen cap : ℕ} [Fact (2 < u)] [Fact (2 < v)]
     {startClass : Classes u v} {ends : Fin rawLen → Classes u v}
     (t : Fibre startClass ends)
@@ -981,12 +976,12 @@ theorem stage23_fibre_executed_replay_clearD
     hCom, hCov, hAl, hPres⟩
 
 /-- Deterministic upper bound on `MainReachedFactorReturnCm.scanFee lo hi M rs` from `Fits lo hi M rs`. -/
-def stage2ScanFeeCap (M rowsLen : ℕ) : ℕ :=
+@[expose] def stage2ScanFeeCap (M rowsLen : ℕ) : ℕ :=
   let n := rowsLen * (M + 1)
   (3 * n + 4 + 1 + (n + 1)) + 1 + Walk.price MainFactorPickCm.program M rowsLen
 
 /-- Deterministic upper bound on `stage4TotalStagesWork` using `stage2ScanFeeCap M rowsLen`. -/
-def stage4TotalStagesWorkCap (M rowsLen : ℕ)
+@[expose] def stage4TotalStagesWorkCap (M rowsLen : ℕ)
     (wFirst wGrouped wPrelude wMain wRec wPrep : ℕ)
     (wWide wScan1 wMir wInst wNar wScan2 wMix wRes : ℕ) : ℕ :=
   let wBody := (wWide + 1 + wScan1) + 1 +
@@ -1278,7 +1273,7 @@ theorem stage23_fibre_executed_replay_clearD_bounded
     hCom, hCov, hAl, hPres⟩
 
 /-- Canonical post-`scan2` driver store determined by `inpT : PostStage2Stage3Inputs`. -/
-def narrowScan2Store {N : ℕ} {column : Parameters} {margin : ℚ}
+@[expose] def narrowScan2Store {N : ℕ} {column : Parameters} {margin : ℚ}
     {mPrepT : Store CofinalWinningDriverCm.Tape Cell}
     (inpT : PostStage2Stage3Inputs (N := N) column margin mPrepT) :
     Store CofinalWinningDriverCm.Tape Cell :=

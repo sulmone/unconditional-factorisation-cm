@@ -2,8 +2,7 @@
 module
 
 public import ReachedNarrowCRTFibreCm
-import all ReachedNarrowCRTFibreCm
-import all PrivateMixedErasureDriverCm
+public import PrivateMixedErasureDriverCm
 
 public section
 

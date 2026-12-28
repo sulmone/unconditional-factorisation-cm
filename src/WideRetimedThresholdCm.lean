@@ -3,7 +3,6 @@ module
 
 public import WideAuxHandoffCm
 public import Batteries.Tactic.OpenPrivate
-import all WideAuxHandoffCm
 import all LatePrivateCutoffs
 
 @[expose] public section

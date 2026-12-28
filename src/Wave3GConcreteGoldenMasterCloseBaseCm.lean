@@ -16,28 +16,33 @@ public import Wave3GConcreteGoldenFibreCloseBridgeCm
 public import Wave3GConcreteGoldenStage34InstCloseCm
 public import ReachedNarrowCRTMainReceiptObservationCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStage1BridgeCm
-import all Wave3GConcreteGoldenStage1LiteralCm
-import all Wave3GConcreteGoldenStage2ReadyCm
-import all Wave3GConcreteGoldenStage24EventualCm
-import all Wave3GConcreteGoldenWideExecBridgeCm
-import all Wave3GConcreteGoldenOddNarrowBandExecCm
-import all Wave3GConcreteGoldenOddNarrowLossCm
-import all Wave3GConcreteGoldenAdaptiveNarrowCm
-import all Wave3GConcreteGoldenNarrowPlanBridgeCm
-import all Wave3GConcreteGoldenFibreMemberCm
-import all Wave3GConcreteGoldenStage4ViewBridgeCm
-import all Wave3GConcreteGoldenFibreCloseBridgeCm
-import all Wave3GConcreteGoldenStage34InstCloseCm
-import all ReachedNarrowCRTMainReceiptObservationCm
-import all CofinalNativePrivateLandingCm
+public import CofinalNativePrivateLandingCm
+public import CofinalHistoryJobsMountCm
 import all CofinalHistoryJobsMountCm
-import all CofinalMainSignedSchedulerCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import CofinalDriverLayoutCm
 import all CofinalDriverLayoutCm
+public import NarrowGroupedStripIndexedCm
 import all NarrowGroupedStripIndexedCm
+public import RelaxedTerminalReaderCm
 import all RelaxedTerminalReaderCm
+public import CompactCheckedEpilogueCm
 import all CompactCheckedEpilogueCm
+import all CofinalPostNarrowRecipeSlotsCm
+import all CofinalWinningRecoveryBootCm
+import all CofinalCRTResidentContextsCm
+import all CofinalHistoryResidentMountCm
+import all ExactAuxJobCodecCm
+import all SuccessfulDescendantMaskCm
+import all AddressPoolCm
+import all AuxiliaryFromPlanCm
+import all NarrowFieldPacketRequestsCm
+import all NarrowBandShellsCm
+import all PrivateMixedErasureDriverCm
+import all CofinalOddNarrowRunCm
+import all CofinalGroupedAndWideCm
 
 public section
 
@@ -826,7 +831,7 @@ theorem stockAuxPlan_contiguous_bands
 /-- Explicit post-Stage-2 `mPrep` store constructed directly from `mRec`, `outPrelude'`, and
 `(completed, numbered)` via `CofinalOversampleMainTrimCm` + `CofinalHistoryResidentMountCm` +
 `CofinalHistoryJobsMountCm` + `CofinalWidePortsMountCm` + `CofinalPrepareReceiptsCm`! -/
-def mPrepExplicit {N : ℕ}
+@[expose] def mPrepExplicit {N : ℕ}
     (mRec : Store Tape Cell)
     (outPrelude : Store CofinalGroupedAndWideCm.Tape Cell)
     (q : ProbePlanNumbersCm.Query)
@@ -1675,7 +1680,7 @@ theorem mMix_erasure_and_keptBand {N : ℕ}
 
 /-- Unattached base query `qWideBase` whose `WideEnumeratedContextPlanCm.attach` is definitionally
 `splitQuery column privateRates margin N pos`! -/
-def qWideBase (column privateRates : Parameters) (_margin : ℚ) (N : ℕ) (pos : 0 < N) :
+@[expose] def qWideBase (column privateRates : Parameters) (_margin : ℚ) (N : ℕ) (pos : 0 < N) :
     ProbePlanNumbersCm.Query :=
   let base := CofinalCommonBaseCm.query column N pos
   PrivateThenSetupCm.withPrivate (privateQuery privateRates N pos) base.main.knobs
@@ -2902,12 +2907,12 @@ theorem narrow_band_scales_eventual
 
 /-- Normalize `ReachedRow.work := 0` (leaving `index`, `row`, `answer`, `receipt`, `output`,
 `sparse`, `observed`, `PreTrimSource`, and `MainReceipt` 100% invariant!). -/
-def zeroWorkRow {N : ℕ} (r : ReachedRow N) : ReachedRow N :=
+@[expose] def zeroWorkRow {N : ℕ} (r : ReachedRow N) : ReachedRow N :=
   { r with work := 0 }
 
 /-- Deterministic reconstruction of `original` (`picked.map Prod.fst |>.map zeroWorkRow`) purely
 from `(rows, mainRecs)` — independent of Stage-2 coins and `ReachedRow.work`! -/
-def reconstructOriginal {N : ℕ} (rows : List (Row N)) (mainRecs : List (Record N)) :
+@[expose] def reconstructOriginal {N : ℕ} (rows : List (Row N)) (mainRecs : List (Record N)) :
     List (ReachedRow N) :=
   mainRecs.filterMap fun rec => (rows[rec.1]?).map fun row => ⟨rec.1, row, rec.2, 0⟩
 
@@ -2996,7 +3001,7 @@ theorem reconstructOriginal_eq_picked_zeroWork {N : ℕ}
       exact congrArg (zeroWorkRow r :: ·) (ih (fun x hx => hMem x (List.mem_cons_of_mem _ hx)))
   exact go (picked.map Prod.fst) hSubPicked
 
-def preTrimSource_map_zeroWorkRow {u v raw : ℕ} [Fact (2 < u)] [Fact (2 < v)]
+@[expose] def preTrimSource_map_zeroWorkRow {u v raw : ℕ} [Fact (2 < u)] [Fact (2 < v)]
     {ends : Fin raw → Classes u v} {startClass : Classes u v}
     {t : Fibre startClass ends} {base cap : ℕ} {ss : List (ReachedRow (u * v))}
     (src : Wave3GConcreteTrimmedAlignmentCm.PreTrimSource t base cap ss) :

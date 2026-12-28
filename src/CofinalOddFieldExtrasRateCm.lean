@@ -2,7 +2,6 @@
 module
 
 public import CofinalOddArchiveRootReceiptCm
-import all CofinalOddArchiveRootReceiptCm
 
 @[expose] public section
 

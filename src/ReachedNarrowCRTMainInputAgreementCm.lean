@@ -4,9 +4,7 @@ module
 public import ReachedNarrowCRTPrivatePrefixCm
 public import ReachedNarrowCRTMainTranscriptCm
 public import MainJoinedSignedDriverCm
-import all ReachedNarrowCRTPrivatePrefixCm
-import all ReachedNarrowCRTMainTranscriptCm
-import all MainJoinedSignedDriverCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

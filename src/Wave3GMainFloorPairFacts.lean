@@ -6,11 +6,6 @@ public import Wave3GMainFloorPairRoom
 public import Wave3GMainRetimedNearPair
 public import Wave3GMainRetimedNearTape
 public import Wave3GMainRetimedOwnFarPair
-import all Wave3GMainRetimedPairAt
-import all Wave3GMainFloorPairRoom
-import all Wave3GMainRetimedNearPair
-import all Wave3GMainRetimedNearTape
-import all Wave3GMainRetimedOwnFarPair
 
 @[expose] public section
 

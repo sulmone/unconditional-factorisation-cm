@@ -3,7 +3,6 @@ module
 public import BandArchiveRationalParityCm
 public import BitYReconstructEntry
 public import BitYRetainSigned
-import all BandArchiveRationalParityCm
 import all BitYReconstructEntry
 import all BitYRetainSigned
 

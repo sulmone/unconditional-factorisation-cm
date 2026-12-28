@@ -4,9 +4,6 @@ module
 public import CofinalAuxInputCm
 public import RationalBandSpecsCm
 public import Wave3GAuxFieldAmplification
-import all CofinalAuxInputCm
-import all RationalBandSpecsCm
-import all Wave3GAuxFieldAmplification
 
 public section
 
@@ -46,7 +43,7 @@ theorem raw_bound (p : Parameters) :
 @[expose] def query (p : Parameters) (N : ℕ) (positive : 0 < N) : CofinalAuxInputCm.Plan :=
   ⟨privateQuery p N positive, .nil, p.auxiliaryCount, p.algebraic, p.descending⟩
 
-def plan (p : Parameters) : T := PlannedCompactSetupCm.schedulePlan ((query p 1 (by decide)).main)
+@[expose] def plan (p : Parameters) : T := PlannedCompactSetupCm.schedulePlan ((query p 1 (by decide)).main)
 
 theorem literal (p : Parameters) (N : ℕ) (positive : 0 < N) :
     PlannedCompactSetupCm.schedulePlan ((query p N positive).main) = plan p := by rfl

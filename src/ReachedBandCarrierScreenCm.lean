@@ -3,8 +3,6 @@ module
 
 public import BandCarrierAlgebraicCm
 public import NarrowCarrierRankWalkCm
-import all BandCarrierAlgebraicCm
-import all NarrowCarrierRankWalkCm
 
 public section
 
@@ -22,10 +20,10 @@ open BandCandidateCm (splitJobs metadata)
 set_option maxRecDepth 29000
 set_option maxHeartbeats 4400000
 
-def archive (i : ℕ) (stamp : T) (rat : Report) : T :=
+@[expose] def archive (i : ℕ) (stamp : T) (rat : Report) : T :=
   .pair (num i) (BandRationalCarrierCm.carrier stamp rat)
 
-def input (trial : T) (i : ℕ) (stamp : T) (rat : Report) : T :=
+@[expose] def input (trial : T) (i : ℕ) (stamp : T) (rat : Report) : T :=
   .pair trial (archive i stamp rat)
 
 private def mount : T :=

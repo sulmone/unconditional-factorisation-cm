@@ -4,8 +4,6 @@ module
 public import Wave3GConcreteFibreAllCompleteCm
 public import ReachedCRTCompactCm
 public import KalaiCompositeAmbient
-import all Wave3GConcreteFibreAllCompleteCm
-import all ReachedCRTCompactCm
 import all KalaiCompositeAmbient
 
 @[expose] public section

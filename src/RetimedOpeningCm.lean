@@ -4,7 +4,6 @@ public import BitTapeOpeningStart
 public import BitTapeClockCm
 public import BitYScale
 import all BitTapeOpeningStart
-import all BitTapeClockCm
 import all BitYScale
 
 @[expose] public section

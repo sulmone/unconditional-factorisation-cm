@@ -5,10 +5,6 @@ public import Wave3GMainFloorProxy
 public import Wave3GMainFloorTypical
 public import RetimedWideOrdinarySiteCm
 public import RetimedWideSeparatedResidualCm
-import all Wave3GMainFloorProxy
-import all Wave3GMainFloorTypical
-import all RetimedWideOrdinarySiteCm
-import all RetimedWideSeparatedResidualCm
 
 @[expose] public section
 

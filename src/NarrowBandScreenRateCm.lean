@@ -4,8 +4,6 @@ module
 public import NarrowCarrierAlgebraicBillCm
 public import WideDirectReportGeometryCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowCarrierAlgebraicBillCm
-import all WideDirectReportGeometryCm
 import all BandScreenCm
 
 @[expose] public section

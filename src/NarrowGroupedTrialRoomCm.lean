@@ -3,9 +3,9 @@ module
 
 public import NarrowFieldPacketWidthCm
 public import NarrowGroupedStripCarriersCm
-import all NarrowFieldPacketWidthCm
-import all NarrowGroupedStripCarriersCm
-import all NarrowFieldPacketRequestsCm
+public import NarrowFieldPacketRequestsCm
+import all CompactSourceTemplateCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

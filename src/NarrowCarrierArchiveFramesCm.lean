@@ -3,7 +3,6 @@ module
 
 public import FieldArchiveDecodeCm
 public import BitTapePackReader
-import all FieldArchiveDecodeCm
 import all BitTapePackReader
 
 public section

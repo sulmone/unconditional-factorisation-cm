@@ -2,7 +2,6 @@
 module
 
 public import Wave3GAncestorPairDensity
-import all Wave3GAncestorPairDensity
 
 @[expose] public section
 

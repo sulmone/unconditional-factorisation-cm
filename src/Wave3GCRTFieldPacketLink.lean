@@ -3,8 +3,6 @@ module
 
 public import Wave3GCRTRecoveredSquare
 public import SelectedDenominatorCm
-import all Wave3GCRTRecoveredSquare
-import all SelectedDenominatorCm
 
 @[expose] public section
 

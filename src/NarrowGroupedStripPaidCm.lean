@@ -5,7 +5,6 @@ public import NarrowPaidGroupCm
 public import NarrowGroupedStripSpentCm
 public import Batteries.Tactic.OpenPrivate
 import all NarrowPaidGroupCm
-import all NarrowGroupedStripSpentCm
 
 @[expose] public section
 

@@ -5,8 +5,6 @@ public import ExpandedSignedSplitCm
 public import SignedFieldProductCm
 public import Wave3GCRTFieldPacketLink
 public import Batteries.Tactic.OpenPrivate
-import all ExpandedSignedSplitCm
-import all SignedFieldProductCm
 import all Wave3GCRTFieldPacketLink
 
 @[expose] public section

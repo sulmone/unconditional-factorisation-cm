@@ -2,7 +2,6 @@
 module
 
 public import CorrectedArchiveLedgerAppendCm
-import all CorrectedArchiveLedgerAppendCm
 
 public section
 
@@ -20,9 +19,9 @@ set_option maxRecDepth 22000
 inductive Port where | ledger | store | frame
   deriving DecidableEq
 
-instance : Fintype Port := ⟨{.ledger, .store, .frame}, by intro i; cases i <;> simp⟩
+@[expose] instance : Fintype Port := ⟨{.ledger, .store, .frame}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (ledger store frame : A) : Port → A
+@[expose] def bank {A : Type} (ledger store frame : A) : Port → A
   | .ledger => ledger
   | .store => store
   | .frame => frame
@@ -72,7 +71,7 @@ private theorem restored (stored ledger framed : List Cell) :
     simpa only [List.reverse_cons, List.append_assoc, List.singleton_append, List.length_cons,
       Nat.add_left_comm] using a.trans (ih (x :: ledger))
 
-def fee (x : T) := 2 * width x + 4
+@[expose] def fee (x : T) := 2 * width x + 4
 
 theorem copied (x : T) (old : List Cell)
     (boundary : ∀ b, old.head? ≠ some (.bit b)) :

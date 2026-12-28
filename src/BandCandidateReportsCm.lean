@@ -2,7 +2,7 @@
 module
 
 public import BandCandidateCm
-import all BandCandidateCm
+import all BandPointCm
 
 @[expose] public section
 

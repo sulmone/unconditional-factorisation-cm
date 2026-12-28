@@ -3,8 +3,6 @@ module
 
 public import MainHybridMarkedDebitCm
 public import MainHybridLevelGapCm
-import all MainHybridMarkedDebitCm
-import all MainHybridLevelGapCm
 
 @[expose] public section
 

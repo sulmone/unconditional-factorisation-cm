@@ -4,8 +4,6 @@ module
 public import MainMarkedOwnMassCm
 public import Wave3GMainRetimedMarkMass
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedOwnMassCm
-import all Wave3GMainRetimedMarkMass
 import all Wave3GMainRetimedScalarTape
 
 @[expose] public section

@@ -5,10 +5,6 @@ public import CofinalReachedMainSurveyWidthCm
 public import MainResidentFloorHybridRateCm
 public import MainHybridRunCm
 public import MainHybridSignedLedgerCm
-import all CofinalReachedMainSurveyWidthCm
-import all MainResidentFloorHybridRateCm
-import all MainHybridRunCm
-import all MainHybridSignedLedgerCm
 
 @[expose] public section
 

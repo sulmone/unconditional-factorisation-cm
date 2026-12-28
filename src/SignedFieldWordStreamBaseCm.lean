@@ -4,9 +4,12 @@ module
 public import SignedAtomWordPairCm
 public import FieldConfigReplayCm
 public import BitTapeSweep
-import all SignedAtomWordPairCm
-import all FieldConfigReplayCm
 import all BitTapeSweep
+import all FieldConfigReplayCm
+import all SignedAtomWordPairCm
+import all SignedAtomFieldInputCm
+import all SignedWordPairRepeatCm
+import all SignedOccurrenceFieldMountCm
 
 public section
 
@@ -28,14 +31,14 @@ set_option maxRecDepth 32000
 abbrev Work := SignedAtomWordPairCm.Tape
 abbrev Tape := Work ⊕ (Slot ⊕ Unit)
 
-def bank (w : Store Work Cell) (cfg : Mem) (frames : List Cell) : Store Tape Cell
+@[expose] def bank (w : Store Work Cell) (cfg : Mem) (frames : List Cell) : Store Tape Cell
   | .inl i => w i
   | .inr (.inl i) => cfg i
   | .inr (.inr _) => frames
 
-def framesAt : Tape := .inr (.inr ())
-def numeratorOut : Tape := .inl SignedAtomWordPairCm.numeratorOut
-def denominatorOut : Tape := .inl SignedAtomWordPairCm.denominatorOut
+@[expose] def framesAt : Tape := .inr (.inr ())
+@[expose] def numeratorOut : Tape := .inl SignedAtomWordPairCm.numeratorOut
+@[expose] def denominatorOut : Tape := .inl SignedAtomWordPairCm.denominatorOut
 
 private def liveTree : Tape := .inl (.inl (.inl .x))
 private def treeFlag : Tape := .inl (.inl (.inl .second))
@@ -70,15 +73,15 @@ private def replayPort : FieldConfigReplayCm.Tape Slot → Tape
 private def replayLink := injection replayPort (by
   rintro (i|i) (j|j) h <;> cases h <;> rfl)
 
-def atomLink := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
-def flag := Order.Control.one (fun (_ : View Tape Cell) i =>
+@[expose] def atomLink := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
+@[expose] def flag := Order.Control.one (fun (_ : View Tape Cell) i =>
   match i with | .inl (.inl (.inl .second)) => .push (.bit true) | _ => .stay)
 
 def load := loadLink.subcall (Stream.Shift.action (.read false))
 def replay := replayLink.subcall (FieldConfigReplayCm.block (List.finRange 32))
 private def produce := atomLink.subcall SignedAtomWordPairCm.block
 
-def keepCell : Tape → Bool
+@[expose] def keepCell : Tape → Bool
   | .inl (.inr (.inr .numeratorOut)) => true
   | .inl (.inr (.inr .denominatorOut)) => true
   | .inl _ => false
@@ -88,14 +91,14 @@ def atomCore := ((load.seq flag).seq replay).seq produce
 def atomLap := atomCore.seq (Sweep.program keepCell)
 def block := atomLap.loop framesAt
 
-def frame (e : SignedAtom) := Packing.segment (signedAtomTree e)
-def input (es : List SignedAtom) := Packing.batch signedAtomTree es
+@[expose] def frame (e : SignedAtom) := Packing.segment (signedAtomTree e)
+@[expose] def input (es : List SignedAtom) := Packing.batch signedAtomTree es
 
-def blankWork (outNum outDen : List Cell) :=
+@[expose] def blankWork (outNum outDen : List Cell) :=
   SignedAtomWordPairCm.bank (fun _ => []) (fun _ => [])
     (SignedWordPairRepeatCm.bank [] [] outNum outDen 0)
 
-def start (cfg : Mem) (frames outNum outDen : List Cell) := bank (blankWork outNum outDen) cfg frames
+@[expose] def start (cfg : Mem) (frames outNum outDen : List Cell) := bank (blankWork outNum outDen) cfg frames
 
 private def treeWork (treeTape status : List Cell) :=
   SignedAtomFieldInputCm.bank (Pair.setup treeTape [] [] status) []
@@ -105,13 +108,13 @@ def placed (treeTape status : List Cell) (outNum outDen : List Cell) : Store Wor
     (fun _ => [])
     (SignedWordPairRepeatCm.bank [] [] outNum outDen 0)
 
-def frameFee (e : SignedAtom) := 2*(TreeIO.width (signedAtomTree e))+2
+@[expose] def frameFee (e : SignedAtom) := 2*(TreeIO.width (signedAtomTree e))+2
 
-def coreFee (A : ℕ) (cfg : Mem) (low : Word) (a : ℤ) (e : SignedAtom) :=
+@[expose] def coreFee (A : ℕ) (cfg : Mem) (low : Word) (a : ℤ) (e : SignedAtom) :=
   frameFee e + 1 + 1 + 1 +
     FieldConfigReplayCm.price cfg (List.finRange 32) + 1 + SignedAtomWordPairCm.price A e low a
 
-def lapFee (A : ℕ) (cfg : Mem) (low : Word) (a : ℤ) (e : SignedAtom) :=
+@[expose] def lapFee (A : ℕ) (cfg : Mem) (low : Word) (a : ℤ) (e : SignedAtom) :=
   2*coreFee A cfg low a e+2
 
 theorem frame_exec (e : SignedAtom) (cfg : Mem) (rest outNum outDen : List Cell) :

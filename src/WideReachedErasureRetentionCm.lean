@@ -2,7 +2,6 @@
 module
 
 public import WideReachedErasureWeightedCm
-import all WideReachedErasureWeightedCm
 
 @[expose] public section
 

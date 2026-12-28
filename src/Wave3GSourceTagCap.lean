@@ -4,9 +4,6 @@ module
 public import Wave3GSourcePrimeBudget
 public import Wave3GTerminalNorm
 public import SharedRootDrawCm
-import all Wave3GSourcePrimeBudget
-import all Wave3GTerminalNorm
-import all SharedRootDrawCm
 
 @[expose] public section
 

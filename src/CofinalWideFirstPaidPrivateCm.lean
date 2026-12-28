@@ -7,12 +7,9 @@ public import CofinalScheduleBudgetSplitCm
 public import CofinalPrivateParityNormalizeCm
 public import CofinalWideFirstEarlyFactorCm
 public import CofinalHistoryWinningLandingCm
-import all NumericPrivatePaidHistoryCm
-import all FixedCofinalParametersCm
-import all CofinalScheduleBudgetSplitCm
-import all CofinalPrivateParityNormalizeCm
-import all CofinalWideFirstEarlyFactorCm
-import all CofinalHistoryWinningLandingCm
+import all CofinalWideFirstCoreCm
+import all CofinalClockedGuardCm
+import all CompactCheckedEpilogueCm
 
 public section
 
@@ -41,7 +38,7 @@ set_option synthInstance.maxSize 162000
 
 variable {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]
 
-def finish (narrow : Draw.Block CofinalWinningDriverCm.Tape) (q : PrivateArrayQuotaMountCm.Query)
+@[expose] def finish (narrow : Draw.Block CofinalWinningDriverCm.Tape) (q : PrivateArrayQuotaMountCm.Query)
     (k budget : ℕ) (knobs probe rest : T) (I : Reduced q.N) (history : CofinalPrivateHistoryPlanCm.History) :=
   let source := CofinalHistoryWinningLandingCm.source generator q k
   let output := CofinalHistoryWinningLandingCm.result generator q k knobs probe rest I history

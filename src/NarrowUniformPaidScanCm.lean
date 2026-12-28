@@ -3,8 +3,6 @@ module
 
 public import NarrowUniformCarrierRateCm
 public import NarrowGroupedStripBatchCm
-import all NarrowUniformCarrierRateCm
-import all NarrowGroupedStripBatchCm
 
 @[expose] public section
 

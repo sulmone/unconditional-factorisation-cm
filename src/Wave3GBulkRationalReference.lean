@@ -2,7 +2,6 @@
 module
 
 public import Wave3GRationalNearCells
-import all Wave3GRationalNearCells
 
 @[expose] public section
 

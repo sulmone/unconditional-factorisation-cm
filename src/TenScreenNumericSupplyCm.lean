@@ -4,9 +4,6 @@ module
 public import TenScreenNumericCm
 public import ConfigurablePrivateSupplyCm
 public import Wave3GPrivateTenCovered
-import all TenScreenNumericCm
-import all ConfigurablePrivateSupplyCm
-import all Wave3GPrivateTenCovered
 import all BitPrivateBandTest
 
 @[expose] public section

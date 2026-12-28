@@ -5,10 +5,8 @@ public import NarrowOddHistoryEvidenceCm
 public import ReachedNarrowMultiRuleFramesCm
 public import PairedBandOrdinalCm
 public import BitYLocalAccess
-import all NarrowOddHistoryEvidenceCm
-import all ReachedNarrowMultiRuleFramesCm
-import all PairedBandOrdinalCm
 import all BitYLocalAccess
+import all NarrowOddCertificateCommitCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import NarrowTargetBandCommitCm
 public import NarrowBandDenseCommitCm
-import all NarrowTargetBandCommitCm
-import all NarrowBandDenseCommitCm
 
 @[expose] public section
 

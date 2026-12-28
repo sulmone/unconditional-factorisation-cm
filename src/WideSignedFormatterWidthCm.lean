@@ -3,8 +3,9 @@ module
 
 public import WideReachedQueueArchiveCm
 public import BitArchiveKeys
-import all WideReachedQueueArchiveCm
 import all BitArchiveKeys
+import all WideAuxSourceCm
+import all WideAuxSignedCm
 
 public section
 
@@ -95,7 +96,7 @@ private theorem atom_width (W field i : ℕ) (fits : field.size≤W) (index : i.
   simp only [TreeIO.pair_width,show width (T.bit true)=3 from rfl,show width (integer 1)=7 from rfl]
   omega
 
-def rowRate (W : ℕ) := 64*W+240
+@[expose] def rowRate (W : ℕ) := 64*W+240
 
 private theorem head_width (W field i : ℕ) (positive : 2≤W) (f : field.size≤W) (j : i.size≤W)
     (a : Atom) (fs : SmallPart.Factors) (raw : width (Log.atomTree a)≤W)
@@ -166,7 +167,7 @@ theorem signed (W field i : ℕ) (positive : 2≤W) (f : field.size≤W) (j : i.
     rw [TreeIO.pair_width,show ∀ x y : ℕ,x+y+1=y+(x+1) from fun x y=>by omega,Nat.add_mul]
     omega
 
-def outputBound (W : ℕ) := W*rowRate W + 40*W + 150
+@[expose] def outputBound (W : ℕ) := W*rowRate W + 40*W + 150
 
 theorem output {N : ℕ} (W field i p : ℕ) (positive : 2≤W)
     (f : field.size≤W) (j : i.size≤W) (hp : p.size≤W) (o : Outcome N Word)

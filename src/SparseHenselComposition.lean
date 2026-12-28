@@ -2,8 +2,6 @@ module
 
 public import HenselAfterWiedemann
 public import MultiFieldSparseTrial
-import all HenselAfterWiedemann
-import all MultiFieldSparseTrial
 
 @[expose] public section
 

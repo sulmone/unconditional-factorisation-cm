@@ -1,7 +1,6 @@
 module
 
 public import ModularAnchorCm
-import all ModularAnchorCm
 
 public section
 

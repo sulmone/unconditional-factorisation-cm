@@ -5,7 +5,6 @@ public import BitTapeDFSChargeGeneral
 public import CoppersmithUnaryPeeling
 import all BitTapeCertificate
 import all BitTapeDFSChargeGeneral
-import all CoppersmithUnaryPeeling
 
 @[expose] public section
 

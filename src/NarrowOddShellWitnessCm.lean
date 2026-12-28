@@ -3,8 +3,6 @@ module
 
 public import NarrowOddBulkDictionaryCm
 public import NarrowNativeShellCoverageCm
-import all NarrowOddBulkDictionaryCm
-import all NarrowNativeShellCoverageCm
 
 @[expose] public section
 

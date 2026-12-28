@@ -2,31 +2,49 @@
 module
 
 public import Wave3GConcreteGoldenMasterCloseCm
-import all Wave3GConcreteGoldenMasterCloseCm
-import all MixedMainFrameCallbackCm
+public import MixedMainFrameCallbackCm
+public import PrivateMixedLedgersCm
 import all PrivateMixedLedgersCm
-import all RetainedScalarViewCm
-import all ExpandedSignedParityCm
+public import RetainedScalarViewCm
+public import ExpandedSignedParityCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import CofinalHistoryJobsMountCm
 import all CofinalHistoryJobsMountCm
+public import CofinalDriverLayoutCm
 import all CofinalDriverLayoutCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import Wave3GConcreteGoldenFibreCloseBridgeCm
 import all Wave3GConcreteGoldenFibreCloseBridgeCm
+public import Wave3GConcreteGoldenFibreMemberCm
 import all Wave3GConcreteGoldenFibreMemberCm
+public import ReachedMixedLedgerCm
 import all ReachedMixedLedgerCm
+public import FullExpandedFrameLedgerCm
 import all FullExpandedFrameLedgerCm
+public import RetainedMainPeelCm
 import all RetainedMainPeelCm
+public import PrivateMixedRecoveryTailCm
 import all PrivateMixedRecoveryTailCm
+public import ResidentRecipeRecoveryMountCm
 import all ResidentRecipeRecoveryMountCm
+public import Wave3GConcreteGoldenDriverWorkCm
 import all Wave3GConcreteGoldenDriverWorkCm
+public import PrivateMixedDriverTailCm
 import all PrivateMixedDriverTailCm
+public import PrivateMixedSparsePortCm
 import all PrivateMixedSparsePortCm
+public import PrivateMixedErasureDriverCm
 import all PrivateMixedErasureDriverCm
+public import ReachedBandPrivateDriverCm
 import all ReachedBandPrivateDriverCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all CofinalGroupedAndWideCm
+import all CofinalHistoryResidentMountCm
 
 public section
 
@@ -1495,7 +1513,7 @@ def normalizeStage1Bridge
 
 /-- Canonical zero-work `ReachedRow` list built purely from `(rowsT, numberedA)` (independent of
 Stage-2 coins and `ReachedRow.work`)! -/
-def canonicalCompleted0 {N : ℕ} (rowsT : List (Row N)) (numberedA : List (Record N)) :
+@[expose] def canonicalCompleted0 {N : ℕ} (rowsT : List (Row N)) (numberedA : List (Record N)) :
     List (ReachedRow N) :=
   List.zipWith (fun row rec => ⟨rec.1, row, rec.2, 0⟩) rowsT numberedA
 

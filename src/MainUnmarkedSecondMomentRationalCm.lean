@@ -5,8 +5,6 @@ public import MainTenSourcePoolGeometryCm
 public import MainTenSourceRationalSquareCm
 public import MainMarkedRationalGeometryCm
 public import Batteries.Tactic.OpenPrivate
-import all MainTenSourcePoolGeometryCm
-import all MainTenSourceRationalSquareCm
 import all MainMarkedRationalGeometryCm
 import all MainRetimedPlanRateCm
 

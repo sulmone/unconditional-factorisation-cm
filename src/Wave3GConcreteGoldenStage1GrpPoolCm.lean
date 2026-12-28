@@ -2,7 +2,8 @@
 module
 
 public import Wave3GConcreteGoldenStage1GrpRecCm
-import all Wave3GConcreteGoldenStage1GrpRecCm
+import all WideActualFreshSetupGeometryCm
+import all WideLiteralFreshSeedCm
 
 @[expose] public section
 

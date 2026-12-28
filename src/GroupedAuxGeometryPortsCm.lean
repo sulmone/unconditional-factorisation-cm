@@ -2,7 +2,6 @@
 module
 
 public import GroupedAuxNumeralsCm
-import all GroupedAuxNumeralsCm
 
 public section
 

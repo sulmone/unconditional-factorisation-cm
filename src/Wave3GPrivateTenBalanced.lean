@@ -5,7 +5,6 @@ public import Wave3GPrivateTenVisit
 public import PrivateWindowOrderedCharge
 public import PrivateWindowNorms
 public import KalaiPhysicalFilter
-import all Wave3GPrivateTenVisit
 import all PrivateWindowOrderedCharge
 import all PrivateWindowNorms
 import all KalaiPhysicalFilter

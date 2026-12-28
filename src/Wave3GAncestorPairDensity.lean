@@ -3,7 +3,6 @@ module
 
 public import Wave3GTriplePlane
 public import ScalarCoefficientPlane
-import all Wave3GTriplePlane
 import all ScalarCoefficientPlane
 
 @[expose] public section

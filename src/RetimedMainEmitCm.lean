@@ -1,7 +1,6 @@
 module
 
 public import RetimedMainCallbackCm
-import all RetimedMainCallbackCm
 
 @[expose] public section
 

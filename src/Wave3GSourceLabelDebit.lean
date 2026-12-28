@@ -3,8 +3,6 @@ module
 
 public import Wave3GAncestorCollisions
 public import Wave3GCollisionBudget
-import all Wave3GAncestorCollisions
-import all Wave3GCollisionBudget
 
 @[expose] public section
 

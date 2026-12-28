@@ -3,8 +3,6 @@ module
 
 public import CofinalGroupedAndWideCm
 public import MainJoinedSignedDriverCm
-import all CofinalGroupedAndWideCm
-import all MainJoinedSignedDriverCm
 
 public section
 
@@ -41,23 +39,23 @@ abbrev Queue := Reg ⊕ Unit
 abbrev Tape := Cofinal ⊕ Queue
 abbrev Driver := CappedPrivateDescendantBatchCm.Port
 
-def mainPort (i : PrivateThenSetupCm.Tape) : Cofinal :=
+@[expose] def mainPort (i : PrivateThenSetupCm.Tape) : Cofinal :=
   .inl (GroupedAuxAfterMainCm.mainPort i)
 
-def capPrivate : Cap → PlannedPrivateEntryCm.Tape
+@[expose] def capPrivate : Cap → PlannedPrivateEntryCm.Tape
   | .inl i => .inl (.inl (.inl i))
   | .inr i => .inr i
 
-def capPort (i : Cap) : Cofinal := mainPort (.inl (capPrivate i))
+@[expose] def capPort (i : Cap) : Cofinal := mainPort (.inl (capPrivate i))
 
-def archivePort : Tape := .inl (capPort (.inl PrivateArchiveCapMountCm.ledger))
-def contextPort : Tape := .inr (.inl .ctx)
-def signedPort : Tape := .inr (.inl .rev)
+@[expose] def archivePort : Tape := .inl (capPort (.inl PrivateArchiveCapMountCm.ledger))
+@[expose] def contextPort : Tape := .inr (.inl .ctx)
+@[expose] def signedPort : Tape := .inr (.inl .rev)
 
-def phasePort (i : FreshSetupPhaseCm.Tape) : Cofinal :=
+@[expose] def phasePort (i : FreshSetupPhaseCm.Tape) : Cofinal :=
   mainPort (PrivateThenSetupCm.setupPort (.inl (.inl (.inr i))))
 
-def savedPlanPort : Cofinal := mainPort FreshAuxAfterMainCm.saved
+@[expose] def savedPlanPort : Cofinal := mainPort FreshAuxAfterMainCm.saved
 
 private theorem capPrivate_injective : Function.Injective capPrivate := by
   rintro (i|i) (j|j) h <;> cases h <;> rfl
@@ -66,7 +64,7 @@ private theorem capPort_injective : Function.Injective capPort := by
   intro i j h
   exact capPrivate_injective (Sum.inl.inj (Sum.inl.inj (Sum.inl.inj (Sum.inl.inj h))))
 
-def driverPort : Driver → Tape
+@[expose] def driverPort : Driver → Tape
   | .inl i => .inl (capPort i)
   | .inr i => .inr i
 
@@ -81,16 +79,16 @@ def driver := injection driverPort driverPort_injective
 
 def block : Draw.Block Tape := driver.drawSub MainHybridSignedLedgerCm.block
 
-def bank (source : Store Cofinal Cell) (scratch : Store Queue Cell) : Store Tape Cell :=
+@[expose] def bank (source : Store Cofinal Cell) (scratch : Store Queue Cell) : Store Tape Cell :=
   Sum.elim source scratch
 
-def capStore (source : Store Cofinal Cell) : Store Cap Cell := fun i => source (capPort i)
+@[expose] def capStore (source : Store Cofinal Cell) : Store Cap Cell := fun i => source (capPort i)
 
-def readyStore (source : Store Cofinal Cell) (N lo hi i : ℕ) (key : T) (ledger : List Cell) :
+@[expose] def readyStore (source : Store Cofinal Cell) (N lo hi i : ℕ) (key : T) (ledger : List Cell) :
     Store Tape Cell :=
   bank source (Sum.elim (place (context N lo hi key i) [] ledger) (fun _=>[]))
 
-def finishStore (source : Store Cofinal Cell) (N lo hi i : ℕ) (key : T) (ledger : List Cell) :
+@[expose] def finishStore (source : Store Cofinal Cell) (N lo hi i : ℕ) (key : T) (ledger : List Cell) :
     Store Tape Cell :=
   readyStore source N lo hi i key ledger
 

@@ -2,7 +2,6 @@
 module
 
 public import CensoredDrawCm
-import all CensoredDrawCm
 
 @[expose] public section
 

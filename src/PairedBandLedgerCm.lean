@@ -5,9 +5,7 @@ public import PairedBandShellCm
 public import CorrectedArchiveLedgerAppendCm
 public import PrivateCompletionDictionaryCm
 public import Batteries.Tactic.OpenPrivate
-import all PairedBandShellCm
-import all CorrectedArchiveLedgerAppendCm
-import all PrivateCompletionDictionaryCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
 
 public section
@@ -32,9 +30,9 @@ abbrev Port := Base ⊕ Unit
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (s : Store Base Cell) (spare : List Cell) : Store Port Cell := Sum.elim s (fun _ => spare)
+@[expose] def bank (s : Store Base Cell) (spare : List Cell) : Store Port Cell := Sum.elim s (fun _ => spare)
 
-def certificate (source bulk : Request) : PrivateCompletionMaskCm.Certificate :=
+@[expose] def certificate (source bulk : Request) : PrivateCompletionMaskCm.Certificate :=
   (source.archive.parent, .pair source.archive.tree bulk.archive.tree)
 
 theorem cert_target (q : ℕ) (source bulk : Request) (target : source.archive.parent = q) :

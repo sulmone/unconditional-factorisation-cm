@@ -2,7 +2,6 @@
 module
 
 public import BandShellBulkRoundCm
-import all BandShellBulkRoundCm
 
 public section
 
@@ -34,7 +33,7 @@ def lap (entry : T) := Suspend.step openNext settle (BandShellBulkRoundCm.next e
 
 def block (entry : T) := (lap entry).again .second
 
-def result (row : T) (unread : List Label) : T :=
+@[expose] def result (row : T) (unread : List Label) : T :=
   .pair row (packList (unread.map Label.tree))
 
 theorem empty (entry template : T) :

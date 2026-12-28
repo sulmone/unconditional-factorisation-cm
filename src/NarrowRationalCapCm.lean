@@ -4,9 +4,6 @@ module
 public import NarrowCensusDensityCm
 public import NarrowRationalAverageCm
 public import BandCandidateReportsCm
-import all NarrowCensusDensityCm
-import all NarrowRationalAverageCm
-import all BandCandidateReportsCm
 
 @[expose] public section
 

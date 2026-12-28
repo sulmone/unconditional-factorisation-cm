@@ -3,7 +3,6 @@ module
 
 public import RetimedWideGeometryCm
 public import AuxiliaryPrintedScales
-import all RetimedWideGeometryCm
 import all AuxiliaryPrintedScales
 
 @[expose] public section

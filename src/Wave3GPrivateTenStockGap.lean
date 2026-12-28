@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenPaidProbability
 public import LateMainSourceRate
-import all Wave3GPrivateTenPaidProbability
 import all LateMainSourceRate
 import all Wave3GPrivateTenCutoffs
 import all Wave3GPrivateTenBoxes

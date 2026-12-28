@@ -2,7 +2,6 @@
 module
 
 public import Wave3GCollisionBudget
-import all Wave3GCollisionBudget
 
 @[expose] public section
 

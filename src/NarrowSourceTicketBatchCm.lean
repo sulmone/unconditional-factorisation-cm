@@ -4,7 +4,6 @@ module
 public import NarrowSourceTicketCellsCm
 public import BulkMarkedReportBatchCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowSourceTicketCellsCm
 import all BulkMarkedReportBatchCm
 
 public section
@@ -29,10 +28,10 @@ structure Report where
   w : ℕ
   fits : ∀ l∈labels shell,BulkMarkedDictionaryCm.key l<2^w
 
-def items (r : Report) :=
+@[expose] def items (r : Report) :=
   (labels r.shell).attach.map (fun a=>Job.mk a.1 r.w (r.fits a.1 a.2))
 
-def output (r : Report) := Tickets.plain r.w (BulkMarkedRadixCm.keys (labels r.shell))
+@[expose] def output (r : Report) := Tickets.plain r.w (BulkMarkedRadixCm.keys (labels r.shell))
 
 private def emitAll : T :=
   let w := T.arg.fst

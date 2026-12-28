@@ -4,9 +4,7 @@ module
 public import ReachedPublicBlockReaderCm
 public import ReachedPrivatePlanMean
 public import ReachedNarrowCRTPhysicalCm
-import all ReachedPublicBlockReaderCm
 import all ReachedPrivatePlanMean
-import all ReachedNarrowCRTPhysicalCm
 
 @[expose] public section
 

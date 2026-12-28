@@ -3,8 +3,6 @@ module
 
 public import CofinalCleanUniformArrayCm
 public import CofinalIdealPrivatePrefixCm
-import all CofinalCleanUniformArrayCm
-import all CofinalIdealPrivatePrefixCm
 
 @[expose] public section
 

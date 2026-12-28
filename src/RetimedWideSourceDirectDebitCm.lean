@@ -5,7 +5,6 @@ public import RetimedWideReachedTwoTailCm
 public import PhysicalAuxiliaryCountLaw
 public import AuxiliaryCleanTape
 public import LateAuxiliaryRates
-import all RetimedWideReachedTwoTailCm
 import all PhysicalAuxiliaryCountLaw
 import all AuxiliaryCleanTape
 import all LateAuxiliaryRates

@@ -4,9 +4,6 @@ public import Mathlib
 public import CorankFreeConstant
 public import RelaxedAuxiliaryTree
 public import MultiFieldRationalLadder
-import all CorankFreeConstant
-import all RelaxedAuxiliaryTree
-import all MultiFieldRationalLadder
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import MainMarkedOctavePricedCm
 public import MainMarkedPhysicalErasureCm
-import all MainMarkedOctavePricedCm
-import all MainMarkedPhysicalErasureCm
 
 @[expose] public section
 

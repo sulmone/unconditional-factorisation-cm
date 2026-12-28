@@ -3,7 +3,6 @@ module
 
 public import CofinalPrivateHistoryPlanCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalPrivateHistoryPlanCm
 import all ReachedPrivatePlanAgreement
 
 @[expose] public section

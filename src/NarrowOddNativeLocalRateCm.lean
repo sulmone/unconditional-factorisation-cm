@@ -3,9 +3,14 @@ module
 
 public import NarrowOddHistoryCallbackCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddHistoryCallbackCm
 import all NarrowAllHitChronologyCm
 import all NarrowBandCommitQueueCm
+import all NarrowOddTargetCommitQueueCm
+import all NarrowOddHitSelectCm
+import all NarrowOddLiveCommitCm
+import all NarrowBulkJoinInputCm
+import all PairedBandLedgerCm
+import all PairedBandKeyCm
 
 @[expose] public section
 

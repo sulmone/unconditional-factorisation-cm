@@ -4,8 +4,6 @@ module
 public import Wave3GBulkPairGeometry
 public import Wave3GBulkProxy
 public import OriginalMainVolumeBudget
-import all Wave3GBulkPairGeometry
-import all Wave3GBulkProxy
 import all OriginalMainVolumeBudget
 
 @[expose] public section

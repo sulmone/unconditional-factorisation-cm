@@ -6,8 +6,6 @@ public import NumericPrivatePlanInputCm
 public import NumericFullPrivateAcquisitionCm
 public import Batteries.Tactic.OpenPrivate
 import all PrivatePlanMountCm
-import all NumericPrivatePlanInputCm
-import all NumericFullPrivateAcquisitionCm
 
 public section
 
@@ -23,7 +21,7 @@ open private decode arm collector from PrivatePlanMountCm
 
 def block := (decode.subcall NumericPrivatePlanInputCm.block).seq (Order.Control.one arm)
 
-def literal (q : Query) (knobs probe rest : T) :=
+@[expose] def literal (q : Query) (knobs probe rest : T) :=
   bank (pre q [] [] false)
     (Pair.setup (TreeIO.tape (PrivatePlanInputCm.saved q knobs probe rest))
       [] [] [])

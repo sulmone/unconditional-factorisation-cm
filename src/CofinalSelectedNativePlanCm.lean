@@ -3,8 +3,6 @@ module
 
 public import CofinalExecutablePlanCm
 public import CofinalScheduledWinsCm
-import all CofinalExecutablePlanCm
-import all CofinalScheduledWinsCm
 
 @[expose] public section
 

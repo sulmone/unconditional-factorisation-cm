@@ -4,8 +4,6 @@ module
 public import WideDirectReportGeometryCm
 public import WideDirectResidentBoundCm
 public import Batteries.Tactic.OpenPrivate
-import all WideDirectReportGeometryCm
-import all WideDirectResidentBoundCm
 import all WideAuxCarrierMountCm
 
 @[expose] public section

@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRoutedDensity
-import all Wave3GMainRoutedDensity
 
 @[expose] public section
 

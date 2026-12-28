@@ -3,7 +3,6 @@ module
 public import RetimedMainNoisePoolCm
 public import AddressPoolCm
 public import Batteries.Tactic.OpenPrivate
-import all RetimedMainNoisePoolCm
 import all AddressPoolCm
 
 @[expose] public section

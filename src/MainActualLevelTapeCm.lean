@@ -6,10 +6,11 @@ public import BitYPreCoeff
 public import BitYSetupDecision
 public import Batteries.Tactic.OpenPrivate
 import all MainLevelTapeNumbersCm
-import all RetimedMainTableCm
 import all BitYPreCoeff
 import all BitYSetupDecision
+public import BitAuxiliaryNumberSchedule
 import all BitAuxiliaryNumberSchedule
+public import BitSeedSelection
 import all BitSeedSelection
 
 public section

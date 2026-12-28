@@ -4,8 +4,6 @@ module
 public import RetimedWideGeometryCm
 public import Stage2RelaxedCarrier
 public import LatePrivateCutoffs
-import all RetimedWideGeometryCm
-import all Stage2RelaxedCarrier
 import all LatePrivateCutoffs
 
 @[expose] public section

@@ -5,7 +5,6 @@ public import CofinalWinningDriverCm
 public import BitTapePackArchive
 public import BitPrivateNumberSchedule
 public import BitYFraction
-import all CofinalWinningDriverCm
 import all BitTapePackArchive
 import all BitPrivateNumberSchedule
 import all BitYFraction
@@ -33,15 +32,15 @@ structure Input where
   firstLo : ℕ
   firstHi : ℕ
 
-def input (x : Input) : T := .pair (ProbePlanNumbersCm.saved x.plan) (bounds x.firstLo x.firstHi)
-def room (x : Input) := width (input x)
-def stock (x : Input) := FifthOwnRationalPopulation.rationalCutoff x.plan.N
+@[expose] def input (x : Input) : T := .pair (ProbePlanNumbersCm.saved x.plan) (bounds x.firstLo x.firstHi)
+@[expose] def room (x : Input) := width (input x)
+@[expose] def stock (x : Input) := FifthOwnRationalPopulation.rationalCutoff x.plan.N
 
-def wide (x : Input) := Survey.state (bounds x.firstHi (stock x)) 0 0
+@[expose] def wide (x : Input) := Survey.state (bounds x.firstHi (stock x)) 0 0
 
-def mask (x : Input) := Survey.state (bounds (ProbePlanNumbersCm.cutoff x.plan) (stock x)) 0 0
+@[expose] def mask (x : Input) := Survey.state (bounds (ProbePlanNumbersCm.cutoff x.plan) (stock x)) 0 0
 
-def output (x : Input) : T := .pair (wide x) (mask x)
+@[expose] def output (x : Input) : T := .pair (wide x) (mask x)
 
 private theorem stock_eq (N : ℕ) (positive : 0<N) :
     2^((102400*FifthWindowCase.timeBits N+83-1)/83)=FifthOwnRationalPopulation.rationalCutoff N := by

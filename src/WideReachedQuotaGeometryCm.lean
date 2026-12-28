@@ -3,8 +3,8 @@ module
 
 public import WideReachedCleanDebitCm
 public import AuxiliaryRawRank
-import all WideReachedCleanDebitCm
 import all AuxiliaryRawRank
+import all WideReachedGateCm
 
 @[expose] public section
 

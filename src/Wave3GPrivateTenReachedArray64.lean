@@ -3,8 +3,6 @@ module
 
 public import Wave3GPrivateTenReachedErasure
 public import Wave3GPrivateTenArray64
-import all Wave3GPrivateTenReachedErasure
-import all Wave3GPrivateTenArray64
 import all MainPrivateJointSign
 
 @[expose] public section

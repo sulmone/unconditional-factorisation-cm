@@ -26,9 +26,6 @@ module
 public import Wave3GMainRetimedPreparedCells
 public import Wave3GMainRetimedPairDebts
 public import Wave3GMainRetimedAxisShape
-import all Wave3GMainRetimedPreparedCells
-import all Wave3GMainRetimedPairDebts
-import all Wave3GMainRetimedAxisShape
 import all OriginalMainPhysicalVolume
 
 @[expose] public section

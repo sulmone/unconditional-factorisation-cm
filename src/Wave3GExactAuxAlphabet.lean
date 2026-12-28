@@ -4,7 +4,6 @@ module
 public import Wave3GExactAuxDegree
 public import AuxiliaryPrintedScales
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GExactAuxDegree
 import all AuxiliaryPrintedScales
 import all BitSeedSelection
 

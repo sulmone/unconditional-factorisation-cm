@@ -4,9 +4,6 @@ module
 public import GeneratedScheduleIndexCm
 public import CofinalCommonBaseCm
 public import BatchPriceBudgetCm
-import all GeneratedScheduleIndexCm
-import all CofinalCommonBaseCm
-import all BatchPriceBudgetCm
 
 @[expose] public section
 

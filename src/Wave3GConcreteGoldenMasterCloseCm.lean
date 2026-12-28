@@ -5,24 +5,41 @@ public import Wave3GConcreteGoldenMasterCloseMidCm
 public import Wave3GConcreteGoldenMasterCloseStage4WorkCm
 public import Wave3GConcreteGoldenStage1LiteralCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenMasterCloseMidCm
-import all Wave3GConcreteGoldenMasterCloseStage4WorkCm
-import all Wave3GConcreteGoldenStage1LiteralCm
+public import Wave3GConcreteGoldenStage1BaseCm
 import all Wave3GConcreteGoldenStage1BaseCm
-import all CofinalNativePrivateLandingCm
+public import CofinalNativePrivateLandingCm
+public import CofinalHistoryJobsMountCm
 import all CofinalHistoryJobsMountCm
-import all CofinalMainSignedSchedulerCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import CofinalDriverLayoutCm
 import all CofinalDriverLayoutCm
+public import NarrowGroupedStripIndexedCm
 import all NarrowGroupedStripIndexedCm
+public import RelaxedAnchorWitnessCm
 import all RelaxedAnchorWitnessCm
+public import MainFloorReturnedParityCm
 import all MainFloorReturnedParityCm
+public import MainMarkedLevelTapeCm
 import all MainMarkedLevelTapeCm
+public import FreshSeedMountCm
 import all FreshSeedMountCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
+public import NarrowIndexedSourcePlanCm
 import all NarrowIndexedSourcePlanCm
+public import CompactIndexedSourceScanCm
 import all CompactIndexedSourceScanCm
+public import NarrowFieldPlanWalkCm
 import all NarrowFieldPlanWalkCm
+import all Wave3GConcreteGoldenStage1LitBaseCm
+import all Wave3GConcreteGoldenNarrowPlanBridgeCm
+import all TenScreenNumericCm
+import all ExactAuxJobCodecCm
+import all MainMarkedRootTagSelectorCm
+import all MainActualLevelTapeCm
+import all MainActualTagTapeCm
 
 public section
 
@@ -190,7 +207,7 @@ open private readLink moveWindow control from CompactIndexedSourceScanCm
 open private lap liveAt forward scanLink workLink save reset accepted sealPacket dropPacket
   sealLink sealPort rawAt flagAt from NarrowFieldPlanWalkCm
 
-def RuleKeep {J Q : Type} (r : Rule J Cell Q) (K : J → Prop) : Prop :=
+@[expose] def RuleKeep {J Q : Type} (r : Rule J Cell Q) (K : J → Prop) : Prop :=
   ∀ q (v₁ v₂ : View J Cell), (∀ j, K j → v₁ j = v₂ j) →
     (r q v₁).1 = (r q v₂).1 ∧
     (∀ j, K j → (r q v₁).2 j = (r q v₂).2 j) ∧
@@ -336,7 +353,7 @@ theorem ruleKeep_branch {J Q₁ Q₂ : Type} [DecidableEq Q₁] [DecidableEq Q�
     | none => exact ⟨congrArg Rational.Branch.no hSt, hCK, hCNK⟩
     | some _ => exact ⟨rfl, fun _ _ => rfl, fun _ _ => ⟨rfl, rfl⟩⟩
 
-def BlockKeep {I : Type} (P : Block I) (K : I → Prop) : Prop :=
+@[expose] def BlockKeep {I : Type} (P : Block I) (K : I → Prop) : Prop :=
   RuleKeep P.rule (Sum.elim K (fun _ => True))
 
 theorem blockKeep_exec {I : Type} {P : Block I} {K : I → Prop} (hK : BlockKeep P K)
@@ -448,20 +465,20 @@ theorem blockKeep_order_one {I : Type} {f : View I Cell → I → Cmd Cell} {K :
       · exact h2 i hj
       · exact (hj trivial).elim
 
-def KeepSetup (p : FreshSetupEntryCm.Tape) : Prop :=
+@[expose] def KeepSetup (p : FreshSetupEntryCm.Tape) : Prop :=
   p = CompactSourcePlanCm.archivePort ∨
   p = CompactSourcePlanCm.headerPort ∨
   p = CompactSourcePlanCm.bookPort
 
-def KeepBase : CompactSourcePlanCm.Tape → Prop
+@[expose] def KeepBase : CompactSourcePlanCm.Tape → Prop
   | .inl p => KeepSetup p
   | .inr _ => True
 
-def KeepPort : CompactIndexedSourceScanCm.Port → Prop
+@[expose] def KeepPort : CompactIndexedSourceScanCm.Port → Prop
   | .inl p => KeepBase p
   | .inr _ => True
 
-def KeepWalk : NarrowFieldPlanWalkCm.Tape → Prop
+@[expose] def KeepWalk : NarrowFieldPlanWalkCm.Tape → Prop
   | .inl p => KeepPort p
   | .inr _ => True
 
@@ -580,7 +597,7 @@ theorem narrowFieldPlanWalk_transport
 
 /-- Transport a `ShiftedWindowPlan` from `s₁` to any `s₂` agreeing on `{archivePort, headerPort, bookPort}`,
 preserving `.ps`, `.rs`, `.js`, and every field literally (`rfl`)! -/
-def shiftedWindowPlan_transportStore {n N m L C rawB : ℕ}
+@[expose] def shiftedWindowPlan_transportStore {n N m L C rawB : ℕ}
     {acc : List (Accepted n)} {s₁ s₂ : Store FreshSetupEntryCm.Tape Cell}
     {w : CompactSourceTemplateCm.Window} {kind : NarrowFieldPacketRequestsCm.Kind}
     (hArch : s₂ CompactSourcePlanCm.archivePort = s₁ CompactSourcePlanCm.archivePort)
@@ -601,7 +618,7 @@ def shiftedWindowPlan_transportStore {n N m L C rawB : ℕ}
   wPrime := pl.wPrime
 
 /-- Transport `ShiftedSourcePlans` from `s₁` to `s₂` agreeing on `{archivePort, headerPort, bookPort}`. -/
-def shiftedSourcePlans_transportStore {n N m L C rawB maxF : ℕ}
+@[expose] def shiftedSourcePlans_transportStore {n N m L C rawB maxF : ℕ}
     {acc : List (Accepted n)} {s₁ s₂ : Store FreshSetupEntryCm.Tape Cell}
     {ws : List CompactSourceTemplateCm.Window}
     {pss : List (List (@NarrowOrderedGroupReaderCm.Plan N CompactSourceTemplateCm.entry
@@ -618,7 +635,7 @@ def shiftedSourcePlans_transportStore {n N m L C rawB maxF : ℕ}
 
 /-- Transport a `ShiftedBandPlanBundle` from `s₁` to any `s₂` agreeing on `{archivePort, headerPort, bookPort}`,
 preserving `b.spec` DEFINITIONALLY (`(shiftedBandPlanBundle_transportStore ... b).spec = b.spec` is `rfl`)! -/
-def shiftedBandPlanBundle_transportStore {N nGrp m : ℕ}
+@[expose] def shiftedBandPlanBundle_transportStore {N nGrp m : ℕ}
     {P : NativeMixedLedger.FieldSlot m → NativeInitializedField.Proposal N nGrp}
     {book : LateUniformProbeFamily.Tuple P}
     {s₁ s₂ : Store FreshSetupEntryCm.Tape Cell} {bandJob : Job}
@@ -665,7 +682,7 @@ def shiftedBandPlanBundle_transportStore {N nGrp m : ℕ}
 
 /-- `f N` is eventually bounded by `N.size ^ C * (N.size + 4) ^ (C * (N.size.size + 1))` for some `C : ℕ`
 (matching `Wave3GAuxiliaryLossCm.poly_size_pow_size_size_le C`). -/
-def PolySizePow (f : ℕ → ℕ) : Prop :=
+@[expose] def PolySizePow (f : ℕ → ℕ) : Prop :=
   ∃ C : ℕ, ∀ᶠ N : ℕ in atTop, f N ≤ N.size ^ C * (N.size + 4) ^ (C * (N.size.size + 1))
 
 theorem polySizePow_mono {f g : ℕ → ℕ} (hg : PolySizePow g) (hle : ∀ᶠ N in atTop, f N ≤ g N) :
@@ -894,7 +911,7 @@ theorem width_wideLiteralFreshSeed_actual_le :
 
 /-- Deterministic polynomial `fieldM` cap for Stage-2 `MainHybridRunCm.Ready`/`Paid`, depending
 ONLY on `(column, N)` (independent of `x`!). -/
-def stage2FieldM (column : Parameters) (N : ℕ) : ℕ :=
+@[expose] def stage2FieldM (column : Parameters) (N : ℕ) : ℕ :=
   let n := nMain N
   let Qmax := MMain N
   let σ := RetimedMainExactSetupCm.sigma N (B column)
@@ -3107,7 +3124,7 @@ theorem stage3_oddNarrow_exec_of_opened
 /-! ### Section 5c. `Stage1ClearDBundle` Adapter, Concrete Fibre Replay, & Master Coppersmith Closure -/
 
 /-- Direct adapter converting `Stage1BridgeData` into `Stage1ClearDBundle` for `stage12_clearD_to_stage34_exec`! -/
-def stage1ClearDBundle_of_bridge
+@[expose] def stage1ClearDBundle_of_bridge
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {column privateRates : Parameters} {margin : ℚ} {k u v wFirst wGrouped wPrelude wFeed : ℕ}
     [Fact (2 < u)] [Fact (2 < v)]
@@ -3153,7 +3170,7 @@ def stage1ClearDBundle_of_bridge
 
 /-- Uniform `Rate 0` upper bound on `width row.archive` for any `row : CappedPrivateDescendantSlotCm.Row N`
 whose endpoint satisfies `row.original.endpoint.a ≤ N` and `row.original.endpoint.r.natAbs ≤ N`! -/
-def stage2ArchWCap (N : ℕ) : ℕ := 64 * (N.size + 2) ^ 2 + 200
+@[expose] def stage2ArchWCap (N : ℕ) : ℕ := 64 * (N.size + 2) ^ 2 + 200
 
 theorem stage2ArchWCap_rate0 {X : ℕ → Type} :
     Rate 0 (fun N (_ : X N) => stage2ArchWCap N) := by

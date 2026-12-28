@@ -4,9 +4,6 @@ module
 public import CofinalMainResidentFeedCm
 public import CofinalWinningDriverCm
 public import RetimedMainPlannedSetupCm
-import all CofinalMainResidentFeedCm
-import all CofinalWinningDriverCm
-import all RetimedMainPlannedSetupCm
 
 @[expose] public section
 

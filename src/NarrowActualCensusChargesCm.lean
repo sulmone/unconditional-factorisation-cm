@@ -2,7 +2,6 @@
 module
 
 public import NarrowGroupQueueCm
-import all NarrowGroupQueueCm
 
 @[expose] public section
 

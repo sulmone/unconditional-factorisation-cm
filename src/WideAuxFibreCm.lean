@@ -3,7 +3,6 @@ module
 public import WideAuxSourceCm
 public import LateAuxiliaryReturnedWord
 public import LateAuxiliaryExecutedOriginal
-import all WideAuxSourceCm
 import all LateAuxiliaryReturnedWord
 import all LateAuxiliaryExecutedOriginal
 

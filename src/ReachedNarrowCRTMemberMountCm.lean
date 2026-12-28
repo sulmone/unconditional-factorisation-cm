@@ -5,10 +5,7 @@ public import ReachedNarrowCRTLiveReceiptCm
 public import ReachedCRTAdaptiveCompactCm
 public import ReachedNarrowCRTCommonMountCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedNarrowCRTLiveReceiptCm
-import all ReachedCRTAdaptiveCompactCm
-import all ReachedNarrowCRTCommonMountCm
-import all PrivateMixedErasureDriverCm
+public import PrivateMixedErasureDriverCm
 
 public section
 
@@ -70,7 +67,7 @@ variable {N k : ℕ} [NeZero N] {F : Family N k} {f : T} {big : 1<N}
 variable {l : Ledger N} {p : PrivateMixedRationalTailCm.Caps}
 variable {slots : List (ResidentRecipeQueueCm.Source N k F f)}
 
-def Wire.input (w : Wire F f big l p slots) (seed : ZMod N) (q : ℕ) : Store Tape Cell :=
+@[expose] def Wire.input (w : Wire F f big l p slots) (seed : ZMod N) (q : ℕ) : Store Tape Cell :=
   let s := PrivateMixedLiveEchoCm.waiting p w.scratch seed slots
   let driver := start l s q (fun _ => []) (fun _ => [])
   ReachedNarrowCertificatesCm.place w.band w.mask w.requests w.wide w.firstMiss [] [] driver

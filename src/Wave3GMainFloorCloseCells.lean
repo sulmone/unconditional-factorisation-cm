@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainFloorRationalEnergy
 public import FifthChildSlopeGrid
-import all Wave3GMainFloorRationalEnergy
 import all FifthChildSlopeGrid
 
 @[expose] public section

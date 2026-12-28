@@ -3,8 +3,6 @@ module
 
 public import CofinalNarrowPairCapacityCm
 public import CofinalMainPrivateRowsCm
-import all CofinalNarrowPairCapacityCm
-import all CofinalMainPrivateRowsCm
 
 @[expose] public section
 

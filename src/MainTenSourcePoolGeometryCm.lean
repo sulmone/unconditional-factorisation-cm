@@ -4,8 +4,6 @@ module
 public import MainTenSourceRationalShapeCm
 public import Wave3GMainPooledCells
 public import Batteries.Tactic.OpenPrivate
-import all MainTenSourceRationalShapeCm
-import all Wave3GMainPooledCells
 import all Wave3GMainRoute10
 import all Wave3GPrivateTenCutoffs
 

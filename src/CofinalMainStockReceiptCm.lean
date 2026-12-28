@@ -4,7 +4,6 @@ module
 public import MainHybridNumberedFactorProofCm
 public import AuxiliaryPrintedScales
 public import Batteries.Tactic.OpenPrivate
-import all MainHybridNumberedFactorProofCm
 import all AuxiliaryPrintedScales
 import all RelaxedAnchorWitnessCm
 import all MainFloorReturnedParityCm

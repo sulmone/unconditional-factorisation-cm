@@ -3,8 +3,6 @@ module
 
 public import Wave3GAncestorLaw
 public import Wave3GScalarPlaneLaw
-import all Wave3GAncestorLaw
-import all Wave3GScalarPlaneLaw
 
 @[expose] public section
 

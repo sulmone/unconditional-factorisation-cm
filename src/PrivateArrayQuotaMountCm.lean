@@ -4,9 +4,6 @@ module
 public import Stage3NumericMountCm
 public import Wave3GPrivateTenCenteredVisit
 public import Wave3GPrivateTenRows32
-import all Stage3NumericMountCm
-import all Wave3GPrivateTenCenteredVisit
-import all Wave3GPrivateTenRows32
 
 @[expose] public section
 

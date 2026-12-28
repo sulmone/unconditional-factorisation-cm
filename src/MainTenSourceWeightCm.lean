@@ -5,7 +5,6 @@ module
 public import MainTenSourceRationalShapeCm
 public import FifthIncomingNormalization
 public import Batteries.Tactic.OpenPrivate
-import all MainTenSourceRationalShapeCm
 import all FifthIncomingNormalization
 
 @[expose] public section

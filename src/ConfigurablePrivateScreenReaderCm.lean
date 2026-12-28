@@ -3,7 +3,6 @@ module
 
 public import ConfigurablePrivateScreensCm
 public import BitTapeFairPrefix
-import all ConfigurablePrivateScreensCm
 import all BitTapeFairPrefix
 
 @[expose] public section

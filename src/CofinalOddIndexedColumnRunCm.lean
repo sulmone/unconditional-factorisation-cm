@@ -3,8 +3,8 @@ module
 
 public import CofinalActualBookRationalOrderCm
 public import CofinalMultiRuleColumnWeightCm
-import all CofinalActualBookRationalOrderCm
-import all CofinalMultiRuleColumnWeightCm
+import all CofinalTypedTerminalAtomCm
+import all RelaxedTerminalReaderCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedWeightedChildChargeCm
-import all MainMarkedWeightedChildChargeCm
 
 @[expose] public section
 

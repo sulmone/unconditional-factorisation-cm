@@ -3,7 +3,6 @@ module
 
 public import Link1PrimeStripGRHGlue
 public import FifthChildRationalPopulation
-import all Link1PrimeStripGRHGlue
 import all FifthChildRationalPopulation
 
 @[expose] public section

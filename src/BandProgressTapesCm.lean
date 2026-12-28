@@ -3,7 +3,7 @@ module
 
 public import CorrectedBandHandoffCm
 public import Batteries.Tactic.OpenPrivate
-import all CorrectedBandHandoffCm
+public import PrivateRowChronologyCm
 import all PrivateRowChronologyCm
 
 public section
@@ -23,11 +23,11 @@ inductive Port where
   | prior | current | history | context | window | width | demands | provenance
   deriving DecidableEq
 
-instance : Fintype Port :=
+@[expose] instance : Fintype Port :=
   ⟨{.prior, .current, .history, .context, .window, .width, .demands, .provenance}, by
     intro i; cases i <;> simp⟩
 
-def bank {A : Type} (prior current history context window width demands provenance : A) : Port → A
+@[expose] def bank {A : Type} (prior current history context window width demands provenance : A) : Port → A
   | .prior => prior
   | .current => current
   | .history => history
@@ -72,9 +72,9 @@ def block := ((archive.seq roll).seq log).seq clean
 
 /-- The tagged demand stream and its actual tree-coded width are saved
 verbatim. A pair of separators delimits each part on the backward log. -/
-def tagged (width demands : List Cell) : List Cell := width ++ [.sep, .sep] ++ demands ++ [.sep, .sep]
+@[expose] def tagged (width demands : List Cell) : List Cell := width ++ [.sep, .sep] ++ demands ++ [.sep, .sep]
 
-def fee (prior current context window width demands : List Cell) : ℕ :=
+@[expose] def fee (prior current context window width demands : List Cell) : ℕ :=
   2 * prior.length + 2 + 1 + (4 * current.length + 7) + 1 +
     ((width.length + 1 + 1 + 1) + 1 + (demands.length + 1 + 1 + 1)) + 1 +
     (context.length + 2 + 1 + (window.length + 2))

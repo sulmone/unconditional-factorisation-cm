@@ -5,10 +5,6 @@ public import CofinalPrivateHalfRateCm
 public import CofinalPrivateEarlySizeRatesCm
 public import CofinalSelectedNativePlanCm
 public import CofinalPrivateQuotaHistoryJoinCm
-import all CofinalPrivateHalfRateCm
-import all CofinalPrivateEarlySizeRatesCm
-import all CofinalSelectedNativePlanCm
-import all CofinalPrivateQuotaHistoryJoinCm
 
 @[expose] public section
 

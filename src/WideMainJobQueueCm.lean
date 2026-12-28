@@ -2,7 +2,6 @@
 module
 
 public import WideAuxJobQueueCm
-import all WideAuxJobQueueCm
 
 public section
 
@@ -25,9 +24,9 @@ set_option maxHeartbeats 3600000
 abbrev Demand := WideMainDemandCm.Port
 abbrev Port := Demand ⊕ Reg
 
-def bank (q : Store Demand Cell) (loop : Store Reg Cell) : Store Port Cell := Sum.elim q loop
+@[expose] def bank (q : Store Demand Cell) (loop : Store Reg Cell) : Store Port Cell := Sum.elim q loop
 
-def replyPort : Port := .inr .rev
+@[expose] def replyPort : Port := .inr .rev
 
 private def demandLink : Link Demand Port where
   toSlot i := some (.inl i)

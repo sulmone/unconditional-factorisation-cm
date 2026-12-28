@@ -5,8 +5,6 @@ public import Wave3GScalarBox
 public import Wave3GFinitePair
 public import OriginalMainScalarObservation
 public import NativeAuxiliarySamplerLaw
-import all Wave3GScalarBox
-import all Wave3GFinitePair
 import all OriginalMainScalarObservation
 import all NativeAuxiliarySamplerLaw
 

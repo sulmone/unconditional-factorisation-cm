@@ -6,11 +6,6 @@ public import RetimedWideOrdinarySiteCm
 public import Wave3GMainFloorProxy
 public import Wave3GMainFloorTypical
 public import RetimedWidePairAxisCm
-import all RetimedWideOctaveAxisCm
-import all RetimedWideOrdinarySiteCm
-import all Wave3GMainFloorProxy
-import all Wave3GMainFloorTypical
-import all RetimedWidePairAxisCm
 
 @[expose] public section
 

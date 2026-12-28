@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRetimedPairCells
 public import Wave3GMainFloorCalibration
-import all Wave3GMainRetimedPairCells
-import all Wave3GMainFloorCalibration
 import all OriginalMainPhysicalVolume
 
 @[expose] public section

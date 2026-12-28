@@ -2,8 +2,6 @@ module
 
 public import ArchivePrefixSolveCm
 public import SelectedItineraryRootsCm
-import all ArchivePrefixSolveCm
-import all SelectedItineraryRootsCm
 
 public section
 
@@ -19,9 +17,9 @@ set_option maxRecDepth 32000
 
 abbrev Tape := ArchivePrefixSolveCm.Tape ⊕ SelectedItineraryRootsCm.Tape
 
-def sparseAnswer : ArchivePrefixSolveCm.Tape := .inl (.inr (.inl (.inr .ans)))
-def sparseStatus : ArchivePrefixSolveCm.Tape := .inl (.inr (.inl (.inr .status)))
-def resident : SelectedItineraryRootsCm.Tape := .inr (.inl (.inr true))
+@[expose] def sparseAnswer : ArchivePrefixSolveCm.Tape := .inl (.inr (.inl (.inr .ans)))
+@[expose] def sparseStatus : ArchivePrefixSolveCm.Tape := .inl (.inr (.inl (.inr .status)))
+@[expose] def resident : SelectedItineraryRootsCm.Tape := .inr (.inl (.inr true))
 
 private def sparseLink : Link ArchivePrefixSolveCm.Tape Tape where
   toSlot i := some (.inl i)
@@ -51,17 +49,17 @@ private def reconLink : Link SelectedItineraryRootsCm.Tape Tape where
         subst port
         simp [same]
 
-def bank (s : Store ArchivePrefixSolveCm.Tape Cell) (r : Store SelectedItineraryRootsCm.Tape Cell) :
+@[expose] def bank (s : Store ArchivePrefixSolveCm.Tape Cell) (r : Store SelectedItineraryRootsCm.Tape Cell) :
     Store Tape Cell
   | .inl i => s i
   | .inr i => if i = resident then [] else r i
 
-def final (s : Store ArchivePrefixSolveCm.Tape Cell) (r : Store SelectedItineraryRootsCm.Tape Cell) :
+@[expose] def final (s : Store ArchivePrefixSolveCm.Tape Cell) (r : Store SelectedItineraryRootsCm.Tape Cell) :
     Store Tape Cell
   | .inl i => if i = sparseAnswer then r resident else s i
   | .inr i => if i = resident then [] else r i
 
-def passed (v : View Tape Cell) := decide (v (.inl sparseStatus) = some (.bit true))
+@[expose] def passed (v : View Tape Cell) := decide (v (.inl sparseStatus) = some (.bit true))
 
 private def stop := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw
 private def finish := Draw.Block.choose passed (reconLink.subcall SelectedItineraryRootsCm.fromResident).draw stop

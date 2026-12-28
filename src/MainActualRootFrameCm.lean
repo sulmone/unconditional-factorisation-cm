@@ -2,8 +2,6 @@ module
 
 public import MainActualLevelTapeCm
 public import RetimedMainTagCm
-import all MainActualLevelTapeCm
-import all RetimedMainTagCm
 
 public section
 
@@ -35,10 +33,10 @@ private def body : T :=
 
 def format : T := .pair body .nil
 
-def input (N : ℕ) (B : ℚ) (i : Fin 10) :=
+@[expose] def input (N : ℕ) (B : ℚ) (i : Fin 10) :=
   T.pair (num (routes i)) (levelTree (plan N B) (routes i))
 
-def fee (N : ℕ) (B : ℚ) (i : Fin 10) :=
+@[expose] def fee (N : ℕ) (B : ℚ) (i : Fin 10) :=
   let c := plan N B
   powCost 2 (c.level (routes i)).frame.lower + powCost 2 (c.level (routes i)).frame.cut + 100
 

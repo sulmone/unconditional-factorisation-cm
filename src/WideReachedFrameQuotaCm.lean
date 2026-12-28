@@ -2,8 +2,8 @@ module
 
 public import RelaxedTerminalReaderCm
 public import RoutedSourceTransactionBounds
-import all RelaxedTerminalReaderCm
 import all RoutedSourceTransactionBounds
+import all RelaxedTerminalReaderCm
 
 @[expose] public section
 

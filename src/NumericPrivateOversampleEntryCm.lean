@@ -5,8 +5,10 @@ public import NumericPrivateEntryCm
 public import PrivateOversamplePortsCm
 public import Batteries.Tactic.OpenPrivate
 import all NumericPrivateEntryCm
-import all PrivateOversamplePortsCm
+public import PrivatePlanMountCm
 import all PrivatePlanMountCm
+import all NumericPrivatePlanMountCm
+import all PrivateOversamplePortsCm
 
 public section
 
@@ -30,8 +32,8 @@ set_option maxHeartbeats 8300000
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def savedPort : Tape := .inl (.inl (.inr .x))
-def numericalPort : Tape := .inl (.inl (.inl PrivateArchiveCapMountCm.numerical))
+@[expose] def savedPort : Tape := .inl (.inl (.inr .x))
+@[expose] def numericalPort : Tape := .inl (.inl (.inl PrivateArchiveCapMountCm.numerical))
 
 private def queryPort : Pair.Port→Tape
   | .x => savedPort
@@ -65,7 +67,7 @@ private def decodeSaved : T := .fst (.app (.literal (.pair TreeIO.parse .nil)) T
 
 def queryCode : T := .app (.lam body) decodeSaved
 
-def queryVisits (q : Query) (knobs probe rest : T) :=
+@[expose] def queryVisits (q : Query) (knobs probe rest : T) :=
   40*(TreeIO.width (PrivatePlanInputCm.saved q knobs probe rest)+
     TreeIO.width (PrivateArrayQuotaMountCm.input q))+100
 
@@ -111,7 +113,7 @@ theorem query_exec (q : Query) (knobs probe rest : T) :
   have run := Pair.exec (query_counted q knobs probe rest)
   simpa only [Pair.input,Pair.output,TreeIO.bin_token,zero,queryPrice] using run
 
-def withNumerical (m : Store Tape Cell) (value : List Cell) : Store Tape Cell :=
+@[expose] def withNumerical (m : Store Tape Cell) (value : List Cell) : Store Tape Cell :=
   fun i=>if i=numericalPort then value else m i
 
 def reload : Block Tape := (Block.clear numericalPort).seq (queryLink.subcall (Pair.block queryCode))
@@ -171,7 +173,7 @@ def block :=
 
 abbrev start := NumericPrivateEntryCm.start
 
-def archiveBank (archive : Store PrivateArchiveCapMountCm.Base Cell) (saved : List Cell)
+@[expose] def archiveBank (archive : Store PrivateArchiveCapMountCm.Base Cell) (saved : List Cell)
     (publicState : Store Compact.Stack Cell) (extras : Store PrivateArchiveCapMountCm.Extra Cell) : Store Tape Cell :=
   bank (PrivateStationMountCm.bank (PrivatePlanMountCm.bank archive (Pair.setup saved [] [] [])) publicState) extras
 
@@ -214,7 +216,7 @@ def output (q : Fits) (knobs probe rest : T) (publicState : Store Compact.Stack 
       (Arena.tally (c-rows.length)) (PrivateArchiveCapCm.stream (rows.drop c)) (.inr i))
 
 
-def archivePort : Tape := .inl (.inl (.inl PrivateArchiveCapMountCm.ledger))
+@[expose] def archivePort : Tape := .inl (.inl (.inl PrivateArchiveCapMountCm.ledger))
 
 theorem archive_tape (q : Fits) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
     (I : Reduced q.val.N) (last : Bool) (rows : List TenScreenPrivateParityCm.Row)

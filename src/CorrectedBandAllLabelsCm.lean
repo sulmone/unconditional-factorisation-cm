@@ -5,7 +5,6 @@ public import CorrectedBandTargetQueueCm
 public import CorrectedPublicAllLabelsCm
 public import Batteries.Tactic.OpenPrivate
 import all CorrectedBandTargetQueueCm
-import all CorrectedPublicAllLabelsCm
 
 public section
 

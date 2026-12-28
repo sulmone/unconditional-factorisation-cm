@@ -2,7 +2,6 @@
 module
 
 public import RetimedWideScalarBoxCm
-import all RetimedWideScalarBoxCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import Wave3GProjectedNearLaw
-import all Wave3GProjectedNearLaw
 
 @[expose] public section
 

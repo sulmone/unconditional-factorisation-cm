@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenCost
-import all Wave3GPrivateTenCost
 
 @[expose] public section
 

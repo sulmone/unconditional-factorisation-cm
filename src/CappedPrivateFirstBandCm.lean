@@ -2,7 +2,6 @@
 module
 
 public import CappedPrivateDescendantDemandCm
-import all CappedPrivateDescendantDemandCm
 
 public section
 
@@ -28,17 +27,17 @@ abbrev Port := Base ⊕ (Once.Port ⊕ Unit)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def ledger : Port := .inl CappedPrivateDescendantBatchCm.descendantPort
+@[expose] def ledger : Port := .inl CappedPrivateDescendantBatchCm.descendantPort
 private def scratch : Port := .inr (.inr ())
-def requestTape : Port := .inr (.inl .out)
-def headerTape : Port := .inr (.inl .x)
+@[expose] def requestTape : Port := .inr (.inl .out)
+@[expose] def headerTape : Port := .inr (.inl .x)
 
 def bank (m : Store Base Cell) (survey : Store Once.Port Cell) (rev : List Cell) : Store Port Cell
   | .inl i => m i
   | .inr (.inl i) => survey i
   | .inr (.inr ()) => rev
 
-def header := tape (Survey.state .nil 0 0)
+@[expose] def header := tape (Survey.state .nil 0 0)
 
 def input (m : Store Base Cell) : Store Port Cell := bank m (Once.bank header []) []
 
@@ -76,7 +75,7 @@ private def rotate := rotateLink.subcall PrivateRowChronologyCm.flush
 private def survey := surveyLink.subcall CappedPrivateDescendantDemandCm.survey
 def project := (save.seq rotate).seq survey
 
-def projectionPrice {N : ℕ} (lo hi limit : ℕ) (tagged : List (Record N)) :=
+@[expose] def projectionPrice {N : ℕ} (lo hi limit : ℕ) (tagged : List (Record N)) :=
   3 * (batch (frame lo hi) tagged).length + 4 + 1 + ((batch (frame lo hi) tagged).length + 1) +
     1 + CappedPrivateDescendantDemandCm.price limit tagged
 

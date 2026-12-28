@@ -3,8 +3,6 @@ module
 
 public import NarrowRationalCapCm
 public import NarrowCarrierRankWalkCm
-import all NarrowRationalCapCm
-import all NarrowCarrierRankWalkCm
 
 @[expose] public section
 

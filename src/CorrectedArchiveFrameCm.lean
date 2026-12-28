@@ -4,8 +4,7 @@ module
 public import CorrectedPrivateSurveyCm
 public import BandArchiveCharacterParityCm
 public import Batteries.Tactic.OpenPrivate
-import all CorrectedPrivateSurveyCm
-import all BandArchiveCharacterParityCm
+public import BandArchiveIdealParityCm
 import all BandArchiveIdealParityCm
 
 public section
@@ -27,13 +26,13 @@ set_option maxRecDepth 28000
 abbrev Request := BandArchiveCharacterParityCm.Request
 abbrev OldColumn := MultiFieldAlignmentCm.Column
 
-noncomputable def original (r : Request) : List (Entry OldColumn) :=
+@[expose] noncomputable def original (r : Request) : List (Entry OldColumn) :=
   (BandArchiveIdealParityCm.prepared (BandArchiveCharacterParityCm.prepared r)).other
 
-noncomputable def request (r : Request) : Wave3GCRTParityRow.Request :=
+@[expose] noncomputable def request (r : Request) : Wave3GCRTParityRow.Request :=
   ⟨r.archive, Wave3GCRTParityLabels.liftAlgebraic (original r)⟩
 
-noncomputable def frame (r : Request) : T :=
+@[expose] noncomputable def frame (r : Request) : T :=
   .pair (.bit true) (.pair (.bit false) (Wave3GCRTParityRow.input (request r)))
 
 theorem survey_input (r : Request) (width : ℕ)
@@ -61,7 +60,7 @@ private def shiftBody : T :=
   .branch .arg (.literal .nil)
     (.mk (.mk (.app succCode e.fst) e.snd) (.app .self T.arg.snd))
 
-def shiftFee (entries : List (Entry OldColumn)) : ℕ :=
+@[expose] def shiftFee (entries : List (Entry OldColumn)) : ℕ :=
   entries.foldr (fun e cost => 15 * e.1.code.size + 35 + cost) 8
 
 private theorem shifted (entries : List (Entry OldColumn))

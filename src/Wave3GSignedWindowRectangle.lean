@@ -3,7 +3,6 @@ module
 
 public import Wave3GSeparatePhases
 public import PhysicalArithmeticRectangle
-import all Wave3GSeparatePhases
 import all PhysicalArithmeticRectangle
 
 @[expose] public section

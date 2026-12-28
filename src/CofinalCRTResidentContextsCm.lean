@@ -5,11 +5,15 @@ public import CofinalNativeFieldFamilyCm
 public import CofinalPostNarrowRecipeSlotsCm
 public import MixedResidentFamilyCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalNativeFieldFamilyCm
-import all CofinalPostNarrowRecipeSlotsCm
-import all MixedResidentFamilyCm
-import all ReachedSignedEvaluatorCm
+public import ReachedSignedEvaluatorCm
+public import PrivateMixedRecoveryTailCm
 import all PrivateMixedRecoveryTailCm
+import all MixedFamilyRouteCm
+import all ResidentAcceptedFamilyCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+import all ReachedSignedViewRowCm
 
 public section
 
@@ -29,7 +33,7 @@ set_option autoImplicit false
 set_option maxRecDepth 39500
 set_option maxHeartbeats 8800000
 
-def input (N budget k : ℕ) (a b c main wide narrow : T) : T :=
+@[expose] def input (N budget k : ℕ) (a b c main wide narrow : T) : T :=
   .pair (num N) (.pair (num budget) (.pair (num k)
     (.pair a (.pair b (.pair c (MixedProbeBooksCm.input main wide narrow))))))
 
@@ -41,7 +45,7 @@ private def countBody : T := .app .outer numericSlot
 
 def counts (f : T) : T := .pair countBody f.right.right.right.left
 
-def book (f : T) : T := f.right.right.right.right.left
+@[expose] def book (f : T) : T := f.right.right.right.right.left
 
 def output (N budget k : ℕ) (f : T) : T :=
   .pair (.pair (ResidentRecipeQueueCm.context N f) (metadata budget N k f)) (.pair (counts f) (book f))

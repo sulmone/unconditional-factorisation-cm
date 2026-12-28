@@ -3,8 +3,7 @@ module
 
 public import CofinalPrivateFullQuotaOversampleCm
 public import TenScreenShortDescentCm
-import all CofinalPrivateFullQuotaOversampleCm
-import all TenScreenShortDescentCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

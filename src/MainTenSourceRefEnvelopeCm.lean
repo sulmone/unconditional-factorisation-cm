@@ -5,9 +5,6 @@ public import MainTenSourcePairGeometryCm
 public import MainTenSourcePointBridgeCm
 public import Wave3GMainRetimedRefCompare
 public import Batteries.Tactic.OpenPrivate
-import all MainTenSourcePairGeometryCm
-import all MainTenSourcePointBridgeCm
-import all Wave3GMainRetimedRefCompare
 import all Wave3GMainRetimedPairAt
 
 @[expose] public section

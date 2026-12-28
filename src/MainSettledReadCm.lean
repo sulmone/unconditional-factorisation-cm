@@ -3,8 +3,9 @@ module
 public import MainSettledFieldCm
 public import CompactSourcePlanCm
 public import Batteries.Tactic.OpenPrivate
-import all MainSettledFieldCm
 import all CompactSourcePlanCm
+import all MainSettledFieldCm
+import all FreshSetupEntryCm
 
 public section
 
@@ -63,7 +64,7 @@ private theorem build_run (s : Store FreshSetupEntryCm.Tape Cell) (extra header 
 variable {N n m Q r cap : ℕ} {d : FieldSlot m → ℕ}
 variable (P : ∀ i, Proposal N (d i)) (x : LateUniformProbeFamily.Tuple P)
 
-def fee (s : Store FreshSetupEntryCm.Tape Cell) (extra : T) (frames : List T) (cap count : ℕ)
+@[expose] def fee (s : Store FreshSetupEntryCm.Tape Cell) (extra : T) (frames : List T) (cap count : ℕ)
     (out : T) (input : T) :=
   3 * (s archivePort).length + 4 + 1 + decodeFee frames + 1 +
     prepareFee s (tape extra) (TreeIO.bill MainSettledFieldCm.program input out true

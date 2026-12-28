@@ -4,7 +4,6 @@ module
 public import WideProbeBookInitialFlagCm
 public import CompactProbeArchiveCm
 public import Batteries.Tactic.OpenPrivate
-import all WideProbeBookInitialFlagCm
 import all CompactProbeArchiveCm
 
 @[expose] public section

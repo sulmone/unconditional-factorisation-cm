@@ -2,7 +2,8 @@
 module
 
 public import HistoryBandTargetsCm
-import all HistoryBandTargetsCm
+import all HistoryDemandEmitCm
+import all CorrectedBandTargetQueueCm
 
 @[expose] public section
 

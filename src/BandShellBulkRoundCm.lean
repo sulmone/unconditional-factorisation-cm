@@ -2,7 +2,6 @@
 module
 
 public import BandBulkRequestCm
-import all BandBulkRequestCm
 
 public section
 
@@ -44,7 +43,7 @@ private noncomputable def saveTail : T :=
 
 noncomputable def next (entry : T) := Suspend.step openQueue saveTail (BandBulkRequestCm.block entry)
 
-noncomputable def pending (template : T) (labels : List Label) : T :=
+@[expose] noncomputable def pending (template : T) (labels : List Label) : T :=
   .pair template (packList (labels.map Label.tree))
 
 /-- On a nonempty queue, the bulk guard sees the stored head label
@@ -149,7 +148,7 @@ private noncomputable def keepSource : T :=
 
 noncomputable def collectSource (P : Draw.Block Pair.Port) := Suspend.step openSource keepSource P
 
-noncomputable def config (r : BandShellRequestsCm.Request) (template : T) : T :=
+@[expose] noncomputable def config (r : BandShellRequestsCm.Request) (template : T) : T :=
   .pair (BandLowerDependenciesCm.bounds r.lower r.upper) template
 
 theorem collect_hit {P : Draw.Block Pair.Port} {origin : T} (r : BandShellRequestsCm.Request)

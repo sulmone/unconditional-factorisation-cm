@@ -4,8 +4,9 @@ module
 public import CappedPrivateFirstBandCm
 public import CorrectedRuntimeBandQueueCm
 public import Batteries.Tactic.OpenPrivate
-import all CappedPrivateFirstBandCm
 import all CorrectedRuntimeBandQueueCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
 
 public section
 
@@ -34,7 +35,7 @@ abbrev Port := Seed ⊕ Runtime
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (seed : Store Seed Cell) (runtime : Store Runtime Cell) : Store Port Cell := Sum.elim seed runtime
+@[expose] def bank (seed : Store Seed Cell) (runtime : Store Runtime Cell) : Store Port Cell := Sum.elim seed runtime
 
 private def seedLink : Link Seed Port where
   toSlot i := some (.inl i)

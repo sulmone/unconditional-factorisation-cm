@@ -5,10 +5,6 @@ public import CofinalMainSourceCountMasksCm
 public import CofinalMainUnionMaskPriceCm
 public import CofinalMainPoolAdmissionCm
 public import ReachedTenArrayCleanCm
-import all CofinalMainSourceCountMasksCm
-import all CofinalMainUnionMaskPriceCm
-import all CofinalMainPoolAdmissionCm
-import all ReachedTenArrayCleanCm
 
 @[expose] public section
 

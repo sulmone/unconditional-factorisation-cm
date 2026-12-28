@@ -4,9 +4,6 @@ module
 public import NumericFullPrivateTraceCm
 public import NumericPrivateClassLawCm
 public import ConfigurablePrivateScreenReaderCm
-import all NumericFullPrivateTraceCm
-import all NumericPrivateClassLawCm
-import all ConfigurablePrivateScreenReaderCm
 
 @[expose] public section
 

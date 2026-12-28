@@ -4,8 +4,6 @@ module
 public import CofinalMainChildDeletionMomentCm
 public import MainMarkedReaderIterationCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMainChildDeletionMomentCm
-import all MainMarkedReaderIterationCm
 import all MainRetimedPlanRateCm
 
 @[expose] public section

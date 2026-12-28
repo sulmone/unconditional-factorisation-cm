@@ -3,8 +3,6 @@ module
 
 public import WideAuxJobQueueCm
 public import WideRelaxedAuxSourceCm
-import all WideAuxJobQueueCm
-import all WideRelaxedAuxSourceCm
 
 @[expose] public section
 

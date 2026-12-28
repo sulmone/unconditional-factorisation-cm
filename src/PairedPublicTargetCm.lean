@@ -5,9 +5,9 @@ public import PairedIndexedShellCm
 public import PairedBandLedgerCm
 public import CorrectedIndexedPublicScanCm
 public import Batteries.Tactic.OpenPrivate
+import all CorrectedIndexedPublicScanCm
 import all PairedIndexedShellCm
 import all PairedBandLedgerCm
-import all CorrectedIndexedPublicScanCm
 
 public section
 
@@ -30,7 +30,7 @@ set_option maxRecDepth 30000
 abbrev PublicTape := CorrectedIndexedPublicScanCm.Port
 abbrev Port := PublicTape ⊕ Unit
 
-def bank (scan : Store PublicTape Cell) (spare : List Cell) : Store Port Cell :=
+@[expose] def bank (scan : Store PublicTape Cell) (spare : List Cell) : Store Port Cell :=
   Sum.elim scan (fun _ => spare)
 
 private def scanLink : Link CompactIndexedSourceScanCm.Port Port where

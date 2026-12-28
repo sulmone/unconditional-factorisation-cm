@@ -4,9 +4,8 @@ module
 public import PrivateMixedCRTCertificateCm
 public import ReachedNarrowDriverCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedCRTCertificateCm
-import all ReachedNarrowDriverCm
 import all ReachedCRTCompactCm
+import all PrivateMixedRecoveryTailCm
 
 @[expose] public section
 

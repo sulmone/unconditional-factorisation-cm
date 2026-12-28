@@ -3,8 +3,6 @@ module
 
 public import Wave3GCentralFibreGuard
 public import Wave3GPhysicalSourceObs
-import all Wave3GCentralFibreGuard
-import all Wave3GPhysicalSourceObs
 
 @[expose] public section
 

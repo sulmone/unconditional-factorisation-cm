@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPairPlaneTransfer
-import all Wave3GPairPlaneTransfer
 import all Wave3GAncestorPlaneLaw
 
 @[expose] public section

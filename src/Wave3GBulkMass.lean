@@ -3,8 +3,6 @@ module
 
 public import Wave3GProjectedEndpoint
 public import Wave3GPeelingRanges
-import all Wave3GProjectedEndpoint
-import all Wave3GPeelingRanges
 
 @[expose] public section
 

@@ -26,7 +26,6 @@ module
 public import LateAuxiliaryRationalCells
 public import RetimedWideGeometryCm
 import all LateAuxiliaryRationalCells
-import all RetimedWideGeometryCm
 
 @[expose] public section
 

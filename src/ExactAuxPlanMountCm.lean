@@ -4,7 +4,6 @@ module
 public import ExactAuxJobListCm
 public import ScaleAndMountBandPlanCm
 public import Batteries.Tactic.OpenPrivate
-import all ExactAuxJobListCm
 import all ScaleAndMountBandPlanCm
 
 public section
@@ -25,7 +24,7 @@ set_option maxHeartbeats 4300000
 def block := (arm.seq (scaleLink.subcall (TreeIO.body ExactAuxJobListCm.program))).seq
   (RunBandPlanCm.format [true])
 
-def fee (p : CofinalAuxInputCm.Plan) :=
+@[expose] def fee (p : CofinalAuxInputCm.Plan) :=
   1 + 1 + TreeIO.bill ExactAuxJobListCm.program (ExactAuxJobListCm.input p.numeric p.bands)
     (ExactAuxJobListCm.output p.numeric p.bands) false (ExactAuxJobListCm.visits p.numeric p.bands) + 1 +
     RunBandPlanCm.fee [true] (ExactAuxJobListCm.output p.numeric p.bands) (ExactAuxJobListCm.jobs p.numeric p.bands)

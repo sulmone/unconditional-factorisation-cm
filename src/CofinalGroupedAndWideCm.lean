@@ -5,9 +5,8 @@ public import CofinalWideSetupCm
 public import GroupedAuxAfterMainCm
 public import CofinalAuxAndWideCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWideSetupCm
-import all GroupedAuxAfterMainCm
 import all CofinalAuxAndWideCm
+public import FreshAuxAfterMainCm
 import all FreshAuxAfterMainCm
 
 public section
@@ -32,10 +31,10 @@ abbrev Before := GroupedAuxAfterMainCm.Tape
 abbrev Wide := CofinalFreshAuxCm.Tape
 abbrev Tape := Before ⊕ Wide
 
-def bank (previous : Store Before Cell) : Store Tape Cell :=
+@[expose] def bank (previous : Store Before Cell) : Store Tape Cell :=
   Sum.elim previous (fun _ => [])
 
-def oldLink := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
+@[expose] def oldLink := injection (J:=Tape) Sum.inl (fun _ _ h => Sum.inl.inj h)
 
 private def extendGrouped : FreshAuxAfterMainCm.Tape → Tape
   | .inl m => .inl (.inl (.inl m))
@@ -48,7 +47,7 @@ def widePort (i : Wide) : Tape := extendGrouped (FreshAuxAfterMainCm.entryPort i
 
 def wide := injection widePort (extend_inj.comp entry_inj)
 
-def admitted (store : View Tape Cell) : Bool :=
+@[expose] def admitted (store : View Tape Cell) : Bool :=
   GroupedAuxAfterMainCm.admitted (fun p => store (.inl p))
 
 private def stopped := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw

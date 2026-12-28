@@ -7,16 +7,23 @@ public import CofinalActualPrivateHalfBoundsCm
 public import NumericPrivateCompletedOuterRateCm
 public import RetimedMainFloorSharpRateCm
 public import Batteries.Tactic.OpenPrivate
-import all ScheduledPrivateOversampleEntryCm
-import all CofinalOversampleEarlyFactorCm
-import all CofinalActualPrivateHalfBoundsCm
-import all NumericPrivateCompletedOuterRateCm
-import all RetimedMainFloorSharpRateCm
+public import PrivateAcquisitionCm
 import all PrivateAcquisitionCm
+public import NumericPrivateEntryCm
 import all NumericPrivateEntryCm
+public import NumericPrivateOuterRateCm
 import all NumericPrivateOuterRateCm
+public import PrivateQuotaPortsCm
 import all PrivateQuotaPortsCm
+public import PrivateOversamplePortsCm
 import all PrivateOversamplePortsCm
+import all NumericPrivateOversampleEntryCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateArchiveCapMountCm
+import all PrivateBootPreparationCm
+import all PrivateSharedBootCm
+import all PrivateThenSetupCm
+import all NumericPrivatePaidTraceCm
 
 public section
 
@@ -65,15 +72,15 @@ theorem query_fits (p : Parameters) (N : ℕ) (positive : 0 < N) :
 @[expose] def fitsQuery (p : Parameters) (N : ℕ) (positive : 0 < N) : Fits :=
   ⟨privateQuery p N positive, query_fits p N positive⟩
 
-def result (q : Fits) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
+@[expose] def result (q : Fits) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
     (I : Reduced q.val.N) (history : History) : Store PlannedPrivateEntryCm.Tape Cell :=
   NumericPrivateOversampleEntryCm.output q knobs probe rest publicState I history.last history.rows
 
-def oversampleAfterPrice (q : Fits) (knobs probe rest : T) (rows : List TenScreenPrivateParityCm.Row) : ℕ :=
+@[expose] def oversampleAfterPrice (q : Fits) (knobs probe rest : T) (rows : List TenScreenPrivateParityCm.Row) : ℕ :=
   ((TreeIO.tape (PrivateArrayQuotaMountCm.output q.val)).length + 2 + 1 +
     NumericPrivateOversampleEntryCm.queryPrice q.val knobs probe rest) + 1 + stage_price q rows + 2
 
-def completedPrice (q : Fits) (knobs probe rest : T) (padding limit : ℕ)
+@[expose] def completedPrice (q : Fits) (knobs probe rest : T) (padding limit : ℕ)
     (I : Reduced q.val.N) (vs : List (Visit I)) (bill : List (Visit I × ℕ)) : ℕ :=
   NumericPrivatePaidEntryCm.price q.val knobs probe rest padding limit
     (acquisitionPrice q.val I (amount (raw q.val) (context q.val) caps bill + 1))
@@ -280,7 +287,7 @@ theorem factor (q : Query) (knobs probe rest : T) (padding limit cutoff : ℕ)
       CofinalPrivateHistoryReceiptCm.source, NumericPrivatePlanBillCm.Decode.packedIndex] using prelude,
     off, returns⟩
 
-def completedCost (q : Fits) (knobs probe rest : T) (padding limit cutoff : ℕ)
+@[expose] def completedCost (q : Fits) (knobs probe rest : T) (padding limit cutoff : ℕ)
     (I : Reduced q.val.N) (visits : List (Visit I)) (bill : List (Visit I × ℕ)) : ℕ :=
   CofinalNativePrivateLandingCm.prefixFee
     (CofinalPrivateHistoryReceiptCm.source q.val knobs probe rest padding limit cutoff)
@@ -303,7 +310,7 @@ abbrev OversampleData :=
 
 @[expose] def OversampleData.qFits (d : OversampleData) : Fits := ⟨d.val.q, d.property⟩
 
-def OversampleData.weight (d : OversampleData) : ℕ :=
+@[expose] def OversampleData.weight (d : OversampleData) : ℕ :=
   d.val.base + (ceiling d.val.q).size + (TreeIO.tape (PrivateArrayQuotaMountCm.output d.val.q)).length
 
 private theorem extra_small :

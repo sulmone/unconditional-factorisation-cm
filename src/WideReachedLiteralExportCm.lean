@@ -3,8 +3,6 @@ module
 
 public import WideReachedQueueExportCm
 public import WideReachedLiteralEmitterCm
-import all WideReachedQueueExportCm
-import all WideReachedLiteralEmitterCm
 
 public section
 
@@ -45,7 +43,7 @@ private def certificate :=
 
 def block := (duplicate.seq layout).seq certificate
 
-def fee {N : ℕ} (xs : List (Item N)) (M : ℕ) :=
+@[expose] def fee {N : ℕ} (xs : List (Item N)) (M : ℕ) :=
   let raw := (batch Item.raw xs).length
   let cert := (PrivateCompletionDictionaryCm.frames (certificates xs)).length
   (3*raw+4)+1+(raw+1+1+WideReachedLiteralEmitterCm.fee .rule M xs.length)+1+

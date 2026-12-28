@@ -3,10 +3,10 @@ module
 
 public import CofinalWinningDriverCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalWinningDriverCm
+public import CofinalNarrowWideStageCm
 import all CofinalNarrowWideStageCm
-import all NarrowWideDirectRecoveryCm
-import all NarrowWideFactorMountCm
+public import NarrowWideDirectRecoveryCm
+public import NarrowWideFactorMountCm
 
 public section
 
@@ -29,8 +29,8 @@ private def factorLink := recovery
 open NarrowWideFactorMountCm (recover) in
 def resume := finish.drawSub (driverLink.drawSub (factorLink.drawSub recover))
 
-def factorAt (p : NarrowWideFactorMountCm.Tape) : Tape := finishPort (.inr (.inl p))
-def found (v : View Tape Cell) := NarrowWideFactorMountCm.found (fun p=>v (factorAt p))
+@[expose] def factorAt (p : NarrowWideFactorMountCm.Tape) : Tape := finishPort (.inr (.inl p))
+@[expose] def found (v : View Tape Cell) := NarrowWideFactorMountCm.found (fun p=>v (factorAt p))
 def scan := finish.subcall (driverLink.subcall (factorLink.subcall NarrowWideFactorMountCm.scan))
 
 end CofinalWinningMixedDriverCm

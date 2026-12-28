@@ -4,6 +4,7 @@ module
 public import ProbeBookEntryCm
 public import Batteries.Tactic.OpenPrivate
 import all ProbeBookEntryCm
+import all AcceptedFieldArchiveCm
 
 @[expose] public section
 

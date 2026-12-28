@@ -5,10 +5,6 @@ public import CofinalScheduledWinsCm
 public import CofinalPrivateSizeRatesCm
 public import BitYCutoffCm
 public import CoppersmithConstants
-import all CofinalScheduledWinsCm
-import all CofinalPrivateSizeRatesCm
-import all BitYCutoffCm
-import all CoppersmithConstants
 
 @[expose] public section
 

@@ -4,9 +4,7 @@ module
 public import FreshProbeTapeCm
 public import PhysicalProbeSourceLaw
 public import CofinalIdealWinningFloorCm
-import all FreshProbeTapeCm
 import all PhysicalProbeSourceLaw
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

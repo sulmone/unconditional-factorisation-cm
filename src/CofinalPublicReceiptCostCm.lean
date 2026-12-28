@@ -5,8 +5,14 @@ public import CofinalMainReceiptMountCm
 public import CofinalPrepareReceiptsCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalMainReceiptMountCm
-import all CofinalPrepareReceiptsCm
+public import CofinalWinningSurveyMountCm
 import all CofinalWinningSurveyMountCm
+import all CofinalPrepareReceiptsCm
+import all CofinalMainSignedSchedulerCm
+import all ResidentTreeProjectionCm
+import all TreeTapePairCm
+import all CofinalWidePortsMountCm
+import all CofinalNarrowWideStageCm
 
 public section
 
@@ -29,7 +35,7 @@ local instance : DecidableEq CofinalWinningSurveyMountCm.Full := Classical.decEq
 set_option maxRecDepth 39000
 set_option maxHeartbeats 7500000
 
-def receiptWork (rawCells receiptCells rows M : ℕ) : ℕ :=
+@[expose] def receiptWork (rawCells receiptCells rows M : ℕ) : ℕ :=
   4*rawCells + 7*receiptCells + (rows*(Walk.unit MainReceiptProjectionCm.program M+2)+1) + 26
 
 theorem receipt {N : ℕ} (m : Store Tape Cell) (lo hi M : ℕ) (rows : List (ReachedRow N))
@@ -135,7 +141,7 @@ theorem receipt_rate {X : ℕ → Type} {a : ℝ} {rawCells receiptCells rows M 
 section Prepare
 open CofinalPrepareReceiptsCm (solverSigned stockReceipt solverQuota signedSource stockSource quotaSource ready prepared)
 
-def surveyWork (x : CofinalWinningSurveyHeadersCm.Input) : ℕ :=
+@[expose] def surveyWork (x : CofinalWinningSurveyHeadersCm.Input) : ℕ :=
   let a := TreeIO.width (ProbePlanNumbersCm.saved x.plan)
   let b := TreeIO.width (BandLowerDependenciesCm.bounds x.firstLo x.firstHi)
   let out := CofinalWinningSurveyHeadersCm.output x
@@ -210,10 +216,10 @@ theorem survey_exec (m : Store CofinalWinningSurveyMountCm.Tape Cell)
   simpa only [CofinalWinningSurveyMountCm.block, surveyWork, a, b, TreeIO.tape_len] using
     (BitTape.Mod.Mount.hide_exec (P := inside) linked)
 
-def preparedWork (resident jobs wide signed stock quota : ℕ) :=
+@[expose] def preparedWork (resident jobs wide signed stock quota : ℕ) :=
   resident + jobs + wide + 3*signed + 3*stock + 3*quota + 17
 
-def preparedSurveyWork (resident jobs wide signed stock quota survey : ℕ) :=
+@[expose] def preparedSurveyWork (resident jobs wide signed stock quota survey : ℕ) :=
   preparedWork resident jobs wide signed stock quota + 1 + survey + 1 + 1
 
 theorem prepared {initial resident history wide : CofinalPrepareReceiptsCm.Tape → List Cell}

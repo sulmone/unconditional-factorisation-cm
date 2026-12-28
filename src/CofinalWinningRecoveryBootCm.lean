@@ -6,12 +6,10 @@ public import CofinalPostNarrowRulesCm
 public import ResidentTreeProjectionCm
 public import BitTapePrePad
 public import CofinalWinningDriverCm
-import all CofinalCRTResidentContextsCm
-import all CofinalPostNarrowRulesCm
-import all ResidentTreeProjectionCm
 import all BitTapePrePad
-import all CofinalWinningDriverCm
+public import PrivateMixedRecoveryTailCm
 import all PrivateMixedRecoveryTailCm
+import all CofinalCRTResidentContextsCm
 
 public section
 
@@ -36,17 +34,17 @@ abbrev Port := Tape ⊕ Unit
 abbrev Full := Port ⊕ Pair.Port
 local instance : DecidableEq Full := Classical.decEq _
 
-def original : Tape := .inl .x
+@[expose] def original : Tape := .inl .x
 
-def localAt (p : PrivateMixedRecoveryTailCm.Tape) : Tape := recoveryAt (.inr (.inr (.inl p)))
-def radixAt (p : DescendantInstalledRadixMaskCm.Tape) : Tape :=
+@[expose] def localAt (p : PrivateMixedRecoveryTailCm.Tape) : Tape := recoveryAt (.inr (.inr (.inl p)))
+@[expose] def radixAt (p : DescendantInstalledRadixMaskCm.Tape) : Tape :=
   recoveryAt (.inr (.inl (.inl (.inl (.inr (.inl p))))))
 
-def queryWidth : Tape := radixAt (.inl (.inl (.inr (.inl false))))
-def queryZeros : Tape := radixAt (.inl (.inl (.inr (.inl true))))
-def queryContext : Tape := radixAt (.inl (.inl (.inl (.inr (.inl .ctx)))))
-def regroupZeros : Tape := radixAt (.inl (.inr (.inr .counter)))
-def tableWidth : Tape := radixAt (.inr (.inl .ctx))
+@[expose] def queryWidth : Tape := radixAt (.inl (.inl (.inr (.inl false))))
+@[expose] def queryZeros : Tape := radixAt (.inl (.inl (.inr (.inl true))))
+@[expose] def queryContext : Tape := radixAt (.inl (.inl (.inl (.inr (.inl .ctx)))))
+@[expose] def regroupZeros : Tape := radixAt (.inl (.inr (.inr .counter)))
+@[expose] def tableWidth : Tape := radixAt (.inr (.inl .ctx))
 
 def scalarWidth : Tape := localAt (scalarAt (.inl (.inr (.inl .x))))
 def scalarMod : Tape := localAt (scalarAt (.inr (.inr .modulus)))
@@ -59,16 +57,16 @@ def rationalViewFlag : Tape := localAt (rationalAt (.inl (.inl (.inr (.inl (.inl
 def rationalEval : Tape := localAt (rationalAt (.inl (.inr (.inr (.inl .x)))))
 def rationalEvalFlag : Tape := localAt (rationalAt (.inl (.inr (.inr (.inl .second)))))
 
-def rowsContext : Tape := producerAt (.inr (.inl (.inl .ctx)))
-def peelContext : Tape := workerAt (.inl (.inl (.inl (.inr (.inl (.inl .ctx))))))
-def peelFlag : Tape := workerAt (.inl (.inl (.inr (.inl .second))))
-def parityFlag : Tape := workerAt (.inl (.inr (.inl .second)))
+@[expose] def rowsContext : Tape := producerAt (.inr (.inl (.inl .ctx)))
+@[expose] def peelContext : Tape := workerAt (.inl (.inl (.inl (.inr (.inl (.inl .ctx))))))
+@[expose] def peelFlag : Tape := workerAt (.inl (.inl (.inr (.inl .second))))
+@[expose] def parityFlag : Tape := workerAt (.inl (.inr (.inl .second)))
 
-def sparseAt (p : ExpandedSparseCm.Tape) : Tape :=
+@[expose] def sparseAt (p : ExpandedSparseCm.Tape) : Tape :=
   localAt (.inl (.inr (.inr (.inr (.inl p)))))
-def sparseHeader : Tape := sparseAt (.inl SparseDimensionMountCm.survey)
+@[expose] def sparseHeader : Tape := sparseAt (.inl SparseDimensionMountCm.survey)
 
-def publicAt (p : Tape) : Full := .inl (.inl p)
+@[expose] def publicAt (p : Tape) : Full := .inl (.inl p)
 private def scratch (p : Pair.Port) : Full := .inr p
 private def projection : ResidentTreeProjectionCm.Tape→Full
   | .inl p=>scratch p

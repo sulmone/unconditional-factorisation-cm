@@ -2,8 +2,6 @@ module
 
 public import RetimedMainCofinalResumeCm
 public import ScheduledRetimedMainPlannedSetupCm
-import all RetimedMainCofinalResumeCm
-import all ScheduledRetimedMainPlannedSetupCm
 
 @[expose] public section
 

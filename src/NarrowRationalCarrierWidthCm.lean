@@ -3,8 +3,6 @@ module
 
 public import NarrowUniformCarrierWidthCm
 public import NarrowGroupedStripGenerateCm
-import all NarrowUniformCarrierWidthCm
-import all NarrowGroupedStripGenerateCm
 
 @[expose] public section
 

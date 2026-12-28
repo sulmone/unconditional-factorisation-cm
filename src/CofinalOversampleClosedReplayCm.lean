@@ -3,8 +3,6 @@ module
 
 public import CofinalOversamplePaidPrivateCm
 public import CofinalSplitPrivateColumnPlanCm
-import all CofinalOversamplePaidPrivateCm
-import all CofinalSplitPrivateColumnPlanCm
 
 @[expose] public section
 

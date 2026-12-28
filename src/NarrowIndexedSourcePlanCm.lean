@@ -6,10 +6,9 @@ public import NarrowIndexedArchivePlanCm
 public import CompactSourcePlanCm
 public import CompactIndexedSourcePlanCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactIndexedArchivePlanCm
-import all NarrowIndexedArchivePlanCm
 import all CompactSourcePlanCm
-import all CompactIndexedSourcePlanCm
+import all NarrowIndexedArchivePlanCm
+import all CompactIndexedArchivePlanCm
 
 public section
 

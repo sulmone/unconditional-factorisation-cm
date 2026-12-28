@@ -3,8 +3,6 @@ module
 
 public import NarrowPaidGroupCensusCm
 public import NarrowStrictWorkJoinCm
-import all NarrowPaidGroupCensusCm
-import all NarrowStrictWorkJoinCm
 
 @[expose] public section
 

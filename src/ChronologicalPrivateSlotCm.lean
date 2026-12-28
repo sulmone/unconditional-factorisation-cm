@@ -2,7 +2,6 @@
 module
 
 public import PrivateRowChronologyCm
-import all PrivateRowChronologyCm
 
 public section
 
@@ -19,7 +18,7 @@ open ConfigurablePrivateScreensCm (Window windowsTree scan)
 
 abbrev Tape := TenScreenLiveSlotCm.Tape ⊕ Unit
 
-def bank (m : Store TenScreenLiveSlotCm.Tape Cell) (privateTape : List Cell) : Store Tape Cell
+@[expose] def bank (m : Store TenScreenLiveSlotCm.Tape Cell) (privateTape : List Cell) : Store Tape Cell
   | .inl i => m i
   | .inr _ => privateTape
 
@@ -48,17 +47,17 @@ private def retained (v : View Tape Cell) := decide (v (.inl (.inl .second)) = s
 
 def block := (slotLink.drawSub TenScreenLiveParityCm.block).seq (Draw.Block.choose retained appended halt)
 
-def privateStream (rs : List TenScreenPrivateParityCm.Row) :=
+@[expose] def privateStream (rs : List TenScreenPrivateParityCm.Row) :=
   batch CorrectedPrivateSurveyCm.input (rs.map Sum.inl)
 
 variable {N k : ℕ}
 
-def output (windows : Fin 10 → Window) (slotData : T) (flag : Bool)
+@[expose] def output (windows : Fin 10 → Window) (slotData : T) (flag : Bool)
     (rs : List TenScreenPrivateParityCm.Row) :=
   bank (TenScreenLiveSlotCm.bank (TreeIO.state slotData flag)
     (TreeIO.tape (windowsTree (List.ofFn windows))) []) (privateStream rs).reverse
 
-def committed (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row) :=
+@[expose] def committed (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row) :=
   bank (TenScreenLiveSlotCm.bank (Pair.setup [] [] [] [.bit true])
     (TreeIO.tape (windowsTree (List.ofFn windows))) []) (privateStream rs).reverse
 

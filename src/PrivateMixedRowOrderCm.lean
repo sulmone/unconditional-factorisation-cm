@@ -3,8 +3,11 @@ module
 
 public import PrivateMixedLedgersCm
 public import BitYLocalAccess
-import all PrivateMixedLedgersCm
 import all BitYLocalAccess
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
+import all BandPointCm
+import all CompactIndexedShellScanCm
 
 @[expose] public section
 

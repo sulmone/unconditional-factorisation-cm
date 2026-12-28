@@ -4,7 +4,6 @@ module
 public import NarrowOddSignedRuleCm
 public import PairedBandRuleSemanticsCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddSignedRuleCm
 import all PairedBandRuleSemanticsCm
 
 @[expose] public section

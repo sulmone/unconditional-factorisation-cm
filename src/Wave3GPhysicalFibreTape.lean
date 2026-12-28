@@ -3,8 +3,6 @@ module
 
 public import Wave3GPhysicalBadSite
 public import SharedRootDrawCm
-import all Wave3GPhysicalBadSite
-import all SharedRootDrawCm
 
 @[expose] public section
 

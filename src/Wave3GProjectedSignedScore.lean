@@ -25,8 +25,6 @@ module
 
 public import Wave3GProjectedGridIntegral
 public import Wave3GSignedWindowRectangle
-import all Wave3GProjectedGridIntegral
-import all Wave3GSignedWindowRectangle
 
 @[expose] public section
 

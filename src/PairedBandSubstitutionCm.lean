@@ -7,12 +7,10 @@ public import PairedPeelingWordCm
 public import OrderedPhysicalPeelCm
 public import BitTapePackSurvey
 public import Batteries.Tactic.OpenPrivate
-import all PairedTargetReceiptCm
-import all PairedPeelingWordCm
-import all OrderedPhysicalPeelCm
 import all BitTapePackSurvey
 import all InitialMainSignedRowCm
 import all PhysicalSignedPeelingCm
+import all OrderedPhysicalPeelCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import MainTenSourceCountTailCm
 public import CofinalTenBandErasureSumCm
-import all MainTenSourceCountTailCm
-import all CofinalTenBandErasureSumCm
 
 @[expose] public section
 

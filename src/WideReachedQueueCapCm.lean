@@ -3,8 +3,9 @@ module
 
 public import WideReachedQueueExecCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedQueueExecCm
 import all WideAuxSourceCm
+public import WideAuxSignedCm
+import all WideAuxJobQueueCm
 import all WideAuxSignedCm
 
 @[expose] public section

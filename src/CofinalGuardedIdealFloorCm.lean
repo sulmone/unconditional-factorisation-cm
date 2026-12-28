@@ -3,8 +3,6 @@ module
 
 public import CofinalBoundedPrivatePlanCm
 public import CofinalIdealWinningFloorCm
-import all CofinalBoundedPrivatePlanCm
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

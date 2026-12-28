@@ -5,7 +5,7 @@ public import CofinalPostNarrowRulesCm
 public import ReachedNarrowMultiRuleFramesCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalPostNarrowRulesCm
-import all ReachedNarrowMultiRuleFramesCm
+public import PairedSubstitutionPeelCm
 import all PairedSubstitutionPeelCm
 
 public section

@@ -4,9 +4,9 @@ module
 public import NumericPrivateParityRoomCm
 public import ScheduledFullPrivateSlotCm
 public import PrivatePlanInputCm
-import all NumericPrivateParityRoomCm
-import all ScheduledFullPrivateSlotCm
+import all TenScreenPrivateParityCm
 import all PrivatePlanInputCm
+import all ScheduledFullPrivateSlotCm
 
 @[expose] public section
 

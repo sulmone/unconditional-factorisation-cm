@@ -5,7 +5,6 @@ public import Wave3DBatchLaws
 public import BitTapeFairStop
 public import BitTapeDFSReverse
 public import BitTapeCompact
-import all Wave3DBatchLaws
 import all BitTapeFairStop
 import all BitTapeDFSReverse
 import all BitTapeCompact

@@ -4,8 +4,7 @@ module
 public import PairedBandKeyCm
 public import BulkMatchedOrdinaryCm
 public import Batteries.Tactic.OpenPrivate
-import all PairedBandKeyCm
-import all BulkMatchedOrdinaryCm
+public import PairedBandLedgerCm
 import all PairedBandLedgerCm
 
 public section
@@ -33,8 +32,8 @@ open private x from PairedBandLedgerCm
 
 private def ledger := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 def replyPort : Tape := .inl x
-def keyPort : Tape := .inr ()
-def flagPort : Tape := .inl (.inl (.inl (.inr .second)))
+@[expose] def keyPort : Tape := .inr ()
+@[expose] def flagPort : Tape := .inl (.inl (.inl (.inr .second)))
 
 private def present (v : View Tape Cell) := v replyPort == some (.bit false)
 
@@ -42,7 +41,7 @@ def block := Rational.Branch.choose present
   (PairedBandKeyCm.block.seq (ledger.subcall PairedBandLedgerCm.block))
   (Block.clear replyPort)
 
-def state (s : Store FreshSetupEntryCm.Tape Cell) (raw flag prior keys : List Cell) : Store Tape Cell :=
+@[expose] def state (s : Store FreshSetupEntryCm.Tape Cell) (raw flag prior keys : List Cell) : Store Tape Cell :=
   PairedBandKeyCm.bank (PairedBandLedgerCm.bank
     (CorrectedArchiveLedgerAppendCm.bank (CompactSourcePlanCm.bank s raw [] [] flag) prior) []) keys
 

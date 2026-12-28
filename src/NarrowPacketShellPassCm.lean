@@ -3,8 +3,6 @@ module
 
 public import NarrowPacketGroupedPassCm
 public import NarrowArchiveShellMountCm
-import all NarrowPacketGroupedPassCm
-import all NarrowArchiveShellMountCm
 
 public section
 
@@ -27,7 +25,7 @@ abbrev Shell := NarrowArchiveShellMountCm.Tape
 abbrev Tape := Pass ⊕ Shell
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (p : Store Pass Cell) (r : Store Shell Cell) : Store Tape Cell := Sum.elim p r
+@[expose] def bank (p : Store Pass Cell) (r : Store Shell Cell) : Store Tape Cell := Sum.elim p r
 
 private def pass := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def shell := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
@@ -37,10 +35,10 @@ private def channel := Block.move (.inl NarrowPacketGroupedPassCm.output : Tape)
 def block (k : Kind) := (pass.drawSub (NarrowPacketGroupedPassCm.block k)).seq
   ((channel.seq (shell.subcall NarrowArchiveShellMountCm.block)).draw)
 
-def drained (p : Store Pass Cell) : Store Pass Cell :=
+@[expose] def drained (p : Store Pass Cell) : Store Pass Cell :=
   fun i=>if i=NarrowPacketGroupedPassCm.output then [] else p i
 
-def fits (lo hi M : ℕ) (rs : List (Option BandShellRequestsCm.Request)) :=
+@[expose] def fits (lo hi M : ℕ) (rs : List (Option BandShellRequestsCm.Request)) :=
   ∀ r∈rs, visits r≤M ∧ TreeIO.width (raw r)≤M ∧ TreeIO.width (bounds lo hi)≤M ∧
     (kept r).length≤M ∧ ∀ a∈r.toList,a.lower=lo ∧ a.upper=hi
 

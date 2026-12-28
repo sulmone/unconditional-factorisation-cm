@@ -3,7 +3,6 @@ module
 
 public import BandArchiveRationalParityCm
 public import FifthSignedSourceWord
-import all BandArchiveRationalParityCm
 import all FifthSignedSourceWord
 
 @[expose] public section

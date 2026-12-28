@@ -3,8 +3,6 @@ module
 public import BitTapeClockCm
 public import PanelRetryClosureCm
 public import PaperTheorem
-import all BitTapeClockCm
-import all PanelRetryClosureCm
 import all PaperTheorem
 
 @[expose] public section

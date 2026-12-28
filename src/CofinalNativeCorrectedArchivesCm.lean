@@ -5,8 +5,8 @@ public import CofinalNativeCommitOrdinalCm
 public import CofinalTypedTerminalAtomCm
 public import Batteries.Tactic.OpenPrivate
 import all CofinalNativeCommitOrdinalCm
-import all CofinalTypedTerminalAtomCm
 import all ReachedNarrowCRTCommitRulesCm
+import all CofinalTypedTerminalAtomCm
 
 @[expose] public section
 

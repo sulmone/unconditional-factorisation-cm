@@ -3,7 +3,7 @@ module
 
 public import BandCandidateArchiveCm
 public import Batteries.Tactic.OpenPrivate
-import all BandCandidateArchiveCm
+public import BandCandidateCm
 import all BandCandidateCm
 
 public section

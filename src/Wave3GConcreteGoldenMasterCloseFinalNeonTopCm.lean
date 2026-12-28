@@ -6,12 +6,13 @@ public import Wave3GConcreteGoldenMasterCloseFinalNeonTopSec6Cm
 public import Batteries.Tactic.OpenPrivate
 import all Wave3GConcreteGoldenMasterCloseFinalNeonTopSec5dCm
 import all Wave3GConcreteGoldenMasterCloseFinalNeonTopSec6Cm
-import all CofinalNativePrivateLandingCm
+public import CofinalNativePrivateLandingCm
 import all Wave3GConcreteOpeningWiringCm
 import all Wave3GConcreteGoldenStage34InstCloseCm
 import all Wave3GConcreteGoldenStage2ReadyCm
 import all CofinalWinningDriverCm
 import all Wave3GConcreteGoldenMasterCloseMidCm
+import all Wave3GConcreteGoldenMasterCloseFinalNeonSec12Cm
 
 @[expose] public section
 

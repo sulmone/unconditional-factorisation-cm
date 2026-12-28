@@ -3,8 +3,6 @@ module
 
 public import Wave3GModularSource
 public import Wave3GProjectedSingleLaw
-import all Wave3GModularSource
-import all Wave3GProjectedSingleLaw
 
 @[expose] public section
 

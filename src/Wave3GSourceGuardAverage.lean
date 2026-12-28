@@ -3,8 +3,6 @@ module
 
 public import Wave3GSourceLabelDebit
 public import Wave3GRationalNearGuard
-import all Wave3GSourceLabelDebit
-import all Wave3GRationalNearGuard
 
 @[expose] public section
 

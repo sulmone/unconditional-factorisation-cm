@@ -3,8 +3,6 @@ module
 
 public import WideReachedErasureMarginalsCm
 public import WideReachedErasureKeysCm
-import all WideReachedErasureMarginalsCm
-import all WideReachedErasureKeysCm
 
 @[expose] public section
 

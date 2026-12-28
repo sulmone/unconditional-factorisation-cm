@@ -4,9 +4,6 @@ module
 public import ReachedNarrowMultiRuleFramesCm
 public import CofinalNarrowHighTraceCm
 public import CofinalSignedWordIdealWeightCm
-import all ReachedNarrowMultiRuleFramesCm
-import all CofinalNarrowHighTraceCm
-import all CofinalSignedWordIdealWeightCm
 
 @[expose] public section
 

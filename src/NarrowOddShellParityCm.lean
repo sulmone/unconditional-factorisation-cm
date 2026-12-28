@@ -4,7 +4,6 @@ module
 public import BandArchiveIdealParityCm
 public import MainWordIdealParity
 public import BitYSparsePacked
-import all BandArchiveIdealParityCm
 import all MainWordIdealParity
 import all BitYSparsePacked
 

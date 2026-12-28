@@ -4,9 +4,9 @@ module
 public import HistoryDemandSurveyCm
 public import BitTapePackDemandVisit
 public import Batteries.Tactic.OpenPrivate
-import all HistoryDemandSurveyCm
 import all BitTapePackDemandVisit
 import all BandLowerDependenciesCm
+import all PrivateDescendantTagsCm
 
 @[expose] public section
 

@@ -5,10 +5,6 @@ public import CofinalClockedTransportCm
 public import CofinalClockedPanelCm
 public import ScheduledCompositeBatchCm
 public import Link1AcceptedClosure
-import all CofinalClockedTransportCm
-import all CofinalClockedPanelCm
-import all ScheduledCompositeBatchCm
-import all Link1AcceptedClosure
 
 @[expose] public section
 

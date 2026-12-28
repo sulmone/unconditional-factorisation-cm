@@ -54,7 +54,7 @@ private theorem words_clean (ps : List LiteralPublicOrder.Word) : Cell.mark ∉ 
   | nil => simp [words]
   | cons p ps ih => simp [Stream.words_cons, word_clean, ih]
 
-def encode (factors : List LiteralPublicOrder.Word) : List Cell := (words factors).reverse ++ [.mark]
+@[expose] def encode (factors : List LiteralPublicOrder.Word) : List Cell := (words factors).reverse ++ [.mark]
 
 theorem exec (s key modulus root low den out : List Cell) (factors : List LiteralPublicOrder.Word) :
     block.Exec (Loader.bank (encode factors ++ s) key [] modulus root low den out)

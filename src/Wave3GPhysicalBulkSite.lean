@@ -6,9 +6,6 @@ public import Wave3GContentStripping
 public import Wave3GProjectedCenter
 public import Wave3GPhysicalAxes
 import all Wave3GContentExclusion
-import all Wave3GContentStripping
-import all Wave3GProjectedCenter
-import all Wave3GPhysicalAxes
 
 @[expose] public section
 

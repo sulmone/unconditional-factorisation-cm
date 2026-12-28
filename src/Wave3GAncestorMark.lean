@@ -2,7 +2,6 @@
 module
 
 public import Link23ReachedWitness
-import all Link23ReachedWitness
 
 @[expose] public section
 

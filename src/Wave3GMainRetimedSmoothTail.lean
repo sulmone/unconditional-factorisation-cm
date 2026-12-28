@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainRetimedPopulationDebit
 public import Wave3GTerminalLaw
-import all Wave3GMainRetimedPopulationDebit
 import all Wave3GTerminalLaw
 import all MainRoutedOwnTail
 

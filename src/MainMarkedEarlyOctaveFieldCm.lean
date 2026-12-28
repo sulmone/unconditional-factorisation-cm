@@ -8,12 +8,6 @@ public import MainMarkedOctaveExcessCm
 public import MainMarkedOctaveLoadCm
 public import MainMarkedRationalSecondMomentCm
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedEarlyOctaveCalibratedCm
-import all MainMarkedOctaveFieldCm
-import all MainMarkedEarlyOctaveMomentsCm
-import all MainMarkedOctaveExcessCm
-import all MainMarkedOctaveLoadCm
-import all MainMarkedRationalSecondMomentCm
 import all Wave3GMainRetimedScalarTape
 
 @[expose] public section

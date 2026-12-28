@@ -2,7 +2,6 @@
 module
 
 public import Wave3GBulkBudget
-import all Wave3GBulkBudget
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import TenScreenDescendantCheckCm
-import all TenScreenDescendantCheckCm
 
 public section
 
@@ -26,7 +25,7 @@ set_option maxHeartbeats 2100000
 
 variable {N : ℕ}
 
-def number (reader : T) : T :=
+@[expose] def number (reader : T) : T :=
   .pair ((T.app (.literal reader) T.arg).fst) .nil
 
 theorem read_number {k C : ℕ} {reader : T} (a : Entry.Setting k N) (get : Call reader a.key a.data C) :

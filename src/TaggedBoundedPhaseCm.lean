@@ -2,7 +2,6 @@ module
 
 public import TaggedCensoredDrawCm
 public import BitTapeFairPrefix
-import all TaggedCensoredDrawCm
 import all BitTapeFairPrefix
 
 @[expose] public section

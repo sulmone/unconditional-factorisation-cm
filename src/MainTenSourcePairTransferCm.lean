@@ -4,9 +4,6 @@ module
 public import Wave3GMainRetimedUnmarkedPair
 public import Wave3GMainRetimedNearPair
 public import Wave3GMainRetimedFarPair
-import all Wave3GMainRetimedUnmarkedPair
-import all Wave3GMainRetimedNearPair
-import all Wave3GMainRetimedFarPair
 import all Wave3GTerminalLaw
 
 @[expose] public section

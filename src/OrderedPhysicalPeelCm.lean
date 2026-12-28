@@ -31,7 +31,7 @@ def ruleTree {Atom : Type} (encode : Atom → T) (rule : Rule Atom) :=
 def frames {Atom : Type} (encode : Atom → T) (steps : List (Rule Atom)) :=
   batch (ruleTree encode) steps
 
-def peeled {Atom : Type} (row : Row Atom) (steps : List (Rule Atom)) : Row Atom :=
+@[expose] def peeled {Atom : Type} (row : Row Atom) (steps : List (Rule Atom)) : Row Atom :=
   ⟨row.row, row.ordinal, peel steps row.entries⟩
 
 private theorem peeled_cons {Atom : Type} (row : Row Atom) (r : Rule Atom) (rs : List (Rule Atom)) :
@@ -47,7 +47,7 @@ private def body : T :=
 
 def program : T := .pair body .nil
 
-def fee {Atom : Type} (r : Rule Atom) (row : Row Atom) :=
+@[expose] def fee {Atom : Type} (r : Rule Atom) (row : Row Atom) :=
   substitutionFee r.1 r.2 row.entries+21
 
 theorem step_call {Atom : Type} (encode : Atom → T) (r : Rule Atom) (row : Row Atom) :

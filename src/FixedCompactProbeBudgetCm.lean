@@ -3,8 +3,6 @@ module
 
 public import Wave3GCompactProbeClock
 public import ScheduledThresholdCm
-import all Wave3GCompactProbeClock
-import all ScheduledThresholdCm
 
 @[expose] public section
 

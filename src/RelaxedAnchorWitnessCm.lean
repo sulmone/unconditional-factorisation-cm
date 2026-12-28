@@ -1,7 +1,6 @@
 module
 
 public import RelaxedDescentCm
-import all RelaxedDescentCm
 
 @[expose] public section
 

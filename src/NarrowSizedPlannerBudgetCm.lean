@@ -4,8 +4,6 @@ module
 public import NarrowSizedFieldPlanCm
 public import NarrowAggregateFieldWidthCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowSizedFieldPlanCm
-import all NarrowAggregateFieldWidthCm
 import all CompactIndexedSourceScanCm
 
 @[expose] public section

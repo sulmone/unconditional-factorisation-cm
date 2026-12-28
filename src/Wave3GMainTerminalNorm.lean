@@ -3,8 +3,6 @@ module
 
 public import Wave3GTerminalNorm
 public import Wave3GMainTerminalTape
-import all Wave3GTerminalNorm
-import all Wave3GMainTerminalTape
 import all LateAuxiliaryPoolSupport
 
 @[expose] public section

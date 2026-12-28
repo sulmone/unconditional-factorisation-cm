@@ -4,8 +4,8 @@ module
 public import PrivateMixedSparsePortCm
 public import ReachedSignedFieldLoadCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedSparsePortCm
 import all ReachedSignedFieldLoadCm
+import all PrivateMixedSparsePortCm
 
 public section
 
@@ -74,11 +74,11 @@ private def link : Link Loader Port where
     · cases h
     · cases h; rfl
 
-def bank (prod : Store Producer Cell) (sparse : Store Sparse Cell) (loader : Store Loader Cell) :
+@[expose] def bank (prod : Store Producer Cell) (sparse : Store Sparse Cell) (loader : Store Loader Cell) :
     Store Port Cell := Sum.elim (PrivateMixedSparsePortCm.state prod sparse [] [.bit true]) loader
 
 def block := link.subcall ReachedSignedFieldLoadCm.block
-def packetPort : Port := .inr ReachedSignedFieldLoadCm.packetAt
+@[expose] def packetPort : Port := .inr ReachedSignedFieldLoadCm.packetAt
 def archivePort : Port := .inl recovery
 
 private theorem wired (prod : Store Producer Cell) (sparse : Store Sparse Cell) (loader : Store Loader Cell)

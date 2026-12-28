@@ -4,8 +4,7 @@ module
 public import MainFactorPickCm
 public import CappedPrivateDescendantBatchCm
 public import Batteries.Tactic.OpenPrivate
-import all MainFactorPickCm
-import all CappedPrivateDescendantBatchCm
+public import ScheduledPrivateDivisorReturnCm
 import all ScheduledPrivateDivisorReturnCm
 
 public section
@@ -30,7 +29,7 @@ abbrev Port := ScheduledPrivateDivisorReturnCm.Port ⊕ (Base ⊕ Bool)
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def bank (compact : Store Compact.Stack Cell) (base : Store Base Cell)
+@[expose] def bank (compact : Store Compact.Stack Cell) (base : Store Base Cell)
     (q : Store Walk.Port Cell) (extra : List Cell) : Store Port Cell
   | .inl (.inl p) => compact p
   | .inl (.inr .x) => q .ctx
@@ -83,7 +82,7 @@ private def found (v : View Port Cell) := v answer == some (.bit false)
 def inspectLedger := (copy.seq orient).seq inspect
 def block := inspectLedger.seq (Rational.Branch.choose found publish idle)
 
-def scanFee {N : ℕ} (lo hi M : ℕ) (rs : List (Record N)) :=
+@[expose] def scanFee {N : ℕ} (lo hi M : ℕ) (rs : List (Record N)) :=
   let n := (batch (mainFrame lo hi) rs).length
   (3*n+4+1+(n+1))+1+Walk.price MainFactorPickCm.program M rs.length
 

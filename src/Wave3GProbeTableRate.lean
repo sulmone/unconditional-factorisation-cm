@@ -3,8 +3,6 @@ module
 
 public import SharedProbeTablesCm
 public import Wave3GProbeVisitRate
-import all SharedProbeTablesCm
-import all Wave3GProbeVisitRate
 
 @[expose] public section
 

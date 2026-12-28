@@ -3,7 +3,6 @@ module
 
 public import Wave3GAncestorMass
 public import AuxiliaryActualRootLaw
-import all Wave3GAncestorMass
 import all AuxiliaryActualRootLaw
 
 @[expose] public section

@@ -7,11 +7,11 @@ public import PrivateRowChronologyCm
 public import ExpandedRadixRecoveryCm
 public import BitXCodeFinsetRange
 public import Batteries.Tactic.OpenPrivate
-import all NarrowIndexedSourcePlanCm
 import all CompactIndexedSourceScanCm
 import all PrivateRowChronologyCm
-import all ExpandedRadixRecoveryCm
 import all BitXCodeFinsetRange
+import all NarrowIndexedArchivePlanCm
+import all NarrowIndexedSourcePlanCm
 
 public section
 
@@ -35,11 +35,11 @@ abbrev Tape := Port ⊕ Bool
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def bank (scan : Store Port Cell) (reversed output : List Cell) : Store Tape Cell :=
+@[expose] def bank (scan : Store Port Cell) (reversed output : List Cell) : Store Tape Cell :=
   Sum.elim scan (fun b=>if b then output else reversed)
 
-def resultAt : Tape := .inr true
-def pendingAt : Tape := .inl (.inr .pending)
+@[expose] def resultAt : Tape := .inr true
+@[expose] def pendingAt : Tape := .inl (.inr .pending)
 private def liveAt : Tape := .inl more
 private def rawAt : Tape := .inl (.inl (.inr .x))
 private def flagAt : Tape := .inl (.inl (.inr .second))
@@ -69,26 +69,26 @@ structure Outcome where
   ready : Bool
   work : ℕ
 
-def frame (r : Outcome) : List Cell := if r.ready then r.raw++[Cell.last] else []
-def stream (rs : List Outcome) := rs.flatMap frame
-def ordinals (rs : List Outcome) := rs.map Outcome.index
+@[expose] def frame (r : Outcome) : List Cell := if r.ready then r.raw++[Cell.last] else []
+@[expose] def stream (rs : List Outcome) := rs.flatMap frame
+@[expose] def ordinals (rs : List Outcome) := rs.map Outcome.index
 
-def start (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (is : List ℕ) : Store Tape Cell :=
+@[expose] def start (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (is : List ℕ) : Store Tape Cell :=
   bank (CompactIndexedSourceScanCm.input s w is) [] []
 
-def done (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (rs : List Outcome) : Store Tape Cell :=
+@[expose] def done (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (rs : List Outcome) : Store Tape Cell :=
   bank (CompactIndexedSourceScanCm.input s w []) [] (stream rs)
 
 def plan (s : Store FreshSetupEntryCm.Tape Cell) (w : Window) (r : Outcome) : Prop :=
   NarrowIndexedSourcePlanCm.block.Exec (CompactIndexedSourceScanCm.start s r.index w)
     (CompactSourcePlanCm.bank s r.raw [] [] (Compact.bin r.ready.toNat)) r.work
 
-def saveFee (r : Outcome) := if r.ready then r.raw.length+3 else r.raw.length+4
+@[expose] def saveFee (r : Outcome) := if r.ready then r.raw.length+3 else r.raw.length+4
 
-def stepFee (w : Window) (r : Outcome) :=
+@[expose] def stepFee (w : Window) (r : Outcome) :=
   loadFee r.index w+1+r.work+1+saveFee r+1+((Compact.bin r.ready.toNat).length+2)+1+1
 
-def price (w : Window) (rs : List Outcome) :=
+@[expose] def price (w : Window) (rs : List Outcome) :=
   (rs.map (fun r=>stepFee w r+2)).sum+1+1+((stream rs).length+1)
 
 private theorem notMounted {I : Type} (l : Link I Tape) (p : Tape) (off : l.fromSlot p=none)
@@ -235,7 +235,7 @@ open NativeMixedLedger (FieldSlot slotID)
 open NativeInitializedField (Proposal)
 open BitYProbeCount (access)
 
-def fieldSlot {m : ℕ} (i : Fin (m+1)) : FieldSlot m :=
+@[expose] def fieldSlot {m : ℕ} (i : Fin (m+1)) : FieldSlot m :=
   if zero : i.val=0 then none else some ⟨i.val-1,by have := i.isLt; omega⟩
 
 theorem slot_exact {m : ℕ} (i : Fin (m+1)) : slotID (fieldSlot i)=i.val := by

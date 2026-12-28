@@ -3,7 +3,8 @@ module
 
 public import SignedFieldWordStreamRoundCm
 public import Batteries.Tactic.OpenPrivate
-import all SignedFieldWordStreamRoundCm
+import all SignedFieldWordStreamBaseCm
+import all FieldConfigReplayCm
 
 @[expose] public section
 

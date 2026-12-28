@@ -3,7 +3,6 @@ module
 
 public import ResidentRecipeQueueCm
 public import BitTapeModMount
-import all ResidentRecipeQueueCm
 import all BitTapeModMount
 
 public section

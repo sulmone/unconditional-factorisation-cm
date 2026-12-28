@@ -2,7 +2,6 @@ module
 
 public import RelaxedAnchorWitnessCm
 public import AuxiliaryReturnedIdealParity
-import all RelaxedAnchorWitnessCm
 import all AuxiliaryReturnedIdealParity
 
 @[expose] public section

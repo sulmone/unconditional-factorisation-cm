@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedOctaveLoadCm
-import all MainMarkedOctaveLoadCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 public import MainResidentFloorWorkCm
 public import RetimedMainFloorSharpRateCm
 public import Batteries.Tactic.OpenPrivate
-import all MainResidentFloorWorkCm
-import all RetimedMainFloorSharpRateCm
 
 @[expose] public section
 

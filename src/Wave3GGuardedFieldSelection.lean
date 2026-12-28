@@ -2,7 +2,6 @@
 module
 
 public import Wave3GGuardedRetention
-import all Wave3GGuardedRetention
 
 @[expose] public section
 

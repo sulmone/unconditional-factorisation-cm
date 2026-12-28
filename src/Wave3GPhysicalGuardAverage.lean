@@ -4,8 +4,6 @@ module
 public import Wave3GSourceGuardTape
 public import Wave3GPhysicalSourceObs
 public import PhysicalUnmarkedLaw
-import all Wave3GSourceGuardTape
-import all Wave3GPhysicalSourceObs
 import all PhysicalUnmarkedLaw
 
 @[expose] public section

@@ -3,7 +3,6 @@ module
 
 public import RetimedWideOctaveAxisCm
 public import LateAuxiliaryRates
-import all RetimedWideOctaveAxisCm
 import all LateAuxiliaryRates
 
 @[expose] public section

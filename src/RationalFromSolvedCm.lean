@@ -4,6 +4,7 @@ module
 public import ReachedRationalPortCm
 public import Batteries.Tactic.OpenPrivate
 import all ReachedRationalPortCm
+public import SolverSignedJoinCm
 import all SolverSignedJoinCm
 
 public section

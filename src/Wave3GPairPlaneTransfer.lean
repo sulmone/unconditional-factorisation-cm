@@ -3,8 +3,6 @@ module
 
 public import Wave3GPairProgression
 public import Wave3GOrientedGrid
-import all Wave3GPairProgression
-import all Wave3GOrientedGrid
 import all Wave3GAncestorPairDensity
 
 @[expose] public section

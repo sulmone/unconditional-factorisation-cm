@@ -3,6 +3,7 @@ module
 
 public import Wave3GCompactProbeMount
 import all Wave3GCompactProbeMount
+import all FreshProbeTapeCm
 
 @[expose] public section
 

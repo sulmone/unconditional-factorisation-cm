@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenCentered
 public import MainPrivatePrefixCount
-import all Wave3GPrivateTenCentered
 import all MainPrivatePrefixCount
 
 @[expose] public section

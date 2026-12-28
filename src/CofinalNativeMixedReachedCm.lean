@@ -4,9 +4,6 @@ module
 public import CofinalMixedCoreLiveCm
 public import CofinalWideFirstMixedCm
 public import CofinalWinningMixedDriverCm
-import all CofinalMixedCoreLiveCm
-import all CofinalWideFirstMixedCm
-import all CofinalWinningMixedDriverCm
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ module
 public import WideDirectContextWireCm
 public import PairedPrivateOrdinalMountCm
 public import MixedProbeBooksCm
-import all WideDirectContextWireCm
-import all PairedPrivateOrdinalMountCm
-import all MixedProbeBooksCm
 
 public section
 
@@ -23,17 +20,17 @@ open TreeIO (state width)
 set_option maxRecDepth 26500
 set_option maxHeartbeats 3900000
 
-def wideSlot (m : ℕ) : FieldSlot (m+2) := some ⟨0,by omega⟩
+@[expose] def wideSlot (m : ℕ) : FieldSlot (m+2) := some ⟨0,by omega⟩
 
 theorem canonical (m : ℕ) : slotID (wideSlot m)=1 := by rfl
 
 theorem book_slot {m : ℕ} (main wide first : T) (tail : Fin m→T) :
     MixedProbeBooksCm.order main wide first tail (wideSlot m)=wide := by rfl
 
-def input (N lo hi : ℕ) (ctx : T) (privateCount narrowTop : ℕ) :=
+@[expose] def input (N lo hi : ℕ) (ctx : T) (privateCount narrowTop : ℕ) :=
   T.pair (CappedPrivateDescendantWalkCm.context N lo hi ctx privateCount) (num narrowTop)
 
-def stamps (privateCount narrowTop : ℕ) : T := .pair (num 1) (num (origin privateCount narrowTop))
+@[expose] def stamps (privateCount narrowTop : ℕ) : T := .pair (num 1) (num (origin privateCount narrowTop))
 
 private def body : T :=
   let count := T.arg.fst.snd.fst.fst
@@ -44,7 +41,7 @@ private def body : T :=
 
 def program := T.pair body .nil
 def block := TreeIO.body program
-def fee (privateCount narrowTop : ℕ) := 20*privateCount.size+180*narrowTop.size+250
+@[expose] def fee (privateCount narrowTop : ℕ) := 20*privateCount.size+180*narrowTop.size+250
 
 theorem counted (N lo hi : ℕ) (ctx : T) (privateCount narrowTop : ℕ) :
     Call program (input N lo hi ctx privateCount narrowTop)

@@ -6,11 +6,6 @@ public import Wave3GSetupLossCm
 public import Wave3GConcretePhaseChronologyCm
 public import CofinalWideFirstErasureRelativeCm
 public import CofinalWideFirstErasureCm
-import all Wave3GConcreteReaderFubiniCm
-import all Wave3GSetupLossCm
-import all Wave3GConcretePhaseChronologyCm
-import all CofinalWideFirstErasureRelativeCm
-import all CofinalWideFirstErasureCm
 
 @[expose] public section
 

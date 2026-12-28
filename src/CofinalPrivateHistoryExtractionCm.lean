@@ -6,8 +6,6 @@ public import CofinalPrivateHistoryPlanCm
 public import PrivatePlanInputCm
 public import Batteries.Tactic.OpenPrivate
 import all NumericPrivateExtractionCm
-import all CofinalPrivateHistoryPlanCm
-import all PrivatePlanInputCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRoutedPoint
 public import MainTenRootSmoothPriceCm
-import all Wave3GMainRoutedPoint
-import all MainTenRootSmoothPriceCm
 
 @[expose] public section
 

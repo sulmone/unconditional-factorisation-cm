@@ -4,8 +4,6 @@ module
 public import WideEnumeratedReachedPrefixCm
 public import WideDirectFixedClockCm
 public import Batteries.Tactic.OpenPrivate
-import all WideEnumeratedReachedPrefixCm
-import all WideDirectFixedClockCm
 import all WideEnumeratedContextCodecCm
 
 @[expose] public section

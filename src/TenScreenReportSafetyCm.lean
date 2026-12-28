@@ -6,8 +6,6 @@ public import ConfigurablePrivateScreenReaderCm
 public import FastEllipticTargetTree
 public import RoughFieldProbeComposition
 public import Batteries.Tactic.OpenPrivate
-import all TenScreenNumericSupplyCm
-import all ConfigurablePrivateScreenReaderCm
 import all FastEllipticTargetTree
 import all RoughFieldProbeComposition
 import all BitSeedSelection

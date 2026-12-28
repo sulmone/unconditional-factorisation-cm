@@ -26,8 +26,6 @@ module
 public import Wave3GMainRetimedFarPair
 public import Wave3GMainRetimedAxisBounds
 public import OriginalMainProxyCap
-import all Wave3GMainRetimedFarPair
-import all Wave3GMainRetimedAxisBounds
 import all OriginalMainProxyCap
 import all OriginalMainPhysicalVolume
 

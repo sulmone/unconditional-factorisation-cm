@@ -2,7 +2,6 @@
 module
 
 public import CofinalCRTPeeledAtomSupportCm
-import all CofinalCRTPeeledAtomSupportCm
 import all ReachedSignedEndpointCm
 
 @[expose] public section

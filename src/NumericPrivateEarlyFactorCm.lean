@@ -4,9 +4,9 @@ module
 public import OriginalScheduledPrivateCm
 public import PrivateEarlyDispatchCm
 public import Batteries.Tactic.OpenPrivate
-import all OriginalScheduledPrivateCm
-import all PrivateEarlyDispatchCm
 import all NumericPrivateEntryCm
+import all PlannedPrivateEntryCm
+import all ScheduledPrivateFactorCm
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenPaidTransfer
 public import LateAuxiliaryPoolBudget
-import all Wave3GPrivateTenPaidTransfer
 import all LateAuxiliaryPoolBudget
 
 @[expose] public section

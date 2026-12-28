@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenRows32
-import all Wave3GPrivateTenRows32
 import all Wave3GPrivateTenBalanced
 import all Wave3GPrivateTenMask
 import all MainPrivateScreenRepresented

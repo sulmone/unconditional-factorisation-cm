@@ -2,7 +2,6 @@
 module
 
 public import TenScreenArrayRateCm
-import all TenScreenArrayRateCm
 
 @[expose] public section
 

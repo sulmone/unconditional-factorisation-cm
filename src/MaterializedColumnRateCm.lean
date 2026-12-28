@@ -1,7 +1,6 @@
 module
 
 public import BatchPriceBudgetCm
-import all BatchPriceBudgetCm
 
 @[expose] public section
 

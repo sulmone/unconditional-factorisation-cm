@@ -5,9 +5,6 @@ public import CofinalRetimedFieldLawCm
 public import CofinalIdealWinningFloorCm
 public import FreshAuxPaidSlotCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalRetimedFieldLawCm
-import all CofinalIdealWinningFloorCm
-import all FreshAuxPaidSlotCm
 import all Wave3GAuxSourcePopulation
 
 @[expose] public section

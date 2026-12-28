@@ -4,8 +4,6 @@ module
 public import PrivateMixedDriverTailCm
 public import SelectedPeeledRecoveryCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedDriverTailCm
-import all SelectedPeeledRecoveryCm
 import all ReachedSignedEndpointCm
 
 @[expose] public section

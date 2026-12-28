@@ -4,7 +4,6 @@ module
 public import FreshProbeTapeCm
 public import Wave3GProbeVisitRate
 import all FreshProbeTapeCm
-import all Wave3GProbeVisitRate
 
 @[expose] public section
 

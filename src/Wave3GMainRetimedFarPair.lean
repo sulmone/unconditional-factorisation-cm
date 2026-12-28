@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRetimedIdealPair
 public import Wave3GMainRetimedSignedPair
-import all Wave3GMainRetimedIdealPair
-import all Wave3GMainRetimedSignedPair
 
 @[expose] public section
 

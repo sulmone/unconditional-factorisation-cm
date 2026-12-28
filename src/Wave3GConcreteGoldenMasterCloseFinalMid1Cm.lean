@@ -4,19 +4,24 @@ module
 public import Wave3GConcreteGoldenMasterCloseFinalBaseCm
 public import ExpandedSignedFieldClockCm
 public import Wave3GCRTFieldTotalClock
-import all Wave3GConcreteGoldenMasterCloseFinalBaseCm
-import all ExpandedSignedFieldClockCm
-import all Wave3GCRTFieldTotalClock
+public import CorrectedArchiveFrameCm
 import all CorrectedArchiveFrameCm
+public import CofinalWidePortsMountCm
 import all CofinalWidePortsMountCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import InstalledSetupCopyCm
 import all InstalledSetupCopyCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalHistoryJobsMountCm
 import all CofinalHistoryJobsMountCm
-import all CofinalNativePrivateLandingCm
+public import CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenDriverWorkCm
+import all Wave3GConcreteGoldenExecInstCm_draft
+import all Wave3GConcreteGoldenMasterCloseStage4WorkCm
 
 public section
 
@@ -402,7 +407,7 @@ theorem wide_box_of_top_hit {N W : ℕ} {c : RelaxedDispatchCm.Mount N}
       le_rfl (fun _ mem => mem) (.source p) rootPrime _ _ w hTop
   · simp [live, SmallFactorStreamedTrials.ret] at hTop
 
-def DenomInLive (live : Finset ℕ) : SignedPeelingSubstitutionCm.Key StampedAtom → Prop
+@[expose] def DenomInLive (live : Finset ℕ) : SignedPeelingSubstitutionCm.Key StampedAtom → Prop
   | .inl (.denominator i) => i ∈ live
   | _ => True
 
@@ -986,7 +991,7 @@ theorem stage4_quota_on_witness_eventual
 
 /-! ### Section 6b. Explicit `CofinalWidePortsMountCm` Work & `reportLen`-Linear Rate Wrappers -/
 
-def widePortsWork (m : Store Tape Cell) (N lo hi count : ℕ) (key : T) : ℕ :=
+@[expose] def widePortsWork (m : Store Tape Cell) (N lo hi count : ℕ) (key : T) : ℕ :=
   let vg := m (CofinalWidePortsMountCm.sourceAt WideDirectContextWireCm.geometryAt)
   let vr := m (CofinalWidePortsMountCm.sourceAt WideDirectContextWireCm.rowsAt)
   let vs := m CofinalWidePortsMountCm.savedAt
@@ -1095,7 +1100,7 @@ theorem widePortsWork_rate0 {X : ℕ → Type}
     hVg hVr hVs hLo hHi hCnt hKey
 
 /-- Explicit closed-form `wPrepCap` for `fibre_stage2_mPrep_exec_bounded` across all fibre histories `hT`. -/
-def fibreWPrepCap
+@[expose] def fibreWPrepCap
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {column privateRates : Parameters} {margin : ℚ} {k wFirst wGrouped wPrelude wFeed : ℕ}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)]

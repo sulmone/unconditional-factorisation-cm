@@ -3,8 +3,6 @@ module
 
 public import NarrowAlgebraicReaderReachedCm
 public import NarrowPaidGroupCensusCm
-import all NarrowAlgebraicReaderReachedCm
-import all NarrowPaidGroupCensusCm
 
 @[expose] public section
 

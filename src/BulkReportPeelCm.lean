@@ -2,7 +2,6 @@
 module
 
 public import NarrowBulkCensusCoverageCm
-import all NarrowBulkCensusCoverageCm
 
 public section
 
@@ -19,13 +18,13 @@ open scoped Classical
 set_option maxRecDepth 28000
 set_option maxHeartbeats 5100000
 
-def remove (p : ℕ) : SmallPart.Factors → SmallPart.Factors
+@[expose] def remove (p : ℕ) : SmallPart.Factors → SmallPart.Factors
   | [] => []
   | (q,e)::rest =>
     if p=q then if e=1 then rest else (q,e-1)::rest
     else (q,e)::remove p rest
 
-def report (p : ℕ) (whole : Report) : Report := ⟨remove p whole.factors,none⟩
+@[expose] def report (p : ℕ) (whole : Report) : Report := ⟨remove p whole.factors,none⟩
 
 private theorem value {p : ℕ} (xs : SmallPart.Factors)
     (positive : ∀ x∈xs, 0<x.2) (present : ∃ e, (p,e)∈xs) :
@@ -120,7 +119,7 @@ private def body : T :=
 
 def program : T := T.pair body .nil
 
-def fee (p : ℕ) : SmallPart.Factors → ℕ
+@[expose] def fee (p : ℕ) : SmallPart.Factors → ℕ
   | [] => 8
   | (q,e)::rest => fee p rest+300*(p.size+q.size+e.size+1)
 

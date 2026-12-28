@@ -2,7 +2,6 @@
 module
 
 public import MainMarkedAddressBudgetCm
-import all MainMarkedAddressBudgetCm
 
 @[expose] public section
 

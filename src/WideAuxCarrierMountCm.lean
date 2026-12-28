@@ -3,8 +3,6 @@ module
 public import RetimedWideCarrierCm
 public import WideAuxHandoffCm
 public import Batteries.Tactic.OpenPrivate
-import all RetimedWideCarrierCm
-import all WideAuxHandoffCm
 import all BitAuxiliaryNumberSchedule
 
 @[expose] public section

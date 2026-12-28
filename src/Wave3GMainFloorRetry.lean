@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainFloorResidentMass
 public import Wave3GMainResidentRank
-import all Wave3GMainFloorResidentMass
-import all Wave3GMainResidentRank
 
 @[expose] public section
 

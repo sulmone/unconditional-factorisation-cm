@@ -3,7 +3,6 @@ module
 public import BitTapeBlock
 public import InterleavedPivotDAG
 import all BitTapeBlock
-import all InterleavedPivotDAG
 
 @[expose] public section
 

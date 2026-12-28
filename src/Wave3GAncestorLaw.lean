@@ -4,7 +4,6 @@ module
 public import Link23BezoutGaussianGlue
 public import FifthSourceIdealPair
 public import OriginalSignedRootTape
-import all Link23BezoutGaussianGlue
 import all FifthSourceIdealPair
 import all OriginalSignedRootTape
 

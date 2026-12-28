@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainFloorScreen
 public import ReachedFloorCounterDraft
-import all Wave3GMainFloorScreen
 import all ReachedFloorCounterDraft
 
 @[expose] public section

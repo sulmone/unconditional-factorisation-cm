@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainTopRetimedRational
-import all Wave3GMainTopRetimedRational
 
 @[expose] public section
 

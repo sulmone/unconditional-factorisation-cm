@@ -25,7 +25,6 @@ module
 
 public import Wave3GMainFloorProxy
 public import OriginalMainScalarTypical
-import all Wave3GMainFloorProxy
 import all OriginalMainScalarTypical
 
 @[expose] public section

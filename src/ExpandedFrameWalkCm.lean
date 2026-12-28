@@ -4,8 +4,8 @@ module
 public import ExpandedSignedLedgerAppendCm
 public import BitTapePackQueueLap
 public import Batteries.Tactic.OpenPrivate
-import all ExpandedSignedLedgerAppendCm
 import all BitTapePackQueueLap
+public import PrivateRowChronologyCm
 import all PrivateRowChronologyCm
 
 public section
@@ -29,7 +29,7 @@ variable {Work : Type} [Fintype Work]
 
 abbrev Port (Work : Type) := Reg ⊕ Work
 
-def bank (queue : Store Reg Cell) (work : Store Work Cell) : Store (Port Work) Cell :=
+@[expose] def bank (queue : Store Reg Cell) (work : Store Work Cell) : Store (Port Work) Cell :=
   Sum.elim queue work
 
 private def queueLink : Link Reg (Port Work) where
@@ -66,7 +66,7 @@ private def writeLink : Link Bool Reg where
   forward := by intro i j h; cases i <;> cases h <;> rfl
   backward := by intro i j h; cases i <;> cases h <;> rfl
 
-def callState (pair : Store Pair.Port Cell) (work : Store Work Cell) : Store (Pair.Port ⊕ Work) Cell :=
+@[expose] def callState (pair : Store Pair.Port Cell) (work : Store Work Cell) : Store (Pair.Port ⊕ Work) Cell :=
   Sum.elim pair work
 
 private def append := writeLink.subcall (transfer (some .last))
@@ -76,7 +76,7 @@ def lap (P : Block (Pair.Port ⊕ Work)) :=
 
 def block (P : Block (Pair.Port ⊕ Work)) := (lap P).loop (.inl .src)
 
-def fee (ctx msg : T) (r : Record) (paid : ℕ) :=
+@[expose] def fee (ctx msg : T) (r : Record) (paid : ℕ) :=
   (2*width msg+2*width ctx+4) + 1 + paid + 1 + (width (frame r)+1)
 
 theorem one (P : Block (Pair.Port ⊕ Work)) (ctx msg : T) (pending ledger : List Cell)

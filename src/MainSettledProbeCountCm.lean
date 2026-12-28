@@ -2,8 +2,6 @@ module
 
 public import CompactSourcePlanCm
 public import Wave3GCompactProbeMount
-import all CompactSourcePlanCm
-import all Wave3GCompactProbeMount
 
 public section
 
@@ -23,11 +21,11 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2500000
 
-def countBody : T :=
+@[expose] def countBody : T :=
   let rest := T.app .self T.arg.snd.snd
   .branch .arg (.literal (num 0)) (T.app succCode rest)
 
-def countFee : ℕ → ℕ
+@[expose] def countFee : ℕ → ℕ
   | 0 => 6
   | n+1 => countFee n + 15*n.size + 24
 
@@ -54,9 +52,9 @@ theorem count_bound (m : ℕ) : countFee m ≤ (m+1)*(15*m.size+30) := by
     simp only [countFee, Nat.add_mul, Nat.one_mul] at *
     omega
 
-def mainVector (book : T) : T := book.left.left.right.left
+@[expose] def mainVector (book : T) : T := book.left.left.right.left
 
-def countPacket (book : T) (m : ℕ) : T := .pair book (.pair (mainVector book) (num m))
+@[expose] def countPacket (book : T) (m : ℕ) : T := .pair book (.pair (mainVector book) (num m))
 
 private def body : T :=
   let main := T.arg.fst.fst.snd.fst
@@ -69,9 +67,9 @@ def block := TreeIO.body program
 variable {N m : ℕ} {n : FieldSlot m → ℕ}
 variable (P : ∀ i, Proposal N (n i)) (x : LateUniformProbeFamily.Tuple P)
 
-def raw : T := Wave3GCompactProbeMount.encoded P (some x)
+@[expose] def raw : T := Wave3GCompactProbeMount.encoded P (some x)
 
-def count (P : ∀ i, Proposal N (n i)) := NativeProbeIdealField.count (P none)
+@[expose] def count (P : ∀ i, Proposal N (n i)) := NativeProbeIdealField.count (P none)
 
 theorem vector_exact :
     mainVector (raw P x) = vec (fun i => item (x none i)) := by rfl

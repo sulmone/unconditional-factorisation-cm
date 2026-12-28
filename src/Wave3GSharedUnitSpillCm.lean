@@ -21,7 +21,6 @@ import all KalaiDyadicProposal
 import all KalaiRootBound
 import all LateInternalOverhead
 import all PrivateVirtualUniform
-import all CofinalIdealWinningFloorCm
 import all IntegerInputScales
 
 @[expose] public section

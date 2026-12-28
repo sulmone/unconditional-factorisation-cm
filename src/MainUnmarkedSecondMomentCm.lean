@@ -5,9 +5,6 @@ public import MainUnmarkedSecondMomentRationalCm
 public import MainTenSourceWeightCm
 public import MainTenSourceMarkedPairCm
 public import OriginalMainLocalCount
-import all MainUnmarkedSecondMomentRationalCm
-import all MainTenSourceWeightCm
-import all MainTenSourceMarkedPairCm
 import all OriginalMainLocalCount
 
 @[expose] public section

@@ -4,9 +4,9 @@ module
 public import CompactIndexedShellAllLabelsCm
 public import PairedBandShellCm
 public import Batteries.Tactic.OpenPrivate
-import all CompactIndexedShellAllLabelsCm
-import all PairedBandShellCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
+public import CompactIndexedShellScanCm
 import all CompactIndexedShellScanCm
 
 public section

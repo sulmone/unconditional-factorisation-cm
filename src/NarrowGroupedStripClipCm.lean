@@ -2,7 +2,7 @@
 module
 
 public import NarrowGroupedStripTranscriptCm
-import all NarrowGroupedStripTranscriptCm
+import all NarrowCarrierRankWalkCm
 
 @[expose] public section
 

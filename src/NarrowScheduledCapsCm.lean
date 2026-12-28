@@ -4,9 +4,6 @@ module
 public import NarrowRationalCapCm
 public import GroupedAuxCensoredMissCm
 public import NarrowCarrierRankWalkCm
-import all NarrowRationalCapCm
-import all GroupedAuxCensoredMissCm
-import all NarrowCarrierRankWalkCm
 
 @[expose] public section
 

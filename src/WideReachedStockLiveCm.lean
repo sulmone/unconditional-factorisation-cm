@@ -4,7 +4,6 @@ module
 public import WideReachedErasureKeysCm
 public import WideAuxCarrierMountCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedErasureKeysCm
 import all WideAuxCarrierMountCm
 
 @[expose] public section

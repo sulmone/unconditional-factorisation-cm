@@ -4,6 +4,7 @@ module
 public import CorrectedLedgerNextBandCm
 public import Batteries.Tactic.OpenPrivate
 import all CorrectedLedgerNextBandCm
+public import ArchiveDrivenBandCm
 import all ArchiveDrivenBandCm
 
 public section
@@ -32,7 +33,7 @@ private def route := archiveLink.subcall CorrectedPublicLowerDemandCm.block
 
 def block := (copy.seq flush).seq (nextLink.subcall (route.seq BandDemandTargetMountCm.prepare))
 
-def fee (band : Window) (lower upper limit : ℕ) (rows : List Public) :=
+@[expose] def fee (band : Window) (lower upper limit : ℕ) (rows : List Public) :=
   let size := (CorrectedArchiveLedgerAppendCm.stream rows).length
   let rs := CorrectedPublicLowerDemandCm.requests lower upper rows
   (3 * size + 4 + 1 + (size + 1)) + 1 +

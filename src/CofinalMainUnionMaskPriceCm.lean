@@ -3,8 +3,6 @@ module
 
 public import CofinalTenBandErasureSumCm
 public import ReachedTenArrayCleanCm
-import all CofinalTenBandErasureSumCm
-import all ReachedTenArrayCleanCm
 
 @[expose] public section
 

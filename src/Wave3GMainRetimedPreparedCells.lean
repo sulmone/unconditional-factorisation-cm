@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedPairCells
-import all Wave3GMainRetimedPairCells
 import all OriginalMainPhysicalVolume
 
 @[expose] public section

@@ -3,8 +3,6 @@ module
 
 public import WideReachedMainExportCm
 public import MainFactorPickCm
-import all WideReachedMainExportCm
-import all MainFactorPickCm
 
 public section
 
@@ -23,12 +21,12 @@ open WideReachedQueueBookCm (foundFactor)
 set_option maxRecDepth 24500
 set_option maxHeartbeats 5100000
 
-def pick {N : ℕ} (x : Item N) : Option (Proper N) :=
+@[expose] def pick {N : ℕ} (x : Item N) : Option (Proper N) :=
   match x.reply with
   | .factor d h => some ⟨d,h⟩
   | _ => none
 
-def first {N : ℕ} (xs : List (Item N)) := xs.findSome? pick
+@[expose] def first {N : ℕ} (xs : List (Item N)) := xs.findSome? pick
 
 private def outcome := T.arg.fst.fst.snd
 private def tag := outcome.fst
@@ -82,7 +80,7 @@ private theorem step {N : ℕ} (x : Item N) (old : Option (Proper N)) :
     have next := b.right.yes (a:=fresh) b.right
     exact ((Within.literal.mk next).mk Within.literal).mono (by decide)
 
-def Fits {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
+@[expose] def Fits {N : ℕ} (xs : List (Item N)) (B : ℕ) :=
   45≤B ∧ ∀ x∈xs,width x.raw≤B ∧ width (saved (pick x))≤B
 
 private theorem rounds {N : ℕ} (xs : List (Item N)) (old : Option (Proper N)) (B : ℕ)

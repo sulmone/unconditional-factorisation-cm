@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenBoxes
 public import MainPrivateSharedDraw
-import all Wave3GPrivateTenBoxes
 import all MainPrivateSharedDraw
 
 @[expose] public section

@@ -2,7 +2,6 @@
 module
 
 public import WideSignedFormatterWidthCm
-import all WideSignedFormatterWidthCm
 
 @[expose] public section
 

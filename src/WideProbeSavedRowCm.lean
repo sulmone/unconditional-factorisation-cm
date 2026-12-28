@@ -4,7 +4,6 @@ module
 public import WideProbeArchiveRetainedCm
 public import FreshAuxProbeMountCm
 public import Batteries.Tactic.OpenPrivate
-import all WideProbeArchiveRetainedCm
 import all FreshAuxProbeMountCm
 import all FreshSetupPhaseCm
 

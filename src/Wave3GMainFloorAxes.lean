@@ -5,9 +5,6 @@ public import Wave3GMainFloorEndpoint
 public import Wave3GMainRetimedStop
 public import Wave3GMainRetimedSite
 public import AuxiliaryUniformDensity
-import all Wave3GMainFloorEndpoint
-import all Wave3GMainRetimedStop
-import all Wave3GMainRetimedSite
 import all AuxiliaryUniformDensity
 
 @[expose] public section

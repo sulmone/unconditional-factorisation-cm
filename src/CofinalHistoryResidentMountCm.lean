@@ -5,11 +5,12 @@ public import CofinalHistoryJobsMountCm
 public import RuntimeSetupPortsCm
 public import InstalledSetupCopyCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalHistoryJobsMountCm
 import all RuntimeSetupPortsCm
-import all InstalledSetupCopyCm
+public import CofinalGroupedAuxCm
 import all CofinalGroupedAuxCm
+public import GroupedAuxAfterMainCm
 import all GroupedAuxAfterMainCm
+public import CofinalDriverLayoutCm
 import all CofinalDriverLayoutCm
 
 public section
@@ -34,7 +35,7 @@ set_option synthInstance.maxSize 166000
 
 abbrev Setup := FreshSetupEntryCm.Tape
 
-def source (i : Setup) : Tape := CofinalDriverLayoutCm.mainPort
+@[expose] def source (i : Setup) : Tape := CofinalDriverLayoutCm.mainPort
   (CofinalMainSignedSchedulerCm.preludePort (.inl (GroupedAuxAfterMainCm.entryPort
     (CofinalGroupedAuxCm.openPort (.inl i)))))
 
@@ -91,7 +92,7 @@ private def link (prior : Bool) := injection (port prior) (by
 
 private def dest (prior : Bool) := injection (target prior) (target_inj prior)
 
-def view (m : Store Tape Cell) : Store Setup Cell := fun i=>m (source i)
+@[expose] def view (m : Store Tape Cell) : Store Setup Cell := fun i=>m (source i)
 def installed (m : Store Tape Cell) (prior : Bool) := overlay (dest prior) m (view m)
 
 def copy (prior : Bool) := (link prior).subcall InstalledSetupCopyCm.block

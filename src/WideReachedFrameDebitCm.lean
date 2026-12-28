@@ -1,7 +1,6 @@
 module
 
 public import WideReachedTrialLawCm
-import all WideReachedTrialLawCm
 
 @[expose] public section
 

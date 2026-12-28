@@ -4,8 +4,6 @@ module
 public import MainMarkedRationalScaleCm
 public import MainMarkedReferenceCm
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedRationalScaleCm
-import all MainMarkedReferenceCm
 import all MainHybridLevelGapCm
 
 @[expose] public section

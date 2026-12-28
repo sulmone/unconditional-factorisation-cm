@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenReachedArray
-import all Wave3GPrivateTenReachedArray
 import all Wave3GPrivateTenMask
 import all Wave3GPrivateTenCovered
 

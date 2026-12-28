@@ -4,8 +4,6 @@ module
 public import MainMarkedEarlyOctaveAggregateCm
 public import Batteries.Tactic.OpenPrivate
 public import MainMarkedOctavePricesCm
-import all MainMarkedEarlyOctaveAggregateCm
-import all MainMarkedOctavePricesCm
 import all MainRetimedPlanRateCm
 
 @[expose] public section

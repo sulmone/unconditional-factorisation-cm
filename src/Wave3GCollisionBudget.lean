@@ -3,8 +3,6 @@ module
 
 public import Wave3GAncestorCollisions
 public import CoppersmithUnaryPeeling
-import all Wave3GAncestorCollisions
-import all CoppersmithUnaryPeeling
 
 @[expose] public section
 

@@ -4,8 +4,6 @@ module
 public import CofinalReachedColumnOriginsCm
 public import CofinalSplitRankSurplusCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalReachedColumnOriginsCm
-import all CofinalSplitRankSurplusCm
 import all CofinalLiveRationalFrontierCm
 
 @[expose] public section

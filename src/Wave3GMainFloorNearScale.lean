@@ -25,7 +25,6 @@ module
 
 public import Wave3GMainFloorCalibration
 public import OriginalMainNearScale
-import all Wave3GMainFloorCalibration
 import all OriginalMainNearScale
 
 @[expose] public section

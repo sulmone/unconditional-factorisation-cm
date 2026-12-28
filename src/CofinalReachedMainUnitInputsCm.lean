@@ -3,8 +3,6 @@ module
 
 public import CofinalReachedMainSourceCm
 public import FreshAddressTapeCm
-import all CofinalReachedMainSourceCm
-import all FreshAddressTapeCm
 
 @[expose] public section
 

@@ -7,12 +7,6 @@ public import Wave3GStage3WideNarrowBridgeCm
 public import Wave3GStage5FibreBridgeCm
 public import Wave3GRealizedCRTViewCm
 public import Wave3GActualStoreCm
-import all Wave3GStage1OpeningBridgeCm
-import all Wave3GStage2PostMainBridgeCm
-import all Wave3GStage3WideNarrowBridgeCm
-import all Wave3GStage5FibreBridgeCm
-import all Wave3GRealizedCRTViewCm
-import all Wave3GActualStoreCm
 
 @[expose] public section
 

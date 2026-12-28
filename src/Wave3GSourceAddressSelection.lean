@@ -3,8 +3,6 @@ module
 
 public import Wave3GSourceGuardPrice
 public import Wave3GGuardedFieldSelection
-import all Wave3GSourceGuardPrice
-import all Wave3GGuardedFieldSelection
 
 @[expose] public section
 

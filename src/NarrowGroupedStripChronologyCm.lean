@@ -3,8 +3,6 @@ module
 
 public import NarrowGroupedStripRawArchiveCm
 public import GroupedAuxPoolCm
-import all NarrowGroupedStripRawArchiveCm
-import all GroupedAuxPoolCm
 
 @[expose] public section
 

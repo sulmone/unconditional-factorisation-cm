@@ -3,9 +3,6 @@ module
 public import RetimedMainTagCm
 public import TenScreenNumericSupplyCm
 public import Wave3GPrivateTenDescendants
-import all RetimedMainTagCm
-import all TenScreenNumericSupplyCm
-import all Wave3GPrivateTenDescendants
 
 @[expose] public section
 

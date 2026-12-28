@@ -3,8 +3,6 @@ module
 
 public import NarrowGroupFramesCm
 public import NarrowGroupSliceCm
-import all NarrowGroupFramesCm
-import all NarrowGroupSliceCm
 
 @[expose] public section
 

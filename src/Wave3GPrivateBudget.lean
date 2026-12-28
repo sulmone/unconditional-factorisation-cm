@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateSurplus
-import all Wave3GPrivateSurplus
 import all FastEllipticSchedule
 
 @[expose] public section

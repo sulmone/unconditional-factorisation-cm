@@ -7,7 +7,6 @@ public import AcceptedCountTransfer
 public import Mathlib.Data.Nat.Factorization.Basic
 public import PrimeHarmonic
 public import NativePrimeCharacterBound
-import all Link23BezoutGaussianGlue
 import all AuxiliaryUniformDensity
 import all AcceptedCountTransfer
 import all PrimeHarmonic

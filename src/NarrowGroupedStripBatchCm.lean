@@ -3,8 +3,6 @@ module
 
 public import NarrowGroupedStripAlgebraicTranscriptCm
 public import NarrowGroupedStripGenerateCm
-import all NarrowGroupedStripAlgebraicTranscriptCm
-import all NarrowGroupedStripGenerateCm
 
 @[expose] public section
 

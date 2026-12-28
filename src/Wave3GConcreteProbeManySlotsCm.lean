@@ -14,7 +14,6 @@ public import RetimedMainFloorSharpRateCm
 public import Wave3GExactAuxDegree
 public import InputDegreeScale
 public import ActualFieldDegree
-import all Wave3GClosedAnalyticWitnessesCm
 import all BitOrderedBaseSeed
 import all LateOpenedFieldColumns
 import all ProbeAbsoluteField
@@ -23,8 +22,6 @@ import all NativeProbeTupleBudget
 import all NativeProbeFailureArithmetic
 import all NativeProbeRejectionTable
 import all NativeProbeActualMetadata
-import all RetimedMainFloorSharpRateCm
-import all Wave3GExactAuxDegree
 import all InputDegreeScale
 import all ActualFieldDegree
 

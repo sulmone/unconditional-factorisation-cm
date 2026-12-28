@@ -3,8 +3,6 @@ module
 
 public import NarrowHistoryTwoPassCm
 public import NarrowWideFactorMountCm
-import all NarrowHistoryTwoPassCm
-import all NarrowWideFactorMountCm
 
 @[expose] public section
 

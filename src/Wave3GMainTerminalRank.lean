@@ -4,7 +4,6 @@ module
 public import Wave3GTerminalLaw
 public import Wave3GMainTerminalTape
 import all Wave3GTerminalLaw
-import all Wave3GMainTerminalTape
 
 @[expose] public section
 

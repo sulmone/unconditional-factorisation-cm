@@ -3,7 +3,6 @@ module
 
 public import NumericPrivateDrawCm
 public import ReachedPrintedClassBudget
-import all NumericPrivateDrawCm
 import all ReachedPrintedClassBudget
 
 @[expose] public section

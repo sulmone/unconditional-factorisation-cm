@@ -4,7 +4,6 @@ module
 public import SharedRootDrawCm
 public import BitNumericalRationalSetup
 public import RoughReachedSetupData
-import all SharedRootDrawCm
 import all BitNumericalRationalSetup
 import all RoughReachedSetupData
 

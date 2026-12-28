@@ -2,7 +2,6 @@
 module
 
 public import FreshAuxPaidSlotCm
-import all FreshAuxPaidSlotCm
 
 @[expose] public section
 

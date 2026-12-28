@@ -2,7 +2,6 @@
 module
 
 public import SelectedExpandedFieldCm
-import all SelectedExpandedFieldCm
 
 @[expose] public section
 

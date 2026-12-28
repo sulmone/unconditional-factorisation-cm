@@ -3,8 +3,6 @@ module
 
 public import NarrowReadyGroupedPlanCm
 public import NarrowLiveGroupedPacketReaderCm
-import all NarrowReadyGroupedPlanCm
-import all NarrowLiveGroupedPacketReaderCm
 
 @[expose] public section
 

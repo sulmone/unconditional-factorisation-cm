@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainRetimedMarkRoot
 public import Wave3GTerminalLaw
-import all Wave3GMainRetimedMarkRoot
 import all Wave3GTerminalLaw
 
 @[expose] public section

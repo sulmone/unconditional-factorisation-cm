@@ -3,8 +3,6 @@ module
 
 public import NarrowTargetChoiceCm
 public import BulkMatchedOrdinaryCm
-import all NarrowTargetChoiceCm
-import all BulkMatchedOrdinaryCm
 
 @[expose] public section
 

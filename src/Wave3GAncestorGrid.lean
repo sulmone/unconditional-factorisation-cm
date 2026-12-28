@@ -2,7 +2,6 @@
 module
 
 public import Wave3GAncestorCofactor
-import all Wave3GAncestorCofactor
 
 @[expose] public section
 

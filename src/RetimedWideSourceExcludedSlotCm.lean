@@ -3,7 +3,6 @@ module
 
 public import RetimedWideChildExchangeCm
 public import AuxiliaryChildDebit
-import all RetimedWideChildExchangeCm
 import all AuxiliaryChildDebit
 
 @[expose] public section

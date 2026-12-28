@@ -4,9 +4,6 @@ module
 public import NarrowGroupedStripCm
 public import NarrowGroupedStripRawArchiveCm
 public import NarrowFieldPlanWalkCm
-import all NarrowGroupedStripCm
-import all NarrowGroupedStripRawArchiveCm
-import all NarrowFieldPlanWalkCm
 
 public section
 
@@ -32,13 +29,13 @@ set_option maxRecDepth 34000
 set_option maxHeartbeats 8300000
 set_option synthInstance.maxSize 135000
 
-def job (N n : ℕ) (w : Window) (leaf : Accepted n) (node : T) (B j : ℕ)
+@[expose] def job (N n : ℕ) (w : Window) (leaf : Accepted n) (node : T) (B j : ℕ)
     (call : PricedRow n (BitYProbeCount.access (n+3)+20) leaf node)
     (fits : ∀ i,(leaf.field i).natAbs.size≤B) : Job :=
   ⟨j,CompactSourceArchivePlanCm.field w N n leaf.Q leaf.r node,leaf.field,B,
     BitYProbeCount.access (n+3)+20,call,fits⟩
 
-def reachedRequest (N n : ℕ) (w : Window) (leaf : Accepted n) (node : T) (B j : ℕ)
+@[expose] def reachedRequest (N n : ℕ) (w : Window) (leaf : Accepted n) (node : T) (B j : ℕ)
     (call : PricedRow n (BitYProbeCount.access (n+3)+20) leaf node)
     (fits : ∀ i,(leaf.field i).natAbs.size≤B) (kind : Kind) : NarrowGroupFramesCm.Job N :=
   let x := job N n w leaf node B j call fits
@@ -56,7 +53,7 @@ private theorem index_map {α β : Type} (xs : List α) (m : ℕ) (agree : xs.le
   rw [←List.ofFn_eq_map]
   simpa only [List.ofFn_getElem,Function.comp_def] using (List.map_ofFn (f:=fun i : Fin xs.length=>xs[i.val]) (g:=f)).symm
 
-def Shares {N : ℕ} (kind : Kind) (head other : NarrowGroupFramesCm.Job N) : Prop :=
+@[expose] def Shares {N : ℕ} (kind : Kind) (head other : NarrowGroupFramesCm.Job N) : Prop :=
   head.request.s=other.request.s ∧
     ∀ i,Trial.got head.request i=Trial.got other.request i ∧
       (BandCandidateCm.splitJobs (NarrowGroupedStripCm.bulk kind) head.request (head.request.job i).v).left=

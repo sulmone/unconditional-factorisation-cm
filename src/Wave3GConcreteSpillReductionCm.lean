@@ -4,9 +4,6 @@ module
 public import Wave3GFloorReductionCm
 public import Wave3GConcreteEarlySpillEventualCm
 public import Wave3GConcreteAuxPoolSetupCm
-import all Wave3GFloorReductionCm
-import all Wave3GConcreteEarlySpillEventualCm
-import all Wave3GConcreteAuxPoolSetupCm
 
 @[expose] public section
 

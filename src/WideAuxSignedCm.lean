@@ -4,11 +4,13 @@ public import WideAuxFibreCm
 public import InitialMainSignedValueCm
 public import OrderedPhysicalPeelCm
 public import Batteries.Tactic.OpenPrivate
-import all WideAuxFibreCm
-import all OrderedPhysicalPeelCm
+public import WideAuxSourceCm
 import all WideAuxSourceCm
+public import PhysicalSignedPeelingCm
 import all PhysicalSignedPeelingCm
+public import InitialMainSignedRowCm
 import all InitialMainSignedRowCm
+import all OrderedPhysicalPeelCm
 
 public section
 
@@ -39,17 +41,17 @@ set_option maxHeartbeats 3550000
 
 variable {N k : ℕ}
 
-def headTerms (occurrence i : ℕ) (a : Atom) (rat : SmallPart.Factors) : List SignedEntry :=
+@[expose] def headTerms (occurrence i : ℕ) (a : Atom) (rat : SmallPart.Factors) : List SignedEntry :=
   (.inl .sign,1)::(.inl (.denominator occurrence),1)::
     (factors 1 rat ++ [(Sum.inr (α:=RationalKey) (⟨occurrence,i,a⟩ : StampedAtom), (1:ℤ))])
 
-def terms (occurrence i : ℕ) : Word → List SignedEntry
+@[expose] def terms (occurrence i : ℕ) : Word → List SignedEntry
   | [] => []
   | a::rest => headTerms occurrence i a a.rational.tail ++ words occurrence i 1 rest
 
-def rule (occurrence i p : ℕ) (w : Word) : Rule StampedAtom := (.prime p,terms occurrence i w)
+@[expose] def rule (occurrence i p : ℕ) (w : Word) : Rule StampedAtom := (.prime p,terms occurrence i w)
 
-def output (occurrence i p : ℕ) (o : Outcome N Word) : T :=
+@[expose] def output (occurrence i p : ℕ) (o : Outcome N Word) : T :=
   .pair (WideAuxSourceCm.receipt occurrence i p o)
     (match o with | .row w => .pair (ruleTree atomTree (rule occurrence i p w)) .nil | _ => .nil)
 
@@ -82,7 +84,7 @@ private def signedBody : T :=
 
 def close : T := .pair signedBody .nil
 
-def fee (occurrence p : ℕ) : Outcome N Word → ℕ
+@[expose] def fee (occurrence p : ℕ) : Outcome N Word → ℕ
   | .row [] => 350
   | .row (a::rest) =>
     InitialMainSignedRowCm.wordFee occurrence 1 rest + InitialMainSignedRowCm.primeFee 1 a.rational.tail +

@@ -3,8 +3,6 @@ module
 
 public import Wave3GPhysicalSourceObs
 public import Wave3GTerminalNorm
-import all Wave3GPhysicalSourceObs
-import all Wave3GTerminalNorm
 import all LateAuxiliaryPoolSupport
 
 @[expose] public section

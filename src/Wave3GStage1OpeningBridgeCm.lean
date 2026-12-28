@@ -3,12 +3,19 @@ module
 
 public import Wave3GGoldenOpeningCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GGoldenOpeningCm
-import all PrivateThenSetupCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
 import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
 import all CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 import all CofinalNativePrivateLandingCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+import all CofinalGroupedAuxCm
+import all CofinalMainResidentFeedCm
+import all CofinalMainSignedContextCm
 
 public section
 
@@ -66,14 +73,14 @@ structure OpeningTrace (start : Store Compact.Stack Cell) where
   cont : CofinalWinningDriverCm.canContinue
     (peek (overlay CofinalWinningDriverCm.main (searchStart start) outMain)) = true
 
-def OpeningTrace.outStore {start : Store Compact.Stack Cell} (tr : OpeningTrace start) :
+@[expose] def OpeningTrace.outStore {start : Store Compact.Stack Cell} (tr : OpeningTrace start) :
     Store Tape Cell :=
   overlay CofinalWinningDriverCm.main (searchStart start) tr.outMain
 
-def OpeningTrace.bits {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : List Bool :=
+@[expose] def OpeningTrace.bits {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : List Bool :=
   tr.cPriv ++ tr.cFirst ++ tr.cGrouped ++ tr.cPrelude ++ tr.cMain
 
-def OpeningTrace.work {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : ℕ :=
+@[expose] def OpeningTrace.work {start : Store Compact.Stack Cell} (tr : OpeningTrace start) : ℕ :=
   ((((tr.wPriv + 1 + tr.wFirst) + 1 + tr.wGrouped) + 1 + tr.wPrelude) + 1 + tr.wMain)
 
 theorem OpeningTrace.exec {start : Store Compact.Stack Cell} (tr : OpeningTrace start) :

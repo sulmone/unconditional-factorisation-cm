@@ -3,8 +3,9 @@ module
 
 public import OriginalScheduledPrivateCm
 public import ScheduledNativeClockCm
-import all OriginalScheduledPrivateCm
-import all ScheduledNativeClockCm
+import all PrivateStationMountCm
+import all PlannedPrivateEntryCm
+import all ScheduledPrivateTraceCm
 
 @[expose] public section
 

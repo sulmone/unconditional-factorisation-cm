@@ -4,7 +4,6 @@ module
 public import NumericPrivateEarlyFactorCm
 public import CofinalGroupedAndWideCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivateEarlyFactorCm
 import all CofinalGroupedAndWideCm
 import all PrivateThenSetupCm
 import all GroupedAuxAfterMainCm

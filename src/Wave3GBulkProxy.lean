@@ -3,8 +3,6 @@ module
 
 public import Wave3GBulkSiteRates
 public import Wave3GProjectedProxy
-import all Wave3GBulkSiteRates
-import all Wave3GProjectedProxy
 
 @[expose] public section
 

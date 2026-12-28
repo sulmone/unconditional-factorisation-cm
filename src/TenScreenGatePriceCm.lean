@@ -3,8 +3,6 @@ module
 
 public import TenScreenNumericSupplyCm
 public import Wave3GPrivateTenAggregate
-import all TenScreenNumericSupplyCm
-import all Wave3GPrivateTenAggregate
 import all BitSeedSelection
 import all Wave3GPrivateTenRates
 

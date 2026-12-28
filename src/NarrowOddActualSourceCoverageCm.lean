@@ -4,9 +4,8 @@ module
 public import NarrowOddHistoryEvidenceCm
 public import NarrowOddShellWitnessCm
 public import BitYLocalAccess
-import all NarrowOddHistoryEvidenceCm
-import all NarrowOddShellWitnessCm
 import all BitYLocalAccess
+import all NarrowOddCertificateCommitCm
 
 @[expose] public section
 

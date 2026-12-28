@@ -4,7 +4,6 @@ module
 public import CappedPrivateFirstBandCm
 public import PrivateRadixQueriesCm
 public import Batteries.Tactic.OpenPrivate
-import all CappedPrivateFirstBandCm
 import all PrivateRadixQueriesCm
 
 public section
@@ -23,11 +22,11 @@ open private plainFast plainRuns plainLink ticketLink flatten serialize from Pri
 set_option maxRecDepth 30000
 set_option maxHeartbeats 2200000
 
-def start (m : Store Cap Cell) (w : ℕ) (rs : List (List ℕ)) : Store Tape Cell :=
+@[expose] def start (m : Store Cap Cell) (w : ℕ) (rs : List (List ℕ)) : Store Tape Cell :=
   bank (PrivateCompletionMaskCm.bank m (Walk.place (Survey.records rs 0) .nil []) [])
     (tape (num w)) (Tickets.template w) []
 
-def output (m : Store Cap Cell) (w : ℕ) (rs : List (List ℕ)) : Store Tape Cell :=
+@[expose] def output (m : Store Cap Cell) (w : ℕ) (rs : List (List ℕ)) : Store Tape Cell :=
   bank (PrivateCompletionMaskCm.bank m (Walk.place (Tickets.plain w (keys rs 0)) .nil []) [])
     (tape (num w)) [] (Lookup.requests w (keys rs 0).zipIdx)
 

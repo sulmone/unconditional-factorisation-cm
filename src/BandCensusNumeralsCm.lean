@@ -3,8 +3,6 @@ module
 
 public import BandCandidateCm
 public import RetimedMainFloorRateCm
-import all BandCandidateCm
-import all RetimedMainFloorRateCm
 
 public section
 
@@ -26,14 +24,14 @@ open LateInternalGatePrices (genus)
 set_option maxRecDepth 28000
 set_option maxHeartbeats 5100000
 
-def count (s : Strip) := 2^width s
+@[expose] def count (s : Strip) := 2^width s
 
 theorem fast : Num tree size count :=
   (Num.const 2).pow width_num width_small
 
-def program : T := .pair (.mk (BitYSeed.body fast.fast) (.literal (.bit true))) .nil
+@[expose] def program : T := .pair (.mk (BitYSeed.body fast.fast) (.literal (.bit true))) .nil
 
-def price (s : Strip) :=
+@[expose] def price (s : Strip) :=
   TreeIO.bill program (tree s) (num (count s)) true ((size s+2)^BitYSeed.exp fast.fast+2)
 
 theorem counted (s : Strip) : Call program (tree s) (.pair (num (count s)) (.bit true))

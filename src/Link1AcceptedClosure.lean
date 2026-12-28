@@ -5,9 +5,7 @@ public import Link1PrimeStripGRHGlue
 public import AcceptedCountTransfer
 public import CoppersmithUnaryPeeling
 public import PaperTheorem
-import all Link1PrimeStripGRHGlue
 import all AcceptedCountTransfer
-import all CoppersmithUnaryPeeling
 import all PaperTheorem
 
 @[expose] public section

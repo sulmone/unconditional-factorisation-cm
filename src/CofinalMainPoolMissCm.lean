@@ -4,8 +4,6 @@ module
 public import CofinalMainPoolAdmissionCm
 public import CofinalRetimedFieldMissCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMainPoolAdmissionCm
-import all CofinalRetimedFieldMissCm
 import all CofinalMainPoolLawCm
 import all CofinalLastAcceptedFieldLawCm
 

@@ -23,35 +23,28 @@ public import ReachedNarrowCRTHistoryPublicCm
 public import ReachedNarrowCRTCommonMountCm
 public import ReachedNarrowCRTMemberMountCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteMainSignedExecCm
-import all Wave3GConcreteEarlyShortcutCm
-import all Wave3GConcreteAuxAndSparseWiringCm
-import all Wave3GConcreteWideCommutedStageCm
-import all Wave3GConcreteNarrowAndSparseClosedCm
-import all Wave3GConcreteTrimmedAlignmentCm
-import all Wave3GConcreteWideNarrowChainCm
-import all Wave3GConcreteG2PostMainCm
-import all Wave3GConcretePublicClockFitsCm
-import all Wave3GConcreteFibreCompleteBridgeCm
-import all Wave3GConcreteFibreEndpointMatchCm
-import all MainResidentFloorHybridRateCm
-import all CofinalReachedMainSurveyWidthCm
-import all CofinalWideBilledRunCm
-import all CofinalWideSharpPrefixRateCm
-import all CofinalWideFirstMeasuredBranchCm
-import all CofinalOddNarrowReachedClockCm
-import all ReachedNarrowCRTMainInputAgreementCm
-import all ReachedNarrowCRTHistoryPublicCm
-import all ReachedNarrowCRTCommonMountCm
-import all ReachedNarrowCRTMemberMountCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
-import all NarrowWideDirectRecoveryCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import NarrowWideDirectRecoveryCm
+public import CofinalPairedMainCapLoadCm
 import all CofinalPairedMainCapLoadCm
+public import CofinalNarrowWideStageCm
 import all CofinalNarrowWideStageCm
+import all CofinalOversampledWideFirstCoreCm
+import all CofinalWinningDriverCm
+import all CofinalOversampleMainTrimCm
+import all CofinalOddNarrowRunCm
+import all CofinalWideFirstCoreCm
+import all CofinalDriverLayoutCm
+import all WideEnumeratedReachedPrefixCm
+import all NarrowWideFactorMountCm
+import all CofinalWinningMixedDriverCm
+import all CofinalWinningPostNarrowCm
+import all MainReceiptProjectionCm
+import all CofinalMainSignedSchedulerCm
 
 public section
 
@@ -115,7 +108,7 @@ set_option synthInstance.maxSize 180000
 /-! ### Section 1. Stage 2A: `mainRest` execution from `outPrelude` & `Rate (2 * B column)` -/
 
 /-- Exact work expression of `mainRest` when entering the live Main cascade branch. -/
-def mainRestWork (keyWork ctxFare loadPrice rowSum : ℕ) : ℕ :=
+@[expose] def mainRestWork (keyWork ctxFare loadPrice rowSum : ℕ) : ℕ :=
   (keyWork + 1 + (ctxFare + 1 + (loadPrice + 1 + (rowSum + 1)))) + 2
 
 /-- Execute `mainRest` directly from the post-Stage-1 store `outPrelude`, given

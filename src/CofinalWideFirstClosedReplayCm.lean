@@ -4,9 +4,6 @@ module
 public import CofinalActualPrivateHalfBoundsCm
 public import CofinalSplitPrivateColumnPlanCm
 public import CofinalWideFirstPaidPrivateCm
-import all CofinalActualPrivateHalfBoundsCm
-import all CofinalSplitPrivateColumnPlanCm
-import all CofinalWideFirstPaidPrivateCm
 
 @[expose] public section
 

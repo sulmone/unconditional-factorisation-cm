@@ -2,7 +2,6 @@
 module
 
 public import NarrowCensusFieldsCm
-import all NarrowCensusFieldsCm
 
 @[expose] public section
 

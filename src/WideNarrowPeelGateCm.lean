@@ -3,8 +3,7 @@ module
 
 public import WideNarrowRuleWireCm
 public import WideCompletionGateCm
-import all WideNarrowRuleWireCm
-import all WideCompletionGateCm
+import all OrderedPhysicalPeelCm
 
 public section
 
@@ -24,7 +23,7 @@ set_option maxHeartbeats 2800000
 
 abbrev Port := WideNarrowRuleWireCm.Port ⊕ Bool
 
-def bank (p : Store WideNarrowRuleWireCm.Port Cell) (wide firstFailure : List Cell) : Store Port Cell
+@[expose] def bank (p : Store WideNarrowRuleWireCm.Port Cell) (wide firstFailure : List Cell) : Store Port Cell
   | .inl i => p i
   | .inr false => wide
   | .inr true => firstFailure
@@ -42,7 +41,7 @@ private def peelLink : Link WideNarrowRuleWireCm.Port Port where
 
 def block := select.seq (peelLink.subcall WideNarrowRuleWireCm.block)
 
-def fee (wide narrow : List (Rule StampedAtom)) (report : List Bool) (limit : ℕ) :=
+@[expose] def fee (wide narrow : List (Rule StampedAtom)) (report : List Bool) (limit : ℕ) :=
   (if missed report then 3 else 3*(frames atomTree wide).length+6) + 1 +
     (2*(frames atomTree (eligible report wide)).length+2+1+
       Walk.price OrderedPhysicalPeelCm.program limit ((eligible report wide)++narrow).length)

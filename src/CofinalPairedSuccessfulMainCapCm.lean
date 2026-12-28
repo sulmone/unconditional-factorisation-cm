@@ -3,8 +3,6 @@ module
 
 public import CofinalCappedSuccessfulMainCm
 public import CofinalMainReceiptMountCm
-import all CofinalCappedSuccessfulMainCm
-import all CofinalMainReceiptMountCm
 
 public section
 
@@ -30,12 +28,12 @@ abbrev Tape := Cap ⊕ Cap
 private def signedLink := injection (J:=Tape) Sum.inl (fun _ _ h=>Sum.inl.inj h)
 private def receiptLink := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 
-def bank (signed receipt : Store Cap Cell) : Store Tape Cell := Sum.elim signed receipt
+@[expose] def bank (signed receipt : Store Cap Cell) : Store Tape Cell := Sum.elim signed receipt
 
 def block := (signedLink.drawSub CofinalCappedSuccessfulMainCm.block).seq
   (receiptLink.drawSub CofinalCappedSuccessfulMainCm.block)
 
-def cost (signed receipt : List Entry) (n : ℕ) :=
+@[expose] def cost (signed receipt : List Entry) (n : ℕ) :=
   CofinalCappedSuccessfulMainCm.fee signed n+1+CofinalCappedSuccessfulMainCm.fee receipt n
 
 theorem reached (signed receipt : List Entry) (n : ℕ) :

@@ -6,6 +6,7 @@ public import CompactIndexedShellAllLabelsCm
 public import Batteries.Tactic.OpenPrivate
 import all CorrectedIndexedPublicScanCm
 import all CompactIndexedShellAllLabelsCm
+import all BandShellLabelQueueCm
 
 public section
 

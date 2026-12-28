@@ -5,9 +5,6 @@ public import CofinalMainStockReceiptCm
 public import CofinalRadixCapacityCm
 public import WideReachedQueueArchiveCm
 public import BitYBackendRate
-import all CofinalMainStockReceiptCm
-import all CofinalRadixCapacityCm
-import all WideReachedQueueArchiveCm
 import all BitYBackendRate
 
 @[expose] public section

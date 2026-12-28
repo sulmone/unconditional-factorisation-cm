@@ -2,7 +2,6 @@
 module
 
 public import Wave3GSourceMoments
-import all Wave3GSourceMoments
 
 @[expose] public section
 

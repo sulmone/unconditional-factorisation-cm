@@ -3,8 +3,7 @@ module
 
 public import ReachedNarrowCRTPrivatePrefixCm
 public import Wave3GConcreteEndpointFactorCm
-import all ReachedNarrowCRTPrivatePrefixCm
-import all Wave3GConcreteEndpointFactorCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

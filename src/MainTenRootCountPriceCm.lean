@@ -3,8 +3,6 @@ module
 
 public import MainTenRootPointPriceCm
 public import Wave3GMainRetimedSmoothTail
-import all MainTenRootPointPriceCm
-import all Wave3GMainRetimedSmoothTail
 
 @[expose] public section
 

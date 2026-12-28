@@ -3,8 +3,6 @@ module
 
 public import Wave3GCRTRecoveryPacketClock
 public import Wave3GCRTItineraryVolumeClock
-import all Wave3GCRTRecoveryPacketClock
-import all Wave3GCRTItineraryVolumeClock
 
 @[expose] public section
 

@@ -2,7 +2,7 @@
 module
 
 public import Wave3FPhaseLedger
-import all Wave3FPhaseLedger
+import all BatchFailureCoverageCm
 
 @[expose] public section
 

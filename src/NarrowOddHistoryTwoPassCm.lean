@@ -3,8 +3,6 @@ module
 
 public import NarrowOddHistoryCallbackCm
 public import NarrowHistoryTwoPassCm
-import all NarrowOddHistoryCallbackCm
-import all NarrowHistoryTwoPassCm
 
 @[expose] public section
 

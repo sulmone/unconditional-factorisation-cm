@@ -4,9 +4,7 @@ module
 public import Wave3GPrivateTenPaidProbability
 public import BitArithmeticReducedSources
 public import Link1AcceptedClosure
-import all Wave3GPrivateTenPaidProbability
 import all BitArithmeticReducedSources
-import all Link1AcceptedClosure
 
 @[expose] public section
 

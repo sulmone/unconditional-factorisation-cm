@@ -2,18 +2,38 @@
 module
 
 public import Wave3GConcreteGoldenStage1PoolsCm
-import all Wave3GConcreteGoldenStage1PoolsCm
-import all PrivateThenSetupCm
+public import PrivateThenSetupCm
 import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 import all AddressPoolCm
 import all PlannedCompactSetupCm
 import all FreshSetupEntryCm
 import all FreshSetupPhaseCm
 import all CofinalFreshAuxCm
 import all FreshAuxSetupFromGeometryCm
+import all SharedSlotTapeCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+import all AuxiliaryFromPlanCm
+import all CofinalMainResidentReadCm
+import all LiveSharedPoolCm
+import all CompactProbeArchiveCm
+import all ExactAuxProbeInputCm
+import all FreshSetupPacketCm
+import all PrivateEarlyDispatchCm
+import all ProbeSourceMountCm
+import all WideActualFreshSetupGeometryCm
+import all MainCofinalTailNoiseMountCm
+import all WideLiteralFreshSeedCm
+import all RetimedMainPlannedSetupCm
+import all SetupPacketSplitCm
+import all AfterNumericSetupCm
+import all ExactAuxPlanMountCm
+import all ExactPlannedCompactSetupCm
+import all FreshAuxProbeMountCm
 
 @[expose] public section
 

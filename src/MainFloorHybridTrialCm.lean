@@ -2,8 +2,6 @@ module
 
 public import MainResidentRunCm
 public import RetimedMainFloorOrdinaryCm
-import all MainResidentRunCm
-import all RetimedMainFloorOrdinaryCm
 
 public section
 
@@ -35,7 +33,7 @@ private def selectBody : T :=
 
 def select : T := .pair selectBody .nil
 
-def arm := Order.Control.one (fun (_ : View Pair.Port Cell) i =>
+@[expose] def arm := Order.Control.one (fun (_ : View Pair.Port Cell) i =>
   if i = .second then Cmd.push (Cell.bit true) else Cmd.stay)
 
 def floorRunner := runner (Setting.form accessor) ScreenReport.block
@@ -48,7 +46,7 @@ def block := (TreeIO.body select).draw.seq (Draw.Block.choose active floorRunner
 def overhead (req : T) (terminal : Bool) :=
   TreeIO.bill select req req terminal 20 + (if terminal then 3 else 5)
 
-def isMarked : T → Bool
+@[expose] def isMarked : T → Bool
   | .nil => false
   | .pair _ _ => true
 

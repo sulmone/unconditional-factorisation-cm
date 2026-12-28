@@ -2,7 +2,6 @@
 module
 
 public import WideReachedErasureLawCm
-import all WideReachedErasureLawCm
 
 @[expose] public section
 

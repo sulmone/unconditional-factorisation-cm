@@ -4,9 +4,8 @@ module
 public import NarrowGroupedStripRationalTranscriptCm
 public import BitTapeTrialWidth
 public import Batteries.Tactic.OpenPrivate
-import all NarrowGroupedStripRationalTranscriptCm
 import all BitTapeTrialWidth
-import all BandParentCm
+public import BandParentCm
 
 public section
 
@@ -29,10 +28,10 @@ set_option autoImplicit false
 set_option maxRecDepth 31500
 set_option maxHeartbeats 5450000
 
-def flags (j : BandParentCm.Job) (rat : Report) :=
+@[expose] def flags (j : BandParentCm.Job) (rat : Report) :=
   BitPrivatePointInput.acceptTest j.quotient.cutoff j.quotient.cofactor rat.factors
 
-def fee (j : BandParentCm.Job) (rat : Report) :=
+@[expose] def fee (j : BandParentCm.Job) (rat : Report) :=
   TreeIO.bill openProgram j.input j.ready true j.parseCost+1+(BandScreenCm.price j.quotient rat+2+1)
 
 theorem read_step {N : ℕ} {entry ctx : T} {R : Request N} {bulk : Bool}

@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainRoutedSpectrum
 public import TenScreenSchedule
-import all Wave3GMainRoutedSpectrum
-import all TenScreenSchedule
 
 @[expose] public section
 

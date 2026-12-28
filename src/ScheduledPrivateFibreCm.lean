@@ -3,7 +3,6 @@ module
 public import ScheduledPrivateTraceCm
 public import ReachedCRTCompactCm
 public import Batteries.Tactic.OpenPrivate
-import all ScheduledPrivateTraceCm
 import all ReachedCRTCompactCm
 
 @[expose] public section

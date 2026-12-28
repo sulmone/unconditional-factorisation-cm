@@ -9,9 +9,7 @@ public import UpperTriangularPigeonhole
 import all BitTapeMerge
 import all BitTapeOrder
 import all BitTapeRadix
-import all InterleavedPivotDAG
 import all SparseFiniteSolver
-import all UpperTriangularPigeonhole
 
 @[expose] public section
 

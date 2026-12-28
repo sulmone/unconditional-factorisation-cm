@@ -4,9 +4,7 @@ module
 public import CofinalPrivateOversampleEligibleCm
 public import CofinalMainCappedPrefixDebitCm
 public import RetimedMainFloorSharpRateCm
-import all CofinalPrivateOversampleEligibleCm
-import all CofinalMainCappedPrefixDebitCm
-import all RetimedMainFloorSharpRateCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ module
 public import CofinalSparseTerminalCoverCm
 public import PhysicalFieldSetup
 public import TotientLoss
-import all CofinalSparseTerminalCoverCm
 import all PhysicalFieldSetup
 import all TotientLoss
 

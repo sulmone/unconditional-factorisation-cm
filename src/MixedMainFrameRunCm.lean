@@ -4,6 +4,7 @@ module
 public import MixedMainFrameCallbackCm
 public import Batteries.Tactic.OpenPrivate
 import all MixedMainFrameCallbackCm
+import all OrderedPhysicalPeelCm
 
 @[expose] public section
 

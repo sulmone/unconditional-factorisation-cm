@@ -4,9 +4,7 @@ module
 public import CofinalCommonBaseCm
 public import ExactAuxJobListCm
 public import WideAuxHandoffCm
-import all CofinalCommonBaseCm
-import all ExactAuxJobListCm
-import all WideAuxHandoffCm
+import all ExactAuxJobCodecCm
 
 @[expose] public section
 

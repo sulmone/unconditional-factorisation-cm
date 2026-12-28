@@ -2,7 +2,6 @@
 module
 
 public import DeterministicBandCandidateCm
-import all DeterministicBandCandidateCm
 
 public section
 
@@ -36,7 +35,7 @@ def screen := Suspend.step extract finish BandParentCm.block
 def block (entry : T) (bulk : Bool) :=
   (DeterministicBandCandidateCm.prepare entry bulk).draw.seq (screen.again .second)
 
-def carrier (labelData : T) (rat : Report) := T.pair labelData (ScreenReport.output rat)
+@[expose] def carrier (labelData : T) (rat : Report) := T.pair labelData (ScreenReport.output rat)
 
 private theorem extracted (rat alg labelData : T) :
     Call extract (.pair (.pair rat alg) labelData) (.pair rat (.bit true)) 8 :=

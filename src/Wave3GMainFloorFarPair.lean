@@ -4,9 +4,6 @@ module
 public import Wave3GMainFloorIdealPair
 public import Wave3GMainRetimedFarPair
 public import Wave3GMainRetimedSignedPair
-import all Wave3GMainFloorIdealPair
-import all Wave3GMainRetimedFarPair
-import all Wave3GMainRetimedSignedPair
 
 @[expose] public section
 

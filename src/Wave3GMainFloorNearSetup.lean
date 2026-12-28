@@ -26,8 +26,6 @@ module
 public import Wave3GMainRetimedPairSpectrum
 public import Wave3GMainFloorNearScale
 public import OriginalMainNearGeometry
-import all Wave3GMainRetimedPairSpectrum
-import all Wave3GMainFloorNearScale
 import all OriginalMainNearGeometry
 
 @[expose] public section

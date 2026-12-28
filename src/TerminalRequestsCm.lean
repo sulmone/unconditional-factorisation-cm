@@ -2,7 +2,7 @@ module
 
 public import TerminalKeyFramesCm
 public import Batteries.Tactic.OpenPrivate
-import all TerminalKeyFramesCm
+public import RelaxedTerminalQueueCm
 import all RelaxedTerminalQueueCm
 
 public section
@@ -26,7 +26,7 @@ variable {N W : ℕ} {c : Mount N}
 
 abbrev Tape := Option Port
 
-def store (source : List Cell) (q : Store Port Cell) : Store Tape Cell
+@[expose] def store (source : List Cell) (q : Store Port Cell) : Store Tape Cell
   | none => source
   | some i => q i
 
@@ -62,7 +62,7 @@ private def waitForQueue (flags : List Cell) (q : Store Port Cell) : Store Port 
   | .inr .more => flags
   | i => q i
 
-def input (c : Mount N) (requests : List (List ℕ)) (ledger : List Cell) : Store Tape Cell :=
+@[expose] def input (c : Mount N) (requests : List (List ℕ)) (ledger : List Cell) : Store Tape Cell :=
   let w := AnchorBandBody.codeWidth requests
   store (Packing.Emit.stream w requests 0)
     (RelaxedTerminalQueueCm.store (TerminalLedgerCm.store (fun _ => []) [] ledger)
@@ -97,7 +97,7 @@ private def prepare : Block Tape :=
 
 def block : Draw.Block Tape := prepare.draw.seq (queueLink.drawSub RelaxedTerminalQueueCm.block)
 
-def preparePrice (requests : List (List ℕ)) : ℕ :=
+@[expose] def preparePrice (requests : List (List ℕ)) : ℕ :=
   let w := AnchorBandBody.codeWidth requests
   Packing.Demand.Dictionary.cost w (Packing.Emit.pairs requests 0).length + 1 +
     TerminalKeyFramesCm.price w (AnchorBandBody.keys requests).length + 1 + 1

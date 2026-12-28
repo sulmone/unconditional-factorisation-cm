@@ -3,8 +3,9 @@ module
 
 public import CofinalGroupedAuxCm
 public import FreshAuxAfterMainCm
-import all CofinalGroupedAuxCm
 import all FreshAuxAfterMainCm
+import all CofinalGroupedAuxCm
+import all CofinalFreshAuxCm
 
 public section
 
@@ -25,11 +26,11 @@ abbrev Aux := CofinalGroupedAuxCm.Carrier
 abbrev Extra := CofinalGroupedAuxCm.Counts ⊕ CofinalGroupedAuxCm.Scratch
 abbrev Tape := FreshAuxAfterMainCm.Tape ⊕ Extra
 
-def bank (m : Store Main Cell) : Store Tape Cell :=
+@[expose] def bank (m : Store Main Cell) : Store Tape Cell :=
   Sum.elim (FreshAuxAfterMainCm.bank m) (fun _=>[])
 
-def entryPort : Aux → Tape := Sum.map FreshAuxAfterMainCm.entryPort id
-def mainPort (i : Main) : Tape := .inl (.inl i)
+@[expose] def entryPort : Aux → Tape := Sum.map FreshAuxAfterMainCm.entryPort id
+@[expose] def mainPort (i : Main) : Tape := .inl (.inl i)
 
 private theorem entry_injective : Function.Injective entryPort := by
   rintro (i|i) (j|j) h
@@ -39,9 +40,9 @@ private theorem entry_injective : Function.Injective entryPort := by
   · exact congrArg Sum.inr (Sum.inr.inj h)
 
 def aux := injection entryPort entry_injective
-def front := injection mainPort (fun _ _ h=>Sum.inl.inj (Sum.inl.inj h))
+@[expose] def front := injection mainPort (fun _ _ h=>Sum.inl.inj (Sum.inl.inj h))
 
-def admitted (v : View Tape Cell) := FreshAuxAfterMainCm.admitted (fun i=>v (.inl i))
+@[expose] def admitted (v : View Tape Cell) := FreshAuxAfterMainCm.admitted (fun i=>v (.inl i))
 private def stopped := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw
 
 def block (setup : Draw.Block PrivateThenSetupCm.Setup) :=

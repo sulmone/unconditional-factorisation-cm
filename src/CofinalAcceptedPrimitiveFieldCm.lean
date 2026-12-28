@@ -3,7 +3,6 @@ module
 
 public import CofinalPhysicalIdealCoverCm
 public import RoughInitializedSetupPacket
-import all CofinalPhysicalIdealCoverCm
 import all RoughInitializedSetupPacket
 
 @[expose] public section

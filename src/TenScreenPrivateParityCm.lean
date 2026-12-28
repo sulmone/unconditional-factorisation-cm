@@ -3,9 +3,6 @@ module
 public import TenScreenPrivateSlotCm
 public import PrivateParityColumnCm
 public import BandArchiveRationalParityCm
-import all TenScreenPrivateSlotCm
-import all PrivateParityColumnCm
-import all BandArchiveRationalParityCm
 
 public section
 
@@ -28,19 +25,19 @@ structure Row where
   original : T
   factors : SmallPart.Factors
 
-def input (r : Row) := T.pair r.original (factorsTree r.factors)
+@[expose] def input (r : Row) := T.pair r.original (factorsTree r.factors)
 
-def room (r : Row) := (BitFlagScan.walk BitFlagScan.pair r.factors).bits + 1
+@[expose] def room (r : Row) := (BitFlagScan.walk BitFlagScan.pair r.factors).bits + 1
 
-def entries (factors : SmallPart.Factors) : List (Entry Column) :=
+@[expose] def entries (factors : SmallPart.Factors) : List (Entry Column) :=
   factors.map fun pe => (Column.rational pe.1, (pe.2 : ZMod 2))
 
-def codes (factors : SmallPart.Factors) :=
+@[expose] def codes (factors : SmallPart.Factors) :=
   (SparseParityRuns.flags Column.code (entries factors)).map Column.code
 
-def publicRow (factors : SmallPart.Factors) := PrivateParityColumnCm.tags true (codes factors)
+@[expose] def publicRow (factors : SmallPart.Factors) := PrivateParityColumnCm.tags true (codes factors)
 
-def result (r : Row) := T.pair r.original (listTree num (publicRow r.factors))
+@[expose] def result (r : Row) := T.pair r.original (listTree num (publicRow r.factors))
 
 private theorem from_factors : BitYFlag.Factors input room (fun r => r.factors) :=
   ⟨fun r => by unfold room; omega, _, (Fast.input (e := input) (w := room)).right,

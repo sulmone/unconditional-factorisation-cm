@@ -5,10 +5,6 @@ public import WideNarrowHistoryCm
 public import PrivateRowChronologyCm
 public import ExpandedRadixRecoveryCm
 public import CofinalWideUniformHistoryCm
-import all WideNarrowHistoryCm
-import all PrivateRowChronologyCm
-import all ExpandedRadixRecoveryCm
-import all CofinalWideUniformHistoryCm
 
 public section
 
@@ -44,7 +40,7 @@ private def appendAt {I : Type} (ledger : I) :=
 
 variable {I : Type} [DecidableEq I]
  
-def write (m : Store I Cell) (atSlot : I) (cells : List Cell) : Store I Cell :=
+@[expose] def write (m : Store I Cell) (atSlot : I) (cells : List Cell) : Store I Cell :=
   fun i=>if i=atSlot then cells else m i
 
 def copyRaw (source : I) : Block (Full I) := Block.copy (.inl source) tmp (by nofun)
@@ -70,7 +66,7 @@ private def bank (m : Store I Cell) (stack : List Cell) (localStore : Store Walk
 
 private def nilWalk : Store Walk.Port Cell := fun _=>[]
 
-def cost {N : ℕ} (lo hi room : ℕ) (rs : List (WideNarrowReceiptCm.Receipt N)) :=
+@[expose] def cost {N : ℕ} (lo hi room : ℕ) (rs : List (WideNarrowReceiptCm.Receipt N)) :=
   let bytes := (batch WideNarrowReceiptCm.Receipt.signed rs).length
   let ctx := (tape (BandLowerDependenciesCm.bounds lo hi)).length
   let output := (WideNarrowHistoryCm.output lo hi rs).length

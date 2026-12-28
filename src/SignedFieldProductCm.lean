@@ -2,7 +2,6 @@
 module
 
 public import PairedPeelingWordCm
-import all PairedPeelingWordCm
 
 @[expose] public section
 

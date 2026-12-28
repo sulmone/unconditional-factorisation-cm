@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPhysical
-import all Wave3GPrivateTenPhysical
 import all Wave3GPrivateTenWindows
 import all Wave3GPrivateTenBoxes
 import all Wave3GPrivateTenCutoffs

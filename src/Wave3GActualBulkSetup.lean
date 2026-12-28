@@ -3,8 +3,6 @@ module
 
 public import Wave3GBulkCandidate
 public import Wave3GRationalBulkGrid
-import all Wave3GBulkCandidate
-import all Wave3GRationalBulkGrid
 
 @[expose] public section
 

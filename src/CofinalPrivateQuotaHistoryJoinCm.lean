@@ -5,9 +5,6 @@ public import CofinalBoundedPrivateHitCm
 public import CofinalPrivateHistoryExtractionCm
 public import NumericPrivateVisitNormCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalBoundedPrivateHitCm
-import all CofinalPrivateHistoryExtractionCm
-import all NumericPrivateVisitNormCm
 import all CofinalQuotaPathHistoryCm
 
 @[expose] public section

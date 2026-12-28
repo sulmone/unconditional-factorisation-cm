@@ -2,14 +2,25 @@
 module
 
 public import Wave3GConcreteGoldenStage1BaseCm
-import all Wave3GConcreteGoldenStage1BaseCm
-import all PrivateThenSetupCm
+public import PrivateThenSetupCm
 import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 import all AddressPoolCm
 import all CofinalWinningDriverCm
+import all Wave3GConcreteGoldenStage1BaseCm
+import all SharedSlotTapeCm
+import all FreshAddressTapeCm
+import all FreshProbeTapeCm
+import all CompletedPrivateQuotaGateCm
+import all RetimedMainNoiseInstallCm
+import all NumericPrivateOversampleEntryCm
+import all CompactSourceTemplateCm
+import all LedgerSelectedRowsCm
+import all TerminalExitCm
+import all PrivateRadixCompletionCm
+import all ExactAuxJobCodecCm
 
 @[expose] public section
 

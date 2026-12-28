@@ -2,7 +2,6 @@
 module
 
 public import WideReachedErasurePoolCm
-import all WideReachedErasurePoolCm
 
 @[expose] public section
 

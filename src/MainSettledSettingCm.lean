@@ -2,8 +2,6 @@ module
 
 public import MainSettledFieldCm
 public import RetimedMainWidthCm
-import all MainSettledFieldCm
-import all RetimedMainWidthCm
 
 public section
 
@@ -28,17 +26,17 @@ set_option autoImplicit false
 set_option maxRecDepth 27000
 set_option maxHeartbeats 3200000
 
-def options (k : ℕ) (numeric : T) := T.pair (num k) numeric
+@[expose] def options (k : ℕ) (numeric : T) := T.pair (num k) numeric
 
-def carry (data numeric probes : T) : T :=
+@[expose] def carry (data numeric probes : T) : T :=
   .pair (.pair .nil (.pair .nil .nil)) (.pair data (.pair numeric probes))
 
-def accessor : T := .pair T.arg.snd.fst .nil
+@[expose] def accessor : T := .pair T.arg.snd.fst .nil
 
-def coordinates : T :=
+@[expose] def coordinates : T :=
   .pair (T.arg.snd.fst.snd.fst.mk T.arg.snd.fst.snd.snd.fst) .nil
 
-def readerInput (N n k : ℕ) (seed selected probes numeric : T) : T :=
+@[expose] def readerInput (N n k : ℕ) (seed selected probes numeric : T) : T :=
   MainSettledFieldCm.packet N n (options k numeric) seed selected probes
 
 variable {N n k A D K B : ℕ} {leaf : Accepted n} {selected seed base middle : T}
@@ -50,7 +48,7 @@ variable {N n k A D K B : ℕ} {leaf : Accepted n} {selected seed base middle : 
     by decide, read, (fun i => (base_bound N n leaf.Q leaf.r i).trans (le_max_right _ _)),
     (fun i => (bounded i).trans (le_max_left _ _))⟩
 
-def discriminant (N : ℕ) (leaf : Accepted n) :=
+@[expose] def discriminant (N : ℕ) (leaf : Accepted n) :=
   (BitIntegerProbeCursor.numbers N n leaf.field (width N)).bad
 
 @[expose] def setting (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (s : Input)
@@ -100,7 +98,7 @@ private def body : T :=
 def program : T := .pair body .nil
 def block := TreeIO.body program
 
-def fee (N n k A D K B : ℕ) :=
+@[expose] def fee (N n k A D K B : ℕ) :=
   A + D + (N.size+2)^BitYSeed.exp widthFast +
     (N.size+n+(width N).size+B+K+2)^BitYMetadata.exponent + openFee k N + 235
 

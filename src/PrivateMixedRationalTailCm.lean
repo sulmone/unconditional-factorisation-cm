@@ -18,13 +18,11 @@ public import BitYPreCutoff
 public import BitYPrePrimitives
 public import BitYPreResidue
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedRationalResultCm
 import all BitTapeModMount
 import all BitTapeRadix
 import all BitTapeOrder
 import all BitTapePackWalk
 import all BitTapePackFast
-import all PrivateRowChronologyCm
 import all BitPublicRationalPrice
 import all BitYReconstructGuard
 import all BitYReconstructSignedPower
@@ -34,9 +32,13 @@ import all BitYReconstructTests
 import all BitYPreCutoff
 import all BitYPrePrimitives
 import all BitYPreResidue
-import all ReachedSignedEvaluatorCm
+public import ReachedSignedEvaluatorCm
+public import PrivateMixedRationalRunCm
 import all PrivateMixedRationalRunCm
+public import ReachedRationalPortCm
 import all ReachedRationalPortCm
+import all PrivateMixedRationalViewCm
+import all ExpandedRadixRecoveryCm
 
 public section
 
@@ -150,7 +152,7 @@ abbrev Live := PrivateMixedRationalViewCm.Live
 abbrev Tape := PrivateMixedRationalResultCm.Tape
 abbrev Run := PrivateMixedRationalRunCm.Tape
 
-def livePort (i : Live) : Tape := .inl (.inl (.inl i))
+@[expose] def livePort (i : Live) : Tape := .inl (.inl (.inl i))
 
 structure Caps where
   budget : ℕ
@@ -160,10 +162,10 @@ structure Caps where
   rowLength : ℕ
   ticks : ℕ
 
-def picked (rs : List SignedRow) (reply : Pick.Answer) :=
+@[expose] def picked (rs : List SignedRow) (reply : Pick.Answer) :=
   ReachedSignedEvaluatorCm.picked (ReachedSignedRationalArchiveCm.rows rs) reply
 
-def eval {N k : ℕ} (p : Caps) (F : Family N k) (rs : List SignedRow) (reply : Pick.Answer) :=
+@[expose] def eval {N k : ℕ} (p : Caps) (F : Family N k) (rs : List SignedRow) (reply : Pick.Answer) :=
   ReachedSignedEvaluatorCm.outcome p.budget F (picked rs reply)
 
 structure Fit {N k : ℕ} (p : Caps) (F : Family N k) (rs : List SignedRow) (reply : Pick.Answer) : Prop where
@@ -181,7 +183,7 @@ private def viewWire : Link View Tape where
   forward := by intro _ _ h; cases h; rfl
   backward := by rintro ((_|_)|_) _ h; cases h; rfl; cases h; cases h
 
-def start (N k : ℕ) (p : Caps) (f : T) (live : Store Live Cell) : Store Tape Cell :=
+@[expose] def start (N k : ℕ) (p : Caps) (f : T) (live : Store Live Cell) : Store Tape Cell :=
   PrivateMixedRationalResultCm.bank
     (waiting (PrivateMixedRationalViewCm.start live) (ReachedSignedEvaluatorCm.header p.budget N k f))
     (Compact.bin N)

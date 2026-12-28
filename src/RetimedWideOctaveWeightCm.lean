@@ -3,8 +3,6 @@ module
 
 public import RetimedWideOctaveAnchorCm
 public import RetimedWideRationalRatioCm
-import all RetimedWideOctaveAnchorCm
-import all RetimedWideRationalRatioCm
 
 @[expose] public section
 

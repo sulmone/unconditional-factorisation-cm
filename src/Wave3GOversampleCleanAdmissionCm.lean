@@ -7,12 +7,6 @@ public import CofinalPrivateOversampleAdmissionCm
 public import CofinalProductionWordDepthCm
 public import CofinalGeneratedRoomCm
 public import CofinalPrivateSizeRatesCm
-import all Wave3GClosedAnalyticWitnessesCm
-import all CofinalMainActualSelectedMaskCm
-import all CofinalPrivateOversampleAdmissionCm
-import all CofinalProductionWordDepthCm
-import all CofinalGeneratedRoomCm
-import all CofinalPrivateSizeRatesCm
 
 @[expose] public section
 

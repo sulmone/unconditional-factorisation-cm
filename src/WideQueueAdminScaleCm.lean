@@ -3,11 +3,12 @@ module
 
 public import WideReachedQueueCapCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedQueueCapCm
 import all WideAuxSourceCm
-import all WideAuxSignedCm
-import all WideAuxJobInputCm
+public import WideAuxSignedCm
+public import WideAuxJobInputCm
 import all WideAuxJobQueueCm
+import all WideAuxSignedCm
+import all CappedPrivateDescendantDemandCm
 
 @[expose] public section
 

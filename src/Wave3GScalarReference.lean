@@ -2,7 +2,6 @@
 module
 
 public import Wave3GScalarProgression
-import all Wave3GScalarProgression
 import all Wave3GAncestorPairDensity
 import all Wave3GAncestorPlaneLaw
 

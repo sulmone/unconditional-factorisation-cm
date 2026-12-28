@@ -3,7 +3,6 @@ module
 public import WideRelaxedAuxSourceCm
 public import WideAuxReplacementLawCm
 public import Batteries.Tactic.OpenPrivate
-import all WideRelaxedAuxSourceCm
 import all WideAuxReplacementLawCm
 import all AuxiliaryReturnedProduct
 

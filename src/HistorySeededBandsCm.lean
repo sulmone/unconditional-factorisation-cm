@@ -2,7 +2,10 @@
 module
 
 public import HistoryBandRuntimeCm
-import all HistoryBandRuntimeCm
+import all HistoryDemandEmitCm
+import all CorrectedRuntimeBandQueueCm
+import all CappedPrivateFirstBandCm
+import all CompactSourceTemplateCm
 
 public section
 

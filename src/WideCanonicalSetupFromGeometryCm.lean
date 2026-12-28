@@ -4,9 +4,9 @@ module
 public import WideActualFreshSetupGeometryCm
 public import SetupFromGeometryCm
 public import Batteries.Tactic.OpenPrivate
-import all WideActualFreshSetupGeometryCm
-import all SetupFromGeometryCm
 import all FreshSetupEntryCm
+import all AfterNumericSetupCm
+import all WideActualFreshSetupGeometryCm
 
 @[expose] public section
 

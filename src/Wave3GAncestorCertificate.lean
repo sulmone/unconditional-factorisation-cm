@@ -2,7 +2,6 @@
 module
 
 public import Wave3GProjectedSignedScore
-import all Wave3GProjectedSignedScore
 
 @[expose] public section
 

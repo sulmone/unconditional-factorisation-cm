@@ -4,8 +4,9 @@ module
 public import MainMarkedLevelTapeCm
 public import MainCofinalLevelMountCm
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedLevelTapeCm
 import all MainCofinalLevelMountCm
+import all MainMarkedLevelTapeCm
+import all MainActualLevelTapeCm
 
 public section
 
@@ -42,7 +43,7 @@ private def openFrame : T :=
 
 def tableProgram : T := .pair (.app (.lam openFrame) decode) .nil
 
-def tableFare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
+@[expose] def tableFare (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) :=
   MainMarkedLevelTapeCm.fee (query q a b positive lo)+100
 
 theorem levels (q : Query) (a b : ℕ) (positive : 0<b) (lo : a≤b) (tail tag : T)

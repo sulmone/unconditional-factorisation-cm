@@ -4,7 +4,6 @@ module
 public import CofinalMainSignedMountCm
 public import NumericFullPrivateTraceCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMainSignedMountCm
 import all NumericFullPrivateTraceCm
 
 @[expose] public section

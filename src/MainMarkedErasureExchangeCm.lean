@@ -3,8 +3,6 @@ module
 
 public import MainMarkedLateTotalErasureCm
 public import MainMarkedLateParentPaymentCm
-import all MainMarkedLateTotalErasureCm
-import all MainMarkedLateParentPaymentCm
 
 @[expose] public section
 

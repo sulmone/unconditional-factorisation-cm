@@ -4,9 +4,6 @@ module
 public import ReachedNarrowCRTGroupedReportsCm
 public import ReachedNarrowCRTCommitRulesCm
 public import ReachedNarrowCRTWideRulesCm
-import all ReachedNarrowCRTGroupedReportsCm
-import all ReachedNarrowCRTCommitRulesCm
-import all ReachedNarrowCRTWideRulesCm
 
 @[expose] public section
 

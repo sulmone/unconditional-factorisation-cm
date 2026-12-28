@@ -2,7 +2,6 @@
 module
 
 public import CorrectedPrivateSurveyCm
-import all CorrectedPrivateSurveyCm
 
 public section
 
@@ -14,7 +13,7 @@ namespace PrivateRowChronologyCm
 
 open BitTape BitTape.Packing BitXCode
 
-def bank (src dst : List Cell) : Store Bool Cell
+@[expose] def bank (src dst : List Cell) : Store Bool Cell
   | false => src
   | true => dst
 

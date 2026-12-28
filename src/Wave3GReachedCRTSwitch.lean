@@ -6,9 +6,7 @@ public import PrivateChronologicalPlan
 public import Wave3EFairBatch
 public import ReachedClassFibreMean
 public import LiteralLateFibre
-import all CRTSignSwitchCm
 import all PrivateChronologicalPlan
-import all Wave3EFairBatch
 import all ReachedClassFibreMean
 import all LiteralLateFibre
 

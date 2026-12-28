@@ -3,8 +3,6 @@ module
 public import PrivateCompletionMaskCm
 public import FullPrivateAcquisitionCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateCompletionMaskCm
-import all FullPrivateAcquisitionCm
 import all CompletedPrivateProvenanceCm
 
 @[expose] public section

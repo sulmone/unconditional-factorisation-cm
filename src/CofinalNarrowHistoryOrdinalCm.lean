@@ -4,9 +4,10 @@ module
 public import CofinalNarrowOrdinalParityCm
 public import NarrowHistoryTwoPassCm
 public import ReachedBandEndpointsCm
-import all CofinalNarrowOrdinalParityCm
-import all NarrowHistoryTwoPassCm
-import all ReachedBandEndpointsCm
+import all HistoryDemandEmitCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryBandRollCm
+import all HistoryDemandLiveInputCm
 
 @[expose] public section
 

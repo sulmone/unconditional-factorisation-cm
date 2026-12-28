@@ -25,8 +25,6 @@ module
 
 public import RetimedWideRadiusSpreadCm
 public import Wave3GMainFloorCalibration
-import all RetimedWideRadiusSpreadCm
-import all Wave3GMainFloorCalibration
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import WideReachedMainErasureCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedMainErasureCm
 import all PrivateRadixTableCm
 
 @[expose] public section

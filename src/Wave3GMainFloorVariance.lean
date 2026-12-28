@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainFloorSquare
 public import Wave3GMainFloorCloseCells
-import all Wave3GMainFloorSquare
-import all Wave3GMainFloorCloseCells
 
 @[expose] public section
 

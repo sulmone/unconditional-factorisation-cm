@@ -4,9 +4,6 @@ module
 public import Wave3GMainColumnVolume
 public import PrivateSurplusRateCm
 public import PrivateLedgerColumnCm
-import all Wave3GMainColumnVolume
-import all PrivateSurplusRateCm
-import all PrivateLedgerColumnCm
 
 @[expose] public section
 

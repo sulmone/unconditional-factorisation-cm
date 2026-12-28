@@ -2,8 +2,6 @@ module
 
 public import RetimedWideGeometryCm
 public import WideRelaxedAuxSourceCm
-import all RetimedWideGeometryCm
-import all WideRelaxedAuxSourceCm
 
 @[expose] public section
 

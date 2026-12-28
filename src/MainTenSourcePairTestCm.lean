@@ -5,10 +5,6 @@ public import MainTenSourcePairGeometryCm
 public import MainTenSourcePointBridgeCm
 public import MainTenSourcePairTransferCm
 public import Wave3GMainRetimedCenter
-import all MainTenSourcePairGeometryCm
-import all MainTenSourcePointBridgeCm
-import all MainTenSourcePairTransferCm
-import all Wave3GMainRetimedCenter
 import all Wave3GMainRetimedPairAt
 
 @[expose] public section

@@ -8,12 +8,6 @@ public import CofinalWinningRecoveryBootCm
 public import CofinalWinningMeasuredBootCm
 public import TreeTapePairCm
 public import BitTapeSweep
-import all CofinalLiveFieldFamilyCm
-import all CofinalMeasuredMixedInputsCm
-import all CofinalCRTContextMountCm
-import all CofinalWinningRecoveryBootCm
-import all CofinalWinningMeasuredBootCm
-import all TreeTapePairCm
 import all BitTapeSweep
 
 public section
@@ -46,11 +40,11 @@ local instance : Fintype MixedExpandedResidentMountCm.Extra :=
   ⟨{.counts, .archive, .ordinals, .temp}, by intro i; cases i <;> simp⟩
 local instance : DecidableEq Full := Classical.decEq _
 
-def familyAt (k : Kind) (p : Family) : Full := .inr (.inl (k, p))
-def residentAt (p : Resident) : Full := .inr (.inr (.inl p))
-def packetAt : Full := .inr (.inr (.inr (.inl ())))
-def pairAt (p : Once.Port) : Full := .inr (.inr (.inr (.inr (.inl p))))
-def callAt : Pair.Port → Full
+@[expose] def familyAt (k : Kind) (p : Family) : Full := .inr (.inl (k, p))
+@[expose] def residentAt (p : Resident) : Full := .inr (.inr (.inl p))
+@[expose] def packetAt : Full := .inr (.inr (.inr (.inl ())))
+@[expose] def pairAt (p : Once.Port) : Full := .inr (.inr (.inr (.inr (.inl p))))
+@[expose] def callAt : Pair.Port → Full
   | .x => packetAt
   | p => .inr (.inr (.inr (.inr (.inr p))))
 
@@ -64,7 +58,7 @@ private def liveLink (k : Kind) := injection (livePort k) (by
   · cases eq
   · exact congrArg Sum.inr (congrArg Prod.snd (Sum.inl.inj (Sum.inr.inj eq))))
 
-def joinedPort : CofinalPostNarrowArchiveCm.Joined → Full
+@[expose] def joinedPort : CofinalPostNarrowArchiveCm.Joined → Full
   | .inl p => .inl p
   | .inr p => residentAt p
 private def joined := injection joinedPort (by
@@ -97,7 +91,7 @@ private def cloneBooks := Block.copy (residentAt (.inl .x)) (pairAt .out) (by no
 private def pushFamily (k : Kind) := Block.copy (familyAt k CofinalLiveFieldFamilyCm.descriptor) (pairAt .x) (by nofun)
 def addFamily (k : Kind) := (pushFamily k).seq joinPair
 private def bring := Block.move (pairAt .out) packetAt (by nofun)
-def arm := Order.Control.one (fun (_ : View Full Cell) p => if p = callAt .second then .push (.bit true) else .stay)
+@[expose] def arm := Order.Control.one (fun (_ : View Full Cell) p => if p = callAt .second then .push (.bit true) else .stay)
 def measure := callLink.subcall CofinalMeasuredMixedInputsCm.block
 def contexts := contextLink.subcall CofinalCRTContextMountCm.block
 def recoveryBoot := bootLink.subcall CofinalWinningMeasuredBootCm.block
@@ -105,12 +99,12 @@ private def clearPacket := Block.clear packetAt
 
 private def copyCursor := Block.copy (.inl CofinalWidePortsMountCm.mainCursor : Full) (pairAt .x) (by nofun)
 private def copyStamp := Block.copy (.inl CofinalWidePortsMountCm.stampAt : Full) (pairAt .out) (by nofun)
-def ordinalProgram : T := .pair
+@[expose] def ordinalProgram : T := .pair
   ((T.arg.fst.snd.fst.fst.mk T.arg.snd.snd).mk (.literal (.bit false))) .nil
 private def formatOrdinals := callLink.subcall (TreeIO.body ordinalProgram)
 private def sendOrdinals := Block.move packetAt (residentAt (.inr .ordinals)) (by nofun)
 def bindParity := residentLink.subcall MixedExpandedResidentMountCm.block
-def sendParity := Block.move (residentAt (.inl .x)) (.inl CofinalPostNarrowRulesCm.mixedAt) (by nofun)
+@[expose] def sendParity := Block.move (residentAt (.inl .x)) (.inl CofinalPostNarrowRulesCm.mixedAt) (by nofun)
 
 def fieldFamilies := ((compileFamily .main).seq (compileFamily .wide)).seq (compileFamily .narrow)
 def familyInputs := (((cloneBooks.seq (addFamily .narrow)).seq (addFamily .wide)).seq (addFamily .main)).seq bring
@@ -125,10 +119,10 @@ private def keep : Full → Bool
 
 def block : Block Tape := BitTape.Mod.Mount.hide (install.seq (Sweep.program keep))
 
-def store (m : Store Tape Cell) (fields : Kind → Store Family Cell) (rest : Store Remainder Cell) : Store Full Cell :=
+@[expose] def store (m : Store Tape Cell) (fields : Kind → Store Family Cell) (rest : Store Remainder Cell) : Store Full Cell :=
   Sum.elim m (Sum.elim (fun p => fields p.1 p.2) rest)
 
-def empty : Store Family Cell := fun _ => []
+@[expose] def empty : Store Family Cell := fun _ => []
 
 private theorem lift_family (m : Store Tape Cell) (fields next : Kind → Store Family Cell)
     (rest : Store Remainder Cell) (k : Kind) {work : ℕ}
@@ -167,11 +161,11 @@ structure FieldTrace (N : ℕ) (m : Store Tape Cell) (k : Kind) where
   archive : m (CofinalLiveFieldFamilyCm.source k CompactSourcePlanCm.archivePort) =
     FieldArchiveDecodeCm.archive (rows.map fun y => T.pair y .nil)
 
-def FieldTrace.ready {N : ℕ} {m : Store Tape Cell} {k : Kind} (t : FieldTrace N m k) (payload : T) : Store Family Cell :=
+@[expose] def FieldTrace.ready {N : ℕ} {m : Store Tape Cell} {k : Kind} (t : FieldTrace N m k) (payload : T) : Store Family Cell :=
   CompactSourcePlanCm.bank (CofinalLiveFieldFamilyCm.setup m k)
     (tape (ResidentAcceptedFamilyCm.output N t.degree payload t.seed)) [] [] [.bit true]
 
-def FieldTrace.AcceptedRows {N : ℕ} {m : Store Tape Cell} {k : Kind} (t : FieldTrace N m k) (payload : T) : Prop :=
+@[expose] def FieldTrace.AcceptedRows {N : ℕ} {m : Store Tape Cell} {k : Kind} (t : FieldTrace N m k) (payload : T) : Prop :=
   RL (BitYSetup.PricedRow t.degree (BitYProbeCount.access (t.degree + 3) + 20))
     (AcceptedFieldArchiveCm.accepted t.outs) payload
 

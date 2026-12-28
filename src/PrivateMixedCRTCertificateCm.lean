@@ -5,10 +5,10 @@ public import PrivateMixedSelectedParityCm
 public import PrivateMixedRowOrderCm
 public import ReachedCRTCompactCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedSelectedParityCm
-import all PrivateMixedRowOrderCm
-import all ReachedCRTCompactCm
+public import ReachedSignedEndpointCm
 import all ReachedSignedEndpointCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
 
 public section
 
@@ -35,7 +35,7 @@ variable {c : MixedMainFrameCallbackCm.Resident} {report : List Bool}
 
 abbrev Inventory := List (Ready (N:=u*v) c field report limit)
 
-def table (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit)) :=
+@[expose] def table (rs : Inventory (u:=u) (v:=v) (c:=c) (field:=field) (report:=report) (limit:=limit)) :=
   rows (rs.map Ready.expanded)
 
 omit [Fact (2<u)] [Fact (2<v)] in

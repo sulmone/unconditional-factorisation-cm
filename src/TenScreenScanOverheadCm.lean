@@ -4,9 +4,8 @@ module
 public import TenScreenGatePriceCm
 public import TenScreenNumericPriceCm
 public import BitTapePrivateScreens
-import all TenScreenGatePriceCm
-import all TenScreenNumericPriceCm
 import all BitTapePrivateScreens
+import all ConfigurablePrivateScreensCm
 
 @[expose] public section
 

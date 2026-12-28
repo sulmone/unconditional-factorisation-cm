@@ -3,8 +3,6 @@ module
 
 public import NarrowChronologicalPacketMountCm
 public import NarrowOrderedGroupDepthCm
-import all NarrowChronologicalPacketMountCm
-import all NarrowOrderedGroupDepthCm
 
 @[expose] public section
 

@@ -28,43 +28,33 @@ public import CofinalOversampleMainTrimCm
 public import CofinalPublicReceiptCostCm
 public import ScheduledPrivateDivisorReturnCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStages23Cm
 import all Wave3GConcreteMainSetupBoundsCm
-import all Wave3GConcreteMainSignedExecCm
-import all MainMarkedPlanRateCm
-import all MainTenSourceCountTailCm
-import all CofinalReachedMainSourceCm
-import all CofinalMainPaidRootCm
-import all CofinalMainTotalSampleSettingCm
-import all CofinalMainOversampleChargeCm
-import all CofinalMainActualSelectedMaskCm
-import all CofinalMainSourceCountMasksCm
-import all CofinalMainRootRequestGeometryCm
-import all Wave3GMainMaskGeometryCm
-import all Wave3GClosedAnalyticWitnessesCm
-import all Wave3GOversampleCleanAdmissionCm
-import all Wave3GConcreteCascadeCleanBridgeCm
-import all Wave3GConcretePublicBudgetRoomCm
-import all Wave3GConcreteTrimmedAlignmentCm
-import all CofinalPrivateFullQuotaOversampleCm
-import all CofinalWidePortsMountCm
-import all CofinalHistoryResidentMountCm
-import all CofinalHistoryJobsMountCm
-import all CofinalPrepareReceiptsCm
-import all CofinalOversampleMainTrimCm
-import all CofinalPublicReceiptCostCm
 import all ScheduledPrivateDivisorReturnCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import MainHybridLevelGapCm
 import all MainHybridLevelGapCm
+public import MainRetimedPlanRateCm
 import all MainRetimedPlanRateCm
+public import MainMarkedLevelGeometryCm
 import all MainMarkedLevelGeometryCm
+public import InstalledSetupCopyCm
 import all InstalledSetupCopyCm
+public import CofinalWinningDriverCm
 import all CofinalWinningDriverCm
+public import CofinalWinningSurveyHeadersCm
 import all CofinalWinningSurveyHeadersCm
+import all CofinalWidePortsMountCm
+import all CofinalHistoryJobsMountCm
+import all CofinalMainSignedSchedulerCm
+import all CofinalOversampleMainTrimCm
+import all CofinalPrepareReceiptsCm
+import all PrivateThenSetupCm
+import all CofinalGroupedAndWideCm
+import all CofinalHistoryResidentMountCm
 
 public section
 
@@ -798,7 +788,7 @@ private theorem levelBits_one_le_zero :
     linarith)
 
 /-- Polynomial depth multiplier for a single local Main frame trial. -/
-def mainLocalDepthPoly (B : ℚ) (N : ℕ) : ℕ :=
+@[expose] def mainLocalDepthPoly (B : ℚ) (N : ℕ) : ℕ :=
   2 * (2 ^ FifthWindowCase.boxBits (MainRoutedSchedule.levelBits N 0) (MainRetimedCutRecurrenceCm.base N B)).size +
   2 * (RetimedMainFloorOverrideCm.search N B).size +
   16 * ((N ^ 3).size) ^ 2 * N.size +
@@ -807,7 +797,7 @@ def mainLocalDepthPoly (B : ℚ) (N : ℕ) : ℕ :=
 
 /-- Uniform depth cap for `(MainHybridFairReaderCm.root (MainRetimedMarkedReserveCm.plan N B) a p).depth`
 across all `Geometry a` and all `0 < p`. -/
-def rootDepthCap (B : ℚ) (N : ℕ) : ℕ :=
+@[expose] def rootDepthCap (B : ℚ) (N : ℕ) : ℕ :=
   MainQuotaRecurrenceCm.expansion N ^ (N.size.size + 1) *
     (mainLocalDepthPoly B N *
       (MainTenQuotaNumeralsCm.cutoffFee B MainRetimedPlanRateCm.ordinaryReport N +
@@ -1470,7 +1460,7 @@ section ScreenRowReconstruction
 accepted private rows, giving an exact `List (CappedPrivateDescendantSlotCm.Row N)` whose
 augmented projection equals `hA.rows`, with each row satisfying `a ≤ N`,
 `PrivateChronological.guard N a = none`, and `Row.fromScreen`. -/
-def ScreenRowWitness (rh : RiemannHypothesis) (cg : CharacterAbel.GRH) (N : ℕ)
+@[expose] def ScreenRowWitness (rh : RiemannHypothesis) (cg : CharacterAbel.GRH) (N : ℕ)
     (rows : List (Row N)) (hA : CofinalPrivateHistoryPlanCm.History) : Prop :=
   rows.map (fun r => FullPrivateParityCm.augmented r.retained) = hA.rows ∧
   ∀ row ∈ rows,
@@ -1596,7 +1586,7 @@ section ConcreteMainJob
 on a completed screen history `hA` whose length fits `ceiling` and admits a `ScreenRowWitness`,
 together with a recovered Main field sample `rawAcc`, builds the exact Main `EligibleJob (u * v) k`
 for `MainJoinedSignedDriverCm.readRows`; returns `none` outside the valid support. -/
-def concreteMainJobOf
+@[expose] def concreteMainJobOf
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (k : ℕ)
@@ -2091,7 +2081,7 @@ end ConcreteMainJob
 section Stage2ConcreteExec
 
 /-- Explicit work expression for `CofinalWidePortsMountCm.block`. -/
-def widePortsMountWork (m : Store Tape Cell) (N lo hi count : ℕ) (key : T) : ℕ :=
+@[expose] def widePortsMountWork (m : Store Tape Cell) (N lo hi count : ℕ) (key : T) : ℕ :=
   ((3 * (m (CofinalWidePortsMountCm.sourceAt WideDirectContextWireCm.geometryAt)).length + 4) + 1 +
    (3 * (m (CofinalWidePortsMountCm.sourceAt WideDirectContextWireCm.rowsAt)).length + 4)) + 1 +
    (3 * (m CofinalWidePortsMountCm.savedAt).length + 4) + 1 +

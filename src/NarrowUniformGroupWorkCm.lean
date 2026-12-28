@@ -3,8 +3,6 @@ module
 
 public import NarrowUniformPaidScanCm
 public import NarrowReachedGroupBillsCm
-import all NarrowUniformPaidScanCm
-import all NarrowReachedGroupBillsCm
 
 @[expose] public section
 

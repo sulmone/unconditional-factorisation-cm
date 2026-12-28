@@ -3,8 +3,6 @@ module
 
 public import NarrowStrictWorkJoinCm
 public import NarrowOddReentryCostCm
-import all NarrowStrictWorkJoinCm
-import all NarrowOddReentryCostCm
 
 @[expose] public section
 

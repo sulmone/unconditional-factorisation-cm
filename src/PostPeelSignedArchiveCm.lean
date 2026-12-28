@@ -5,9 +5,10 @@ public import PairedPrivateOrdinalMountCm
 public import PrivateRowChronologyCm
 public import Batteries.Tactic.OpenPrivate
 public import BitYLocalAccess
-import all PairedPrivateOrdinalMountCm
 import all PrivateRowChronologyCm
 import all BitYLocalAccess
+import all PairedSubstitutionPeelCm
+import all CappedPrivateFirstBandCm
 
 public section
 
@@ -34,11 +35,11 @@ def bank (s : Store Peel Cell) (scratch archive : List Cell) : Store Tape Cell
   | .inr false => scratch
   | .inr true => archive
 
-def rowSource : Peel := .inr (.inr (.inl .ctx))
-def rawArchive : Tape := .inr true
+@[expose] def rowSource : Peel := .inr (.inr (.inl .ctx))
+@[expose] def rawArchive : Tape := .inr true
 
-def frame (row : SignedRow) := row.tree atomTree
-def stream (rows : List SignedRow) := batch frame rows
+@[expose] def frame (row : SignedRow) := row.tree atomTree
+@[expose] def stream (rows : List SignedRow) := batch frame rows
 
 private def copy := Block.copy (.inl rowSource : Tape) (.inr false) (by nofun)
 
@@ -61,7 +62,7 @@ private def peelLink : Link Peel Tape where
 def archive := copy.seq (archiveLink.subcall (transfer (some .last)))
 def block := (peelLink.subcall PairedPrivateOrdinalMountCm.block).seq archive
 
-def archiveFee (r : SignedRow) := 3*TreeIO.width (frame r)+4+1+(TreeIO.width (frame r)+1)
+@[expose] def archiveFee (r : SignedRow) := 3*TreeIO.width (frame r)+4+1+(TreeIO.width (frame r)+1)
 
 theorem appended (s : Store Peel Cell) (r : SignedRow) (prior : List SignedRow)
     (actual : s rowSource = TreeIO.tape (frame r)) :

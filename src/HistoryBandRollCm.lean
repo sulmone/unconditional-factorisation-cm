@@ -3,8 +3,10 @@ module
 
 public import HistoryOpenedBandCm
 public import Batteries.Tactic.OpenPrivate
-import all HistoryOpenedBandCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all AnchorBandBody
 
 public section
 
@@ -34,11 +36,11 @@ private def runtimeLink : Link CorrectedRuntimeBandQueueCm.Port Port where
   forward := by intro i p h; cases h; rfl
   backward := by rintro (((_|_)|_)|_) i h <;> cases h; rfl
 
-def retained (seed : Store CappedPrivateFirstBandCm.Port Cell) (runtime : Store CorrectedRuntimeBandQueueCm.Port Cell)
+@[expose] def retained (seed : Store CappedPrivateFirstBandCm.Port Cell) (runtime : Store CorrectedRuntimeBandQueueCm.Port Cell)
     (firstKeys laterKeys : List Cell) (bad : Bool) : Store Live Cell :=
   PrivateSeededPairedBandsCm.bank (PrivateSeededRuntimeBandCm.bank seed runtime) [] firstKeys laterKeys (latch bad)
 
-def returned (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
+@[expose] def returned (seed : Store CappedPrivateFirstBandCm.Port Cell) (c : Store AnchorBandBody.Tape Cell)
     (s : Store FreshSetupEntryCm.Tape Cell) (is : List ℕ) (j : Job) (js : List Job)
     (past front new : List Public) (firstKeys laterKeys provenance size demands : List Cell) (bad : Bool) : Store Live Cell :=
   retained seed (CorrectedRuntimeBandQueueCm.bank

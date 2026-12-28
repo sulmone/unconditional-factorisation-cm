@@ -3,7 +3,9 @@ module
 public import ScheduledChronologicalPrivateCm
 public import Batteries.Tactic.OpenPrivate
 import all ScheduledChronologicalPrivateCm
+public import ChronologicalPrivateSlotCm
 import all ChronologicalPrivateSlotCm
+public import TenScreenScheduledSlotCm
 import all TenScreenScheduledSlotCm
 
 public section
@@ -29,7 +31,7 @@ open private slotLink retained appended halt from ChronologicalPrivateSlotCm
 open private scheduler collector from ScheduledChronologicalPrivateCm
 open private scratch install from TenScreenScheduledSlotCm
 
-def skipped (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row) : Store ChronologicalPrivateSlotCm.Tape Cell :=
+@[expose] def skipped (windows : Fin 10 → Window) (rs : List TenScreenPrivateParityCm.Row) : Store ChronologicalPrivateSlotCm.Tape Cell :=
   ChronologicalPrivateSlotCm.output windows .nil false rs
 
 def skippedScheduled (N : ℕ) (rs : List TenScreenPrivateParityCm.Row) : Store ScheduledChronologicalPrivateCm.Tape Cell :=

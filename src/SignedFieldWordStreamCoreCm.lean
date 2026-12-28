@@ -4,6 +4,7 @@ module
 public import SignedFieldWordStreamBaseCm
 public import Batteries.Tactic.OpenPrivate
 import all SignedFieldWordStreamBaseCm
+import all SignedAtomWordPairCm
 
 @[expose] public section
 

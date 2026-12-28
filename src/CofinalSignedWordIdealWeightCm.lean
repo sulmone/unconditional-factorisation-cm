@@ -5,9 +5,6 @@ public import WideAuxSignedCm
 public import OrderedPhysicalPeelCm
 public import ReachedNarrowPairRuleFramesCm
 public import MainWordIdealParity
-import all WideAuxSignedCm
-import all OrderedPhysicalPeelCm
-import all ReachedNarrowPairRuleFramesCm
 import all MainWordIdealParity
 
 @[expose] public section

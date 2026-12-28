@@ -2,7 +2,6 @@
 module
 
 public import NarrowHistoryDenseCleanCm
-import all NarrowHistoryDenseCleanCm
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ module
 public import Wave3GBulkRationalReference
 public import Wave3GRationalNearIndex
 public import Wave3GRationalGridPrice
-import all Wave3GBulkRationalReference
-import all Wave3GRationalNearIndex
-import all Wave3GRationalGridPrice
 
 @[expose] public section
 

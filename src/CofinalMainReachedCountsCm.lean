@@ -3,8 +3,6 @@ module
 
 public import CofinalActualMainRootDebitCm
 public import MainTenRootCountPriceCm
-import all CofinalActualMainRootDebitCm
-import all MainTenRootCountPriceCm
 
 @[expose] public section
 

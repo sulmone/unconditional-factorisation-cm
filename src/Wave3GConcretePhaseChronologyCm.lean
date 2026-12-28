@@ -3,9 +3,6 @@ module
 public import Wave3GSetupLossCm
 public import Wave3GAuxOneSlotAndProbeCm
 public import CofinalPrivateOversampleAdmissionCm
-import all Wave3GSetupLossCm
-import all Wave3GAuxOneSlotAndProbeCm
-import all CofinalPrivateOversampleAdmissionCm
 
 @[expose] public section
 

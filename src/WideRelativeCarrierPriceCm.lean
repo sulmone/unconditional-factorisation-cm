@@ -1,7 +1,6 @@
 module
 
 public import Stage2RelaxedCarrier
-import all Stage2RelaxedCarrier
 
 @[expose] public section
 

@@ -4,8 +4,6 @@ module
 public import Wave3GFastSource
 public import Wave3GRawOrdinary
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GFastSource
-import all Wave3GRawOrdinary
 import all FifthIncomingDebit
 
 @[expose] public section

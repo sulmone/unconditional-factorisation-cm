@@ -2,7 +2,6 @@
 module
 
 public import PairedSubstitutionPeelCm
-import all PairedSubstitutionPeelCm
 
 @[expose] public section
 

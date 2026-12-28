@@ -5,10 +5,6 @@ public import Wave3GMainRoutedRadius
 public import Wave3GMainRational
 public import Wave3GResidentMainPoint
 public import Wave3GMainRoutedDensity
-import all Wave3GMainRoutedRadius
-import all Wave3GMainRational
-import all Wave3GResidentMainPoint
-import all Wave3GMainRoutedDensity
 
 @[expose] public section
 

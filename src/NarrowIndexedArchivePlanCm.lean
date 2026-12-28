@@ -5,7 +5,6 @@ public import CompactIndexedArchivePlanCm
 public import AcceptedStrongArchiveCm
 public import Batteries.Tactic.OpenPrivate
 import all CompactIndexedArchivePlanCm
-import all AcceptedStrongArchiveCm
 
 public section
 

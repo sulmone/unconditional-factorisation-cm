@@ -5,10 +5,6 @@ public import MainMarkedRationalGeometryCm
 public import MainMarkedRationalDeletionCm
 public import Wave3GMainMarkedAllowance
 public import Wave3GMainFloorRational
-import all MainMarkedRationalGeometryCm
-import all MainMarkedRationalDeletionCm
-import all Wave3GMainMarkedAllowance
-import all Wave3GMainFloorRational
 
 @[expose] public section
 

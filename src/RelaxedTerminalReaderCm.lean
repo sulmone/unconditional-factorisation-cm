@@ -2,7 +2,6 @@ module
 
 public import TerminalExitCm
 public import BitTapeFairPrefix
-import all TerminalExitCm
 import all BitTapeFairPrefix
 
 public section

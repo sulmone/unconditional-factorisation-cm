@@ -3,8 +3,6 @@ module
 
 public import Wave3GAncestorPrecision
 public import Wave3GAncestorMass
-import all Wave3GAncestorPrecision
-import all Wave3GAncestorMass
 
 @[expose] public section
 

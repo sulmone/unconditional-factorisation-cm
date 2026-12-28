@@ -2,7 +2,6 @@
 module
 
 public import Wave3GBulkPairGeometry
-import all Wave3GBulkPairGeometry
 
 @[expose] public section
 

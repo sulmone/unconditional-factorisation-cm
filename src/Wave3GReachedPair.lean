@@ -3,8 +3,6 @@ module
 
 public import Wave3GPeelingPlane
 public import Wave3GFinitePair
-import all Wave3GPeelingPlane
-import all Wave3GFinitePair
 
 @[expose] public section
 

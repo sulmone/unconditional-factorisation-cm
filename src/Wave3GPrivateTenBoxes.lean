@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenBalanced
-import all Wave3GPrivateTenBalanced
 import all MainPrivateEntropyLimit
 import all LatePrivateCutoffs
 import all Wave3GPrivateTenCutoffs

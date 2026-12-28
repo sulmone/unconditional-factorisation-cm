@@ -6,11 +6,7 @@ public import Wave3GResidentMainPoint
 public import Wave3GMainTerminalGuard
 public import PhysicalUnmarkedMainGuard
 public import CofinalIdealWinningFloorCm
-import all RetimedMainExactSetupCm
-import all Wave3GResidentMainPoint
-import all Wave3GMainTerminalGuard
 import all PhysicalUnmarkedMainGuard
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

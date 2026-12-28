@@ -3,8 +3,12 @@ module
 
 public import RetainedScalarViewCm
 public import PrivateMixedSparsePortCm
-import all RetainedScalarViewCm
-import all PrivateMixedSparsePortCm
+import all LedgerSelectedRowsCm
+import all PrivateRadixCompletionCm
+import all MainTerminalSurveyFormatCm
+import all PhysicalSignedPeelingCm
+import all PrivateRadixQueriesCm
+import all CappedPrivateFirstBandCm
 
 public section
 
@@ -27,11 +31,11 @@ abbrev Tape := Live ⊕ (Once.Port ⊕ Unit)
 
 local instance : DecidableEq Tape := Classical.decEq _
 
-def retainedAt : Live := .inl (.inl (.inl QualifiedRetainedMainCm.outputPort))
-def viewAt : Tape := .inr (.inl .out)
+@[expose] def retainedAt : Live := .inl (.inl (.inl QualifiedRetainedMainCm.outputPort))
+@[expose] def viewAt : Tape := .inr (.inl .out)
 private def scratch : Tape := .inr (.inr ())
 
-def bank (live : Store Live Cell) (archive : Store Once.Port Cell) (extra : List Cell) : Store Tape Cell :=
+@[expose] def bank (live : Store Live Cell) (archive : Store Once.Port Cell) (extra : List Cell) : Store Tape Cell :=
   Sum.elim live (Sum.elim archive (fun _=>extra))
 
 private def orient : Link Bool Tape where
@@ -100,11 +104,11 @@ abbrev Finish := Tape ⊕ Fold
 
 local instance : DecidableEq Finish := Classical.decEq _
 
-def privateAt : Finish := .inr (.inr .acc)
+@[expose] def privateAt : Finish := .inr (.inr .acc)
 private def answerAt : Finish := .inr (.inl (some .answer))
 private def statusAt : Finish := .inr (.inl (some .status))
 
-def finishBank (previous : Store Tape Cell) (fold : Store Fold Cell) : Store Finish Cell :=
+@[expose] def finishBank (previous : Store Tape Cell) (fold : Store Fold Cell) : Store Finish Cell :=
   Sum.elim previous fold
 
 private def foldView : Fold := .inl (some .data)

@@ -4,7 +4,6 @@ module
 public import OriginalWeightedExcess
 public import Wave3GBulkEnergy
 import all OriginalWeightedExcess
-import all Wave3GBulkEnergy
 
 @[expose] public section
 

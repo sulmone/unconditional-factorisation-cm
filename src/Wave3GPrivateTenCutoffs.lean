@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateBudget
-import all Wave3GPrivateBudget
 import all MainPrivateEntropyLimit
 import all BitScreenPrice
 import all LateInternalGatePrices

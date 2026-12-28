@@ -2,8 +2,6 @@ module
 
 public import MainTenRootDensityRatioCm
 public import Wave3GRetimedQuotaDensity
-import all MainTenRootDensityRatioCm
-import all Wave3GRetimedQuotaDensity
 
 @[expose] public section
 

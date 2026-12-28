@@ -2,7 +2,6 @@
 module
 
 public import WideReachedQueueArchiveCm
-import all WideReachedQueueArchiveCm
 
 @[expose] public section
 

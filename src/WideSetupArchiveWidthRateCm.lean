@@ -2,7 +2,6 @@
 module
 
 public import WideSingletonArchiveCm
-import all WideSingletonArchiveCm
 
 @[expose] public section
 

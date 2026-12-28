@@ -3,8 +3,9 @@ module
 
 public import PrivateMixedCRTCertificateCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedCRTCertificateCm
 import all ReachedSignedEndpointCm
+import all ExpandedSignedParityCm
+import all ExpandedPublicFrameCm
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ module
 public import NarrowGroupedStripCarriersCm
 public import NarrowCensusRankCountCm
 public import NarrowScheduledGroupedMissCm
-import all NarrowGroupedStripCarriersCm
-import all NarrowCensusRankCountCm
-import all NarrowScheduledGroupedMissCm
 
 @[expose] public section
 

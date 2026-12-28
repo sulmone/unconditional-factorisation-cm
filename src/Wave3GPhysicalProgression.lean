@@ -3,8 +3,6 @@ module
 
 public import Wave3GPhysicalBadSite
 public import Wave3GAncestorCofactor
-import all Wave3GPhysicalBadSite
-import all Wave3GAncestorCofactor
 
 @[expose] public section
 

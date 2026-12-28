@@ -5,9 +5,6 @@ public import Wave3GMainRetimedAxisShape
 public import RetimedWideOrdinaryGeometryCm
 public import RetimedWideScalarBoxCm
 public import AuxiliaryCroppedDensity
-import all Wave3GMainRetimedAxisShape
-import all RetimedWideOrdinaryGeometryCm
-import all RetimedWideScalarBoxCm
 import all AuxiliaryCroppedDensity
 
 @[expose] public section

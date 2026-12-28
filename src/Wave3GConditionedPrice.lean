@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPeelingPlane
-import all Wave3GPeelingPlane
 
 @[expose] public section
 

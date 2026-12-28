@@ -3,7 +3,6 @@ module
 
 public import Wave3GPairRates
 public import OriginalMainProxyRadial
-import all Wave3GPairRates
 import all OriginalMainProxyRadial
 
 @[expose] public section

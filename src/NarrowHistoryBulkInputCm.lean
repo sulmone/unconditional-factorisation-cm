@@ -3,8 +3,9 @@ module
 
 public import NarrowBulkJoinInputCm
 public import BitTapeModMount
-import all NarrowBulkJoinInputCm
 import all BitTapeModMount
+import all NarrowBulkJoinInputCm
+import all BulkMarkedBatchJoinCm
 
 public section
 
@@ -26,11 +27,11 @@ set_option synthInstance.maxSize 130000
 abbrev Bulk := BulkMatchedOrdinaryCm.Tape
 abbrev Wide := Tape ⊕ (Walk.Port ⊕ Tickets.Stack)
 
-def bulkAt (p : Bulk) : Tape := .inr (.inl (.inl (.inl (.inl (.inl p)))))
-def sourceAt : Tape := bulkAt (.inr (.inl .src))
-def ordinaryAt : Tape := bulkAt (.inl (.inl .src))
-def requestsAt : Tape := bulkAt (.inl BulkMarkedBatchJoinCm.requestPort)
-def numericAt : Tape := bulkAt NarrowBulkJoinInputCm.widthSlot
+@[expose] def bulkAt (p : Bulk) : Tape := .inr (.inl (.inl (.inl (.inl (.inl p)))))
+@[expose] def sourceAt : Tape := bulkAt (.inr (.inl .src))
+@[expose] def ordinaryAt : Tape := bulkAt (.inl (.inl .src))
+@[expose] def requestsAt : Tape := bulkAt (.inl BulkMarkedBatchJoinCm.requestPort)
+@[expose] def numericAt : Tape := bulkAt NarrowBulkJoinInputCm.widthSlot
 
 private def mountedPort : NarrowBulkJoinInputCm.Tape→Wide
   | .inl i=>.inl (.inl i)

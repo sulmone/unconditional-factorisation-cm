@@ -5,9 +5,7 @@ public import CofinalGeneratedRoomCm
 public import WideEnumeratedCofinalPlanCm
 public import ScheduledNativeClockCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalGeneratedRoomCm
-import all WideEnumeratedCofinalPlanCm
-import all ScheduledNativeClockCm
+public import FixedCofinalParametersCm
 import all FixedCofinalParametersCm
 
 public section

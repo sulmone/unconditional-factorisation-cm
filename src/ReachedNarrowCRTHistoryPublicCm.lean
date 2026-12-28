@@ -4,9 +4,9 @@ module
 public import NarrowHistoryWidthMountCm
 public import NarrowHistoryBandWireMountCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowHistoryWidthMountCm
+public import NarrowHistoryShellMountCm
 import all NarrowHistoryBandWireMountCm
-import all NarrowHistoryShellMountCm
+import all NarrowBandShellsCm
 
 public section
 
@@ -31,16 +31,16 @@ set_option synthInstance.maxSize 155000
 
 abbrev Scratch := NarrowHistoryDensePortsCm.Scratch
 
-def windowIn : Tape := .inl (.inl historyWindows)
-def windowOut : Tape := port (.inl NarrowShellWindowQueueCm.windowsAt)
-def bandHistoryAt : History := NarrowBandWindowRequestMountCm.fromQueue (.inr (.inr .band))
+@[expose] def windowIn : Tape := .inl (.inl historyWindows)
+@[expose] def windowOut : Tape := port (.inl NarrowShellWindowQueueCm.windowsAt)
+@[expose] def bandHistoryAt : History := NarrowBandWindowRequestMountCm.fromQueue (.inr (.inr .band))
 
-def visible : Tape → Prop
+@[expose] def visible : Tape → Prop
   | .inl (.inl i) => access i ∨ i=bandHistoryAt
   | .inl (.inr _) => True
   | .inr _ => True
 
-def Agree (a b : Store Tape Cell) : Prop := ∀ p, visible p → a p=b p
+@[expose] def Agree (a b : Store Tape Cell) : Prop := ∀ p, visible p → a p=b p
 
 theorem entered (a b : Store Core Cell)
     (setup : ∀ p, a (.inl (historySetup p))=b (.inl (historySetup p)))
@@ -72,12 +72,12 @@ theorem port_visible (i : Band) : visible (port i) := by
     | inr j => trivial
   | inr p => trivial
 
-def project (m : Store Tape Cell) : Store Band Cell := fun i=>m (port i)
+@[expose] def project (m : Store Tape Cell) : Store Band Cell := fun i=>m (port i)
 
 theorem projection {a b : Store Tape Cell} (same : Agree a b) : project a=project b :=
   funext (fun p=>same (port p) (port_visible p))
 
-def copied (m : Store Tape Cell) : Store Tape Cell :=
+@[expose] def copied (m : Store Tape Cell) : Store Tape Cell :=
   fun p=>if p=windowOut then m windowIn else m p
 
 theorem copied_run (m : Store Tape Cell) (blank : m windowOut=[]) :
@@ -91,7 +91,7 @@ theorem copied_agree {a b : Store Tape Cell} (same : Agree a b) : Agree (copied 
   unfold copied
   rw [same windowIn window_visible,same i seen]
 
-def initialized (m : Store Tape Cell) (N : ℕ) (w : Window) : Store Tape Cell :=
+@[expose] def initialized (m : Store Tape Cell) (N : ℕ) (w : Window) : Store Tape Cell :=
   NarrowHistoryBandWireMountCm.placed (NarrowHistoryCapsMountCm.placed (copied m) N true true) w true
 
 theorem capped_agree {a b : Store Tape Cell} (same : Agree a b) (N : ℕ) :
@@ -145,7 +145,7 @@ theorem Ready.replay {a b : Store Tape Cell} {N n Q r : ℕ} {seed : T} {w : Win
     (cap _ (port_visible (.inl (.inl (.inr (.inr (.inr .ctx))))))).symm.trans ready.limits,
     (cap _ (port_visible NarrowBandShellsCm.bulkWindowAt)).symm.trans ready.window⟩
 
-def boot := copyWindows.seq (NarrowHistoryCapsMountCm.block.seq NarrowHistoryBandWireMountCm.block)
+@[expose] def boot := copyWindows.seq (NarrowHistoryCapsMountCm.block.seq NarrowHistoryBandWireMountCm.block)
 
 theorem booted {m : Store Tape Cell} {N n Q r : ℕ} {seed : T} {w : Window}
     (pos : 0<N) (ready : Ready m N n Q r seed w) :
@@ -154,7 +154,7 @@ theorem booted {m : Store Tape Cell} {N n Q r : ℕ} {seed : T} {w : Window}
   obtain ⟨_,band⟩ := NarrowHistoryBandWireMountCm.reached _ w ready.band ready.limits ready.window
   exact ⟨_,(copied_run m ready.blank).seq (caps.seq band)⟩
 
-def finished (m : Store Tape Cell) (out : Store Band Cell) := overlay select m out
+@[expose] def finished (m : Store Tape Cell) (out : Store Band Cell) := overlay select m out
 
 private theorem hidden {p : Tape} (unseen : ¬visible p) : select.fromSlot p=none := by
   cases found : select.fromSlot p with
@@ -185,7 +185,7 @@ theorem shells {a b : Store Tape Cell} (same : Agree a b) {out : Store Band Cell
   · intro i unseen
     exact ⟨overlay_off select a out (hidden unseen),overlay_off select b out (hidden unseen)⟩
 
-def widened (m : Store Tape Cell) (N : ℕ) (w : Window) : Store Tape Cell :=
+@[expose] def widened (m : Store Tape Cell) (N : ℕ) (w : Window) : Store Tape Cell :=
   NarrowHistoryWidthMountCm.placed (initialized m N w) N
 
 theorem widened_agree {a b : Store Tape Cell} (same : Agree a b) (N : ℕ) (w : Window) :

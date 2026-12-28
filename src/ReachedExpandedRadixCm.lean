@@ -2,7 +2,6 @@
 module
 
 public import ExpandedRadixRecoveryCm
-import all ExpandedRadixRecoveryCm
 
 @[expose] public section
 

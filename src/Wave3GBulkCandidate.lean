@@ -6,11 +6,6 @@ public import Wave3GPhysicalBulkSite
 public import Wave3GPhysicalProgression
 public import Wave3GExactBulkScore
 public import Wave3GPhysicalSingleLaw
-import all Wave3GBulkRetained
-import all Wave3GPhysicalBulkSite
-import all Wave3GPhysicalProgression
-import all Wave3GExactBulkScore
-import all Wave3GPhysicalSingleLaw
 
 @[expose] public section
 

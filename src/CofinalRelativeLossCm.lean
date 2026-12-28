@@ -2,7 +2,6 @@
 module
 
 public import CofinalIdealWinningFloorCm
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

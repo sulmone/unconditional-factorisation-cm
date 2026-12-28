@@ -4,7 +4,6 @@ public import RetimedMainNoiseInstallCm
 public import RetimedMainSigmaNumbersCm
 public import Batteries.Tactic.OpenPrivate
 import all RetimedMainNoiseInstallCm
-import all RetimedMainSigmaNumbersCm
 
 public section
 
@@ -37,7 +36,7 @@ private def clear := Block.clear flag
 
 def block := ((link.subcall RetimedMainSigmaNumbersCm.block).seq clear).seq patch
 
-def price (f : Frame) (n : ℕ) (u : T) :=
+@[expose] def price (f : Frame) (n : ℕ) (u : T) :=
   TreeIO.bill RetimedMainSigmaNumbersCm.program (input f) (num (sigma f)) true
     (RetimedMainSigmaNumbersCm.visits f) + 1 + 3 + 1 +
       RetimedMainNoiseInstallCm.price (sigma f) f.N n u

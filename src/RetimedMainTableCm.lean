@@ -1,7 +1,6 @@
 module
 
 public import RetimedMainWalkCm
-import all RetimedMainWalkCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import PairedRuntimeBandQueueCm
-import all PairedRuntimeBandQueueCm
 
 @[expose] public section
 

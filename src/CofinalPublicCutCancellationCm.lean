@@ -3,7 +3,6 @@ module
 
 public import CofinalPublicWinningTailCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalPublicWinningTailCm
 import all ReachedPublicBlockReaderCm
 
 @[expose] public section

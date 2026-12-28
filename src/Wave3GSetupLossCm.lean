@@ -13,13 +13,6 @@ public import PhysicalRootedLaw
 public import PrivateVirtualUniform
 public import FairStoppedSuffix
 public import Batteries.Tactic.OpenPrivate
-import all CofinalIdealWinningFloorCm
-import all CofinalPrivateOversampleAdmissionCm
-import all CofinalMainPoolAdmissionCm
-import all CofinalChronologicalCleanAdmissionCm
-import all Wave3GConstantBatch
-import all Wave3GPrivateTenMask
-import all Wave3GPrivateTenCenteredVisit
 import all KalaiCompositeRow
 import all PhysicalRootedLaw
 import all PrivateVirtualUniform

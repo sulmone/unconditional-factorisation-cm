@@ -10,35 +10,55 @@ public import BitTapeTreeCubic
 public import BitTapePairCost
 public import Batteries.Tactic.OpenPrivate
 import all Wave3GConcreteGoldenStage2ReadyCm
-import all Wave3GConcreteGoldenStage4ViewBridgeCm
-import all Wave3GConcreteGoldenStage4ExecPackCm_draft
-import all NarrowOddCommitOrdinalRateCm
-import all CofinalWideDemandMeasureCm
 import all BitTapeTreeCubic
 import all BitTapePairCost
-import all PairedPrivateOrdinalMountCm
+public import PairedPrivateOrdinalMountCm
+public import CofinalWinningMixedCm
 import all CofinalWinningMixedCm
-import all MixedExpandedResidentMountCm
-import all HistoryDemandSurveyCm
+public import MixedExpandedResidentMountCm
+public import HistoryDemandSurveyCm
+public import CofinalMeasuredRadixWidthCm
 import all CofinalMeasuredRadixWidthCm
+public import Wave3GConcreteMainSetupBoundsCm
 import all Wave3GConcreteMainSetupBoundsCm
+public import CofinalPostNarrowRulesCm
 import all CofinalPostNarrowRulesCm
+public import PairedSubstitutionPeelCm
 import all PairedSubstitutionPeelCm
+public import CofinalPostNarrowRecipeSlotsCm
 import all CofinalPostNarrowRecipeSlotsCm
+public import CompactSourcePlanCm
 import all CompactSourcePlanCm
+public import CofinalNativeFieldFamilyCm
 import all CofinalNativeFieldFamilyCm
+public import CofinalLiveFieldFamilyCm
 import all CofinalLiveFieldFamilyCm
+public import CofinalPostNarrowArchiveCm
 import all CofinalPostNarrowArchiveCm
+public import CofinalPostNarrowProbeBooksCm
 import all CofinalPostNarrowProbeBooksCm
+public import CofinalCRTContextMountCm
 import all CofinalCRTContextMountCm
+public import CofinalMeasuredRadixBootCm
 import all CofinalMeasuredRadixBootCm
+public import CofinalWinningRecoveryBootCm
 import all CofinalWinningRecoveryBootCm
+public import CofinalWinningMeasuredBootCm
 import all CofinalWinningMeasuredBootCm
+public import CofinalRecoveryBootExecCm
 import all CofinalRecoveryBootExecCm
+public import CofinalMeasuredScalarBootExecCm
 import all CofinalMeasuredScalarBootExecCm
-import all CofinalNativePrivateLandingCm
-import all CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
+public import CofinalMainSignedSchedulerCm
+public import Wave3GConcreteGoldenStage2InstCm
 import all Wave3GConcreteGoldenStage2InstCm
+import all CofinalPostNarrowMultiRulesCm
+import all CofinalMixedInstallJunctionsCm
+import all CofinalMixedInstallBuffersCm
+import all CofinalMainSignedSchedulerCm
+import all MixedExpandedResidentMountCm
+import all PairedPrivateOrdinalMountCm
 
 public section
 
@@ -632,7 +652,7 @@ def fieldFamilyWork {N n : ℕ} (hdrLen archLen cap : ℕ) (σ Q r : ℕ) (seed 
   wCopy + 1 + (((wArch + 1 + wAdd) + 1 + 1) + 1 + wCall)
 
 /-- Exact closed-form work of `CofinalPostNarrowArchiveCm.block`. -/
-def archiveWork (old frontier : List CorrectedPrivateSurveyCm.Public) : ℕ :=
+@[expose] def archiveWork (old frontier : List CorrectedPrivateSurveyCm.Public) : ℕ :=
   let a := (CorrectedArchiveLedgerAppendCm.stream old).reverse
   let b := (CorrectedArchiveLedgerAppendCm.stream frontier).reverse
   let xs := old ++ frontier
@@ -642,7 +662,7 @@ def archiveWork (old frontier : List CorrectedPrivateSurveyCm.Public) : ℕ :=
       (4 * (tape tbl).length + 7)) + 1 + 3)
 
 /-- Exact closed-form work of `CofinalPostNarrowProbeBooksCm.block`. -/
-def booksWork (M W A : T) : ℕ :=
+@[expose] def booksWork (M W A : T) : ℕ :=
   (((((((3 * (tape W).length + 4) + 1 + (3 * (tape A).length + 4)) + 1 + TreeTapePairCm.fee W) + 1 +
       (3 * (tape M).length + 4)) + 1 + TreeTapePairCm.fee M) + 1 +
       (4 * (tape (MixedProbeBooksCm.input M W A)).length + 7)) + 1 + 1)
@@ -656,13 +676,13 @@ def familyInputWork (a b c main wide narrow : T) : ℕ :=
       (4 * (tape (CofinalMeasuredMixedInputsCm.input a b c main wide narrow)).length + 7)
 
 /-- Exact closed-form work of `CofinalCRTContextMountCm.block`. -/
-def contextsWork (packet : T) : ℕ :=
+@[expose] def contextsWork (packet : T) : ℕ :=
   (((ResidentTreeProjectionCm.fee [false, false] packet + 1 +
       ResidentTreeProjectionCm.fee [false, true] packet) + 1 +
       ResidentTreeProjectionCm.fee [true, false] packet) + 1 + 1)
 
 /-- Exact closed-form work of `CofinalMeasuredRadixBootCm.block`. -/
-def radixBootWork {N : ℕ} (lo firstLo firstHi limit k : ℕ) (f : T)
+@[expose] def radixBootWork {N : ℕ} (lo firstLo firstHi limit k : ℕ) (f : T)
     (rs : List (Record N)) : ℕ :=
   let header := tape (Survey.state (BandLowerDependenciesCm.bounds lo (FifthOwnRationalPopulation.rationalCutoff N)) 0 0)
   let data := (batch (HistoryDemandSurveyCm.mainFrame firstLo firstHi) rs).reverse
@@ -683,12 +703,12 @@ def radixBootWork {N : ℕ} (lo firstLo firstHi limit k : ℕ) (f : T)
   (wPrev + 1 + wSetup) + 1 + (room + 1)
 
 /-- Exact closed-form work of `CofinalRecoveryBootExecCm.constant`. -/
-def constantBootWork : ℕ :=
+@[expose] def constantBootWork : ℕ :=
   ((((((((1 + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 + 1) + 1 +
     (2 * (tape (Survey.state .nil 0 0)).length + 1)
 
 /-- Exact closed-form work of `CofinalWinningMeasuredBootCm.scalar`. -/
-def scalarBootWork (N k : ℕ) (f seedModel : T) (seedA : ℕ) : ℕ :=
+@[expose] def scalarBootWork (N k : ℕ) (f seedModel : T) (seedA : ℕ) : ℕ :=
   let pkt := CofinalCRTResidentContextsCm.output N N.size k f
   let wDec := Pair.cost (TreeIO.token (num seedA)) 0
     (BitZGate.fuel (TreeNumericPortCm.code false) (TreeIO.token (num seedA)) 0
@@ -2224,12 +2244,12 @@ open private main_fromSlot_inr_inr mainPort_nonCompact from Wave3GConcreteGolden
 open private batch_picked_receipt_eq from Wave3GConcreteGoldenStage2InstCm
 
 /-- Exact upper bound on Stage-2 `wRecT` in terms of `rowsT.length` and `M`. -/
-def stage2RecWorkCap (rowsLen M : ℕ) : ℕ :=
+@[expose] def stage2RecWorkCap (rowsLen M : ℕ) : ℕ :=
   CofinalPublicReceiptCostCm.receiptWork (rowsLen * (M + 1)) (rowsLen * M) rowsLen M
 
 /-- Exact upper bound on Stage-2 `wMainT` in terms of `keyWorkT`, `fare`, `loadPrice`,
 `rowsT.length`, `overhead`, `N.size`, and `top + fixed W (fuel N)`. -/
-def stage2MainWorkCap {N : ℕ} (keyWorkT fare loadPrice rowsLen overhead top W fuelN : ℕ) : ℕ :=
+@[expose] def stage2MainWorkCap {N : ℕ} (keyWorkT fare loadPrice rowsLen overhead top W fuelN : ℕ) : ℕ :=
   Wave3GConcreteStages23ExecCm.mainRestWork keyWorkT fare loadPrice
     (rowsLen * (overhead + N.size * (top + fixed W fuelN)))
 

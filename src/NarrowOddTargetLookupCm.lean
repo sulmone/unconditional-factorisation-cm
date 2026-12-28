@@ -4,8 +4,6 @@ module
 public import NarrowOddTargetRowsCm
 public import NarrowBandTargetDenseCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddTargetRowsCm
-import all NarrowBandTargetDenseCm
 import all NarrowBandTargetLookupCm
 import all BulkMarkedRadixCm
 

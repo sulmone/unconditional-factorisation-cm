@@ -4,7 +4,6 @@ module
 public import CoppersmithConstants
 public import LatePrivateCutoffs
 public import PhysicalUnmarkedLaw
-import all CoppersmithConstants
 import all LatePrivateCutoffs
 import all PhysicalUnmarkedLaw
 

@@ -3,7 +3,6 @@ module
 public import MainActualResidentDispatchCm
 public import MainResidentFloorDispatchCm
 public import Batteries.Tactic.OpenPrivate
-import all MainActualResidentDispatchCm
 import all MainResidentFloorDispatchCm
 
 @[expose] public section

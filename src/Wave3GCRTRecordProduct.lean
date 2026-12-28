@@ -2,7 +2,6 @@
 module
 
 public import Wave3GCRTRecoveredSquare
-import all Wave3GCRTRecoveredSquare
 
 @[expose] public section
 

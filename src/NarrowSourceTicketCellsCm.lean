@@ -30,9 +30,9 @@ structure Job where
   w : ℕ
   fit : key label < 2^w
 
-def packet (j : Job) := T.pair j.label.tree (num j.w)
-def output (j : Job) := Tickets.plain j.w [key j.label]
-def room (j : Job) := j.w+encodeFee j.label 3
+@[expose] def packet (j : Job) := T.pair j.label.tree (num j.w)
+@[expose] def output (j : Job) := Tickets.plain j.w [key j.label]
+@[expose] def room (j : Job) := j.w+encodeFee j.label 3
 
 private theorem fast : Fast packet room (fun j=>cells (output j)) := by
   have a : Fast packet room packet := Fast.input

@@ -3,9 +3,9 @@ module
 
 public import ReachedNarrowCertificatesCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedNarrowCertificatesCm
+public import ReachedBandPrivateDriverCm
 import all ReachedBandPrivateDriverCm
-import all PrivateMixedErasureDriverCm
+public import PrivateMixedErasureDriverCm
 
 public section
 

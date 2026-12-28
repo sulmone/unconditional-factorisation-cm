@@ -3,7 +3,6 @@ module
 
 public import ScheduledNativeClockCm
 public import BitYBackendRate
-import all ScheduledNativeClockCm
 import all BitYBackendRate
 
 @[expose] public section

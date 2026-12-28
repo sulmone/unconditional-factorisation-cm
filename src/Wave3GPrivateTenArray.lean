@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenCovered
-import all Wave3GPrivateTenCovered
 
 @[expose] public section
 

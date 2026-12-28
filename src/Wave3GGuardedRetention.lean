@@ -2,7 +2,6 @@
 module
 
 public import Wave3GAnchorRetention
-import all Wave3GAnchorRetention
 
 @[expose] public section
 

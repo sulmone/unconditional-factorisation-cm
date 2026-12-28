@@ -3,8 +3,6 @@ module
 
 public import Wave3GBulkCandidate
 public import Wave3GBulkAxisSpectral
-import all Wave3GBulkCandidate
-import all Wave3GBulkAxisSpectral
 
 @[expose] public section
 

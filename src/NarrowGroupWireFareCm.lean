@@ -3,8 +3,10 @@ module
 
 public import NarrowPaidGroupCensusCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowPaidGroupCensusCm
+public import NarrowCarrierRankWalkCm
 import all NarrowCarrierRankWalkCm
+import all NarrowCensusStartCm
+import all BandCandidateCm
 
 public section
 
@@ -29,8 +31,8 @@ set_option autoImplicit false
 set_option maxRecDepth 35000
 set_option maxHeartbeats 6500000
 
-def inputRoom (L C : ℕ) := L+4*C+2
-def headerRoom (L C : ℕ) := L+8*C+6
+@[expose] def inputRoom (L C : ℕ) := L+4*C+2
+@[expose] def headerRoom (L C : ℕ) := L+8*C+6
 def seedFare (L C : ℕ) :=
   TreeIO.cubic NarrowCensusStartCm.program (40*(inputRoom L C+headerRoom L C)+
     (L+2)^BitYSeed.exp fuel_num.fast+65)

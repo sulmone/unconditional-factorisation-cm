@@ -6,7 +6,6 @@ public import AuxiliaryPointDensity
 public import PhysicalAuxiliaryBaseCenter
 public import AuxiliaryOriginalPair
 public import PhysicalLateMainLaw
-import all Wave3GOrdinaryProfile
 import all AuxiliaryPointDensity
 import all PhysicalAuxiliaryBaseCenter
 import all AuxiliaryOriginalPair

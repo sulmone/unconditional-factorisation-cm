@@ -4,9 +4,6 @@ module
 public import Wave3GMainFloorAxes
 public import Wave3GMainFloorRational
 public import Wave3GMainWidenedRoom
-import all Wave3GMainFloorAxes
-import all Wave3GMainFloorRational
-import all Wave3GMainWidenedRoom
 
 @[expose] public section
 

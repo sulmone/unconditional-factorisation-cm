@@ -19,11 +19,11 @@ inductive PC where
   deriving DecidableEq
 instance : Fintype PC := ⟨{.read,.rewind,.done},by intro i; cases i <;> simp⟩
 
-def bank {α : Type} (source scratch : α) : Bool → α
+@[expose] def bank {α : Type} (source scratch : α) : Bool → α
   | false=>source
   | true=>scratch
 
-def digit (c : Cell) : Bool := c == .bit true
+@[expose] def digit (c : Cell) : Bool := c == .bit true
 
 def rule : Rule Bool Cell PC
   | .read,v => match v false with
@@ -63,7 +63,7 @@ private def port : Link Bool Compact.Stack where
   backward := by intro slot i h;cases slot <;> cases h; rfl
 
 def block := port.call rule .read .done stop
-def result (m : Store Compact.Stack Cell) : Store Compact.Stack Cell
+@[expose] def result (m : Store Compact.Stack Cell) : Store Compact.Stack Cell
   | .d=>bits ((m .d).map digit)
   | p=>m p
 

@@ -4,8 +4,6 @@ module
 public import NarrowIndexedSourcePlanCm
 public import Wave3GCompactProbeMount
 public import BitTapeTreeCubic
-import all NarrowIndexedSourcePlanCm
-import all Wave3GCompactProbeMount
 import all BitTapeTreeCubic
 
 @[expose] public section

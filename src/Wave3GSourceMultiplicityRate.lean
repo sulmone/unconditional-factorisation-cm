@@ -2,7 +2,6 @@
 module
 
 public import Wave3GSourceGuardPrice
-import all Wave3GSourceGuardPrice
 
 @[expose] public section
 

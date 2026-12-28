@@ -5,7 +5,6 @@ public import Stage2RelaxedDescentGlue
 public import AuxiliaryUniformDensity
 public import OriginalFieldLaw
 public import BitAuxiliaryReportRate
-import all Stage2RelaxedDescentGlue
 import all AuxiliaryUniformDensity
 import all OriginalFieldLaw
 import all BitAuxiliaryReportRate

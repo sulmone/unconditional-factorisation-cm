@@ -3,8 +3,6 @@ module
 
 public import Wave3GPositivePairs
 public import Wave3FFieldPools
-import all Wave3GPositivePairs
-import all Wave3FFieldPools
 
 @[expose] public section
 

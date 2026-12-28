@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainFloorAddress
 public import FifthChildRationalGrid
-import all Wave3GMainFloorAddress
 import all FifthChildRationalGrid
 
 @[expose] public section

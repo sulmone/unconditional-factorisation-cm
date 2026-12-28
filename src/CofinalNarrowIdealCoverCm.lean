@@ -3,8 +3,9 @@ module
 
 public import CofinalResidualColumnCountCm
 public import CofinalReachedIdealCoverCm
-import all CofinalResidualColumnCountCm
-import all CofinalReachedIdealCoverCm
+import all CofinalTypedTerminalAtomCm
+import all PrivateCompletionDictionaryCm
+import all RelaxedTerminalReaderCm
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ module
 public import Wave3GPrivateTenCenteredVisit
 public import FifthOwnRationalPopulation
 public import IntegerInputScales
-import all Wave3GPrivateTenCenteredVisit
 import all FifthOwnRationalPopulation
 import all IntegerInputScales
 

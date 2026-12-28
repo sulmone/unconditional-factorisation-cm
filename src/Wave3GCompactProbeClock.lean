@@ -5,10 +5,6 @@ public import Wave3GCompactProbePaid
 public import Wave3GCompactProbeRate
 public import Wave3GProbeVisitRate
 public import BitYCutoffCm
-import all Wave3GCompactProbePaid
-import all Wave3GCompactProbeRate
-import all Wave3GProbeVisitRate
-import all BitYCutoffCm
 
 @[expose] public section
 

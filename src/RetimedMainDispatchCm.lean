@@ -2,8 +2,6 @@ module
 
 public import RetimedMainTagCm
 public import RetimedMainTableCm
-import all RetimedMainTagCm
-import all RetimedMainTableCm
 
 @[expose] public section
 

@@ -6,9 +6,6 @@ public import WideDirectContextBlockCm
 public import WideReachedQueueArchiveCm
 public import Batteries.Tactic.OpenPrivate
 public import AuxiliaryReturnedIdealParity
-import all RelaxedReturnedColumnsCm
-import all WideDirectContextBlockCm
-import all WideReachedQueueArchiveCm
 import all AuxiliaryReturnedIdealParity
 import all RelaxedTerminalParityCm
 

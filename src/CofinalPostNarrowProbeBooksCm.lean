@@ -3,8 +3,6 @@ module
 
 public import CofinalPostNarrowArchiveCm
 public import TreeTapePairCm
-import all CofinalPostNarrowArchiveCm
-import all TreeTapePairCm
 
 public section
 
@@ -26,10 +24,10 @@ set_option synthInstance.maxSize 169000
 abbrev Full := Joined ⊕ Once.Port
 local instance : DecidableEq Full := Classical.decEq _
 
-def mainAt : Tape := CofinalWinningDriverCm.mainPort
+@[expose] def mainAt : Tape := CofinalWinningDriverCm.mainPort
   (.inl (.inl (CofinalMainResidentReadCm.corePort CompactSourcePlanCm.bookPort)))
-def wideAt : Tape := CofinalWidePortsMountCm.sourceAt (CofinalFreshAuxCm.port (.inl CompactSourcePlanCm.bookPort))
-def narrowAt : Tape := CofinalHistoryResidentMountCm.source CompactSourcePlanCm.bookPort
+@[expose] def wideAt : Tape := CofinalWidePortsMountCm.sourceAt (CofinalFreshAuxCm.port (.inl CompactSourcePlanCm.bookPort))
+@[expose] def narrowAt : Tape := CofinalHistoryResidentMountCm.source CompactSourcePlanCm.bookPort
 
 private def live (p : Pair.Port) : Joined := .inr (.inl p)
 private def scratch (p : Once.Port) : Full := .inr p
@@ -44,7 +42,7 @@ private def inside := (((((wide.seq narrow).seq pair).seq main).seq pair).seq sa
 
 def block : Block Joined := BitTape.Mod.Mount.hide inside
 
-def stored (r : Store Resident Cell) (payload : List Cell) (flag : List Cell) : Store Resident Cell
+@[expose] def stored (r : Store Resident Cell) (payload : List Cell) (flag : List Cell) : Store Resident Cell
   | .inl .x=>payload
   | .inl .second=>flag
   | p=>r p

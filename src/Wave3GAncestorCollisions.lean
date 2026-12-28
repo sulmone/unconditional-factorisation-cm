@@ -3,7 +3,6 @@ module
 
 public import Wave3GAncestorCofactor
 public import Mathlib.Data.Int.Interval
-import all Wave3GAncestorCofactor
 
 @[expose] public section
 

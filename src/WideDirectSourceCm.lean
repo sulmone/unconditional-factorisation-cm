@@ -4,10 +4,10 @@ public import WideRelaxedAuxShapeCm
 public import WideDirectDescentCm
 public import WideAuxSignedCm
 public import Batteries.Tactic.OpenPrivate
-import all WideRelaxedAuxShapeCm
-import all WideDirectDescentCm
-import all WideAuxSignedCm
+public import WideAuxSourceCm
 import all WideAuxSourceCm
+import all WideAuxSignedCm
+import all CappedPrivateDescendantDemandCm
 
 public section
 
@@ -36,7 +36,7 @@ variable {N W : ℕ} {c : Mount N}
 
 def block := Suspend.step prepare close WideDirectDescentCm.engine
 
-def price (c : Mount N) (W algCost occurrence i p : ℕ) (o : Outcome N Word) :=
+@[expose] def price (c : Mount N) (W algCost occurrence i p : ℕ) (o : Outcome N Word) :=
   WideAuxSignedCm.price c.field occurrence i p o (WideDirectDescentCm.price c W algCost)
 
 theorem run (ready : WideDirectCoefficientCm.Ready c W) (algCost : ℕ)

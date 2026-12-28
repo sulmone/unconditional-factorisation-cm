@@ -6,9 +6,7 @@ public import FreshSetupPhaseCm
 public import ExpandedRadixRecoveryCm
 public import BitTapeModMount
 public import Batteries.Tactic.OpenPrivate
-import all FreshAuxPoolCm
 import all FreshSetupPhaseCm
-import all ExpandedRadixRecoveryCm
 import all BitTapeModMount
 
 public section
@@ -33,12 +31,12 @@ set_option maxHeartbeats 3200000
 abbrev Base := FreshSetupPhaseCm.Tape
 abbrev Tape := Base ⊕ FreshAuxPoolCm.Slot
 
-def source : Base := .inl (.inl .x)
-def seed : Base := .inl (.inr (some false))
-def count : Base := .inl (.inr none)
-def archive : Base := .inl (.inr (some true))
+@[expose] def source : Base := .inl (.inl .x)
+@[expose] def seed : Base := .inl (.inr (some false))
+@[expose] def count : Base := .inl (.inr none)
+@[expose] def archive : Base := .inl (.inr (some true))
 
-def wrapSeedValue (s : T) : T :=
+@[expose] def wrapSeedValue (s : T) : T :=
   .pair .nil
     (.pair s.left
       (.pair s.right.left
@@ -130,7 +128,7 @@ theorem wrapSeed_exec (m : Store Base Cell) (s : T) (hs : m seed = TreeIO.tape s
         · have hBad := hOff.symm.trans (wrapLink.forward .second (.inr .second) rfl); cases hBad)
   exact BitTape.Mod.Mount.hide_exec (P := wrapInner) (hArm.seq hRun)
 
-def poolPort : FreshAuxPoolCm.Tape → Tape
+@[expose] def poolPort : FreshAuxPoolCm.Tape → Tape
   | .inl i => .inr i
   | .inr (.inl false) => .inl source
   | .inr (.inl true) => .inl seed
@@ -150,9 +148,9 @@ private theorem poolPort_inj : Function.Injective poolPort := by
   · cases i <;> cases j <;> cases h <;> rfl
 
 def pool := injection poolPort poolPort_inj
-def base := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
+@[expose] def base := injection (J := Tape) Sum.inl (fun _ _ => Sum.inl.inj)
 
-def start (m : Store Base Cell) : Store Tape Cell :=
+@[expose] def start (m : Store Base Cell) : Store Tape Cell :=
   Sum.elim m (fun _ => [])
 
 def drawFields := pool.drawSub FreshAuxPoolCm.block
@@ -161,7 +159,7 @@ private def clearSource := Block.clear source
 def probe := (((clearSource.seq keepArchive).seq wrapSeed).draw.seq
   (probeLink.drawSub CompactProbeArchiveCm.block))
 
-def present (v : View Tape Cell) := (v (.inl archive)).isSome
+@[expose] def present (v : View Tape Cell) := (v (.inl archive)).isSome
 private def noRows := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw
 def block := drawFields.seq (Draw.Block.choose present (base.drawSub probe) noRows)
 

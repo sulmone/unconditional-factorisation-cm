@@ -3,8 +3,7 @@ module
 public import SolverItineraryJoinCm
 public import ReachedSignedEvaluatorCm
 public import Batteries.Tactic.OpenPrivate
-import all SolverItineraryJoinCm
-import all ReachedSignedEvaluatorCm
+public import ArchivePrefixSolveCm
 import all ArchivePrefixSolveCm
 
 public section
@@ -91,7 +90,7 @@ theorem sparse_exec (residentBook : T) (rs : List Request) (limit retained : ℕ
 abbrev SignedTape := SelectedRationalRootsCm.Tape ReachedSignedEvaluatorCm.Arithmetic
 abbrev Tape := ArchivePrefixSolveCm.Tape ⊕ SignedTape
 
-def bank (a : Store ArchivePrefixSolveCm.Tape Cell) (s : Store SignedTape Cell) : Store Tape Cell :=
+@[expose] def bank (a : Store ArchivePrefixSolveCm.Tape Cell) (s : Store SignedTape Cell) : Store Tape Cell :=
   Sum.elim a s
 
 private def replyCopy : Link Pad.Stack Tape where

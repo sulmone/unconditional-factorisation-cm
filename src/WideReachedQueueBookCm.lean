@@ -4,8 +4,6 @@ module
 public import WideReachedTreeDebitCm
 public import WideRetimedMainQueueCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedTreeDebitCm
-import all WideRetimedMainQueueCm
 import all RelaxedTerminalReaderCm
 
 @[expose] public section

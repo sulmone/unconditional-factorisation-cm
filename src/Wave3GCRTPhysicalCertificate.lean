@@ -3,8 +3,6 @@ module
 
 public import Wave3GCRTReducedSwitch
 public import PrivateLedgerColumnCm
-import all Wave3GCRTReducedSwitch
-import all PrivateLedgerColumnCm
 
 @[expose] public section
 

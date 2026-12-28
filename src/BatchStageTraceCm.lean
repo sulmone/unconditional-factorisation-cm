@@ -19,7 +19,7 @@ inductive Phase where
   | setup | cascade | auxiliary | sparse | reconstruction
   deriving DecidableEq
 
-instance : Fintype Phase :=
+@[expose] instance : Fintype Phase :=
   ⟨{.setup, .cascade, .auxiliary, .sparse, .reconstruction}, by intro i; cases i <;> simp⟩
 
 structure Stage (I : Type) where
@@ -29,7 +29,7 @@ structure Stage (I : Type) where
 
 abbrev Tape (I : Type) := Phase ⊕ I
 
-def store {I : Type} (failed : Option Phase) (s : Store I Cell) : Store (Tape I) Cell
+@[expose] def store {I : Type} (failed : Option Phase) (s : Store I Cell) : Store (Tape I) Cell
   | .inl phase => if failed = some phase then [.bit true] else []
   | .inr i => s i
 

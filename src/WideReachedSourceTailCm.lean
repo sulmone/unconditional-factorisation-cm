@@ -3,8 +3,6 @@ module
 
 public import WideReachedSuffixDebitCm
 public import WideReachedSourceLossCm
-import all WideReachedSuffixDebitCm
-import all WideReachedSourceLossCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPaidCapture
-import all Wave3GPrivateTenPaidCapture
 
 @[expose] public section
 

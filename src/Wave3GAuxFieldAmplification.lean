@@ -3,7 +3,6 @@ module
 
 public import CoppersmithConstants
 public import LatePrivateCutoffs
-import all CoppersmithConstants
 import all LatePrivateCutoffs
 
 @[expose] public section

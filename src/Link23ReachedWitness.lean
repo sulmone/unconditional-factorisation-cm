@@ -3,7 +3,6 @@ module
 
 public import Link23PrintedWitness
 public import FifthChildPointCase
-import all Link23PrintedWitness
 import all FifthChildPointCase
 
 @[expose] public section

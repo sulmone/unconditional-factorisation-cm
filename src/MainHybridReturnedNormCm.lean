@@ -2,8 +2,6 @@ module
 
 public import MainHybridParityCm
 public import MainReachedFrameNormCm
-import all MainHybridParityCm
-import all MainReachedFrameNormCm
 
 @[expose] public section
 

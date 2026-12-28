@@ -3,7 +3,6 @@ module
 
 public import CofinalClockedBatchCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalClockedBatchCm
 import all CompiledBatchCm
 
 @[expose] public section

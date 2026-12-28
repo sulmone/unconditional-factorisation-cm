@@ -3,8 +3,6 @@ module
 
 public import MainMarkedOctaveActualLevelCm
 public import MainMarkedOctavePricesCm
-import all MainMarkedOctaveActualLevelCm
-import all MainMarkedOctavePricesCm
 
 @[expose] public section
 

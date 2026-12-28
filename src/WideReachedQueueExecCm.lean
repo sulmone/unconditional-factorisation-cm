@@ -3,8 +3,6 @@ module
 
 public import WideReachedQueueBookCm
 public import WideMainJobQueueCm
-import all WideReachedQueueBookCm
-import all WideMainJobQueueCm
 
 @[expose] public section
 

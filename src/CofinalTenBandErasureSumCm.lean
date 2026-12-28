@@ -4,9 +4,6 @@ module
 public import ReachedTenMaskDebitCm
 public import TenScreenGatePriceCm
 public import TenScreenNumericSupplyCm
-import all ReachedTenMaskDebitCm
-import all TenScreenGatePriceCm
-import all TenScreenNumericSupplyCm
 
 @[expose] public section
 

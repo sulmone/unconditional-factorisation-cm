@@ -3,8 +3,6 @@ module
 
 public import MainTenSourceErasureRateCm
 public import MainMarkedExactReaderIterationCm
-import all MainTenSourceErasureRateCm
-import all MainMarkedExactReaderIterationCm
 
 @[expose] public section
 

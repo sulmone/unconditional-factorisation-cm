@@ -3,9 +3,8 @@ module
 public import MainSettledAccessorCm
 public import InitialMainSignedLedgerCm
 public import FairStoppedSuffix
-import all MainSettledAccessorCm
 import all FairStoppedSuffix
-import all CappedPrivateDescendantSlotCm
+public import CappedPrivateDescendantSlotCm
 
 @[expose] public section
 

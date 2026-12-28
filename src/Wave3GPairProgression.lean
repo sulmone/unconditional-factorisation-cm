@@ -4,9 +4,6 @@ module
 public import Wave3GScalarProgression
 public import Wave3GAncestorReindex
 public import Wave3GProjectedSignedScore
-import all Wave3GScalarProgression
-import all Wave3GAncestorReindex
-import all Wave3GProjectedSignedScore
 
 @[expose] public section
 

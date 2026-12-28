@@ -4,8 +4,6 @@ module
 public import BandCandidateArchiveCm
 public import MultiFieldAlignmentCm
 public import BitYFlagReduce
-import all BandCandidateArchiveCm
-import all MultiFieldAlignmentCm
 import all BitYFlagReduce
 
 public section
@@ -34,14 +32,14 @@ structure Archive where
   rational : Report
   algebraic : Report
 
-noncomputable def Archive.metadata (a : Archive) : T :=
+@[expose] noncomputable def Archive.metadata (a : Archive) : T :=
   .pair (num a.field) (.pair (BitYPublic.Floor.Rank.encode a.point)
     (.pair (.bit a.bulk) (.pair (num a.parent) (num a.slope))))
 
-noncomputable def Archive.tree (a : Archive) : T :=
+@[expose] noncomputable def Archive.tree (a : Archive) : T :=
   BandCandidateArchiveCm.row a.metadata a.rational a.algebraic
 
-noncomputable def fromCandidate {N : ℕ} (bulk : Bool) (field : ℕ)
+@[expose] noncomputable def fromCandidate {N : ℕ} (bulk : Bool) (field : ℕ)
     (R : BitYSource.Rank.Request N) (i : ℕ) (rat alg : Report) : Archive :=
   ⟨field, (R.job i).v, bulk, R.s.q, R.s.slope, rat, alg⟩
 
@@ -50,28 +48,28 @@ theorem fromCandidate_tree {N : ℕ} (bulk : Bool) (field : ℕ)
     (fromCandidate bulk field R i rat alg).tree =
       BandCandidateArchiveCm.row (BandCandidateCm.metadata bulk field R i) rat alg := by rfl
 
-def rationalFactors (a : Archive) : SmallPart.Factors :=
+@[expose] def rationalFactors (a : Archive) : SmallPart.Factors :=
   if a.bulk then a.rational.factors else (a.parent, 1) :: a.rational.factors
 
-def rationalEntries (a : Archive) : List (Entry Column) :=
+@[expose] def rationalEntries (a : Archive) : List (Entry Column) :=
   (rationalFactors a).map fun (p, e) => (.rational p, (e : ZMod 2))
 
 structure Request where
   archive : Archive
   other : List (Entry Column)
 
-noncomputable def input (r : Request) : T :=
+@[expose] noncomputable def input (r : Request) : T :=
   .pair r.archive.tree (BitYFlag.pack Column.code r.other)
 
-noncomputable def room (r : Request) : ℕ :=
+@[expose] noncomputable def room (r : Request) : ℕ :=
   (BitFlagScan.walk BitFlagScan.pair r.archive.rational.factors).bits +
     r.archive.parent.size + r.other.length + (r.other.map (fun p => (p.1.code).size)).sum + 1
 
-def entries (r : Request) : List (Entry Column) := rationalEntries r.archive ++ r.other
+@[expose] def entries (r : Request) : List (Entry Column) := rationalEntries r.archive ++ r.other
 
-noncomputable def flags (r : Request) : List Column := SparseParityRuns.flags Column.code (entries r)
+@[expose] noncomputable def flags (r : Request) : List Column := SparseParityRuns.flags Column.code (entries r)
 
-noncomputable def codes (r : Request) : List ℕ := (flags r).map Column.code
+@[expose] noncomputable def codes (r : Request) : List ℕ := (flags r).map Column.code
 
 private theorem archiveFast : Fast input room (fun r => r.archive.tree) :=
   (Fast.input (e := input) (w := room)).left
@@ -193,7 +191,7 @@ theorem physical (r : Request) :
       (TreeIO.state (BitYPrivate.listTree num (codes r)) false) (price r) :=
   TreeIO.one (Call.body (((counted r _).mk Within.literal).mono (by omega)))
 
-def rationalExponent (p : ℕ) (fs : SmallPart.Factors) : ℕ :=
+@[expose] def rationalExponent (p : ℕ) (fs : SmallPart.Factors) : ℕ :=
   (fs.map fun f => if f.1 = p then f.2 else 0).sum
 
 private theorem rational_weight (p : ℕ) (fs : SmallPart.Factors) :

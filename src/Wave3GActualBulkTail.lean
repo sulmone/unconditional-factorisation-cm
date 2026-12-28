@@ -6,11 +6,6 @@ public import Wave3GBulkSiteRates
 public import Wave3GBulkNearMoment
 public import Wave3GBulkFarMoment
 public import Wave3GBulkSingleMoment
-import all Wave3GBulkFibreTail
-import all Wave3GBulkSiteRates
-import all Wave3GBulkNearMoment
-import all Wave3GBulkFarMoment
-import all Wave3GBulkSingleMoment
 
 @[expose] public section
 

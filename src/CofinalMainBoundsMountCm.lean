@@ -4,9 +4,7 @@ module
 public import CofinalMainSignedContextCm
 public import ExactAuxJobListCm
 public import ResidentTreeProjectionCm
-import all CofinalMainSignedContextCm
-import all ExactAuxJobListCm
-import all ResidentTreeProjectionCm
+import all ExactAuxJobCodecCm
 
 public section
 
@@ -28,10 +26,10 @@ set_option synthInstance.maxSize 130000
 abbrev Core := CofinalMainSignedContextCm.Tape
 abbrev Tape := Core ⊕ Unit
 
-def sourcePort : Tape := .inr ()
-def limitsPort : Tape := .inl boundsPort
+@[expose] def sourcePort : Tape := .inr ()
+@[expose] def limitsPort : Tape := .inl boundsPort
 
-def port : ResidentTreeProjectionCm.Tape→Tape
+@[expose] def port : ResidentTreeProjectionCm.Tape→Tape
   | .inl p => .inl (.inr (.inr p))
   | .inr false => sourcePort
   | .inr true => limitsPort
@@ -45,7 +43,7 @@ private theorem port_injective : Function.Injective port := by
 
 def project := injection port port_injective
 
-def path : List Bool := [true,false,false]
+@[expose] def path : List Bool := [true,false,false]
 
 def block := project.subcall (ResidentTreeProjectionCm.block path)
 

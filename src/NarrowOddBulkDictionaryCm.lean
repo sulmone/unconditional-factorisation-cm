@@ -3,8 +3,6 @@ module
 
 public import NarrowOddShellParityCm
 public import BulkMarkedBatchJoinCm
-import all NarrowOddShellParityCm
-import all BulkMarkedBatchJoinCm
 
 @[expose] public section
 

@@ -10,10 +10,6 @@ public import LinearCoefficientFibre
 public import Mathlib.Algebra.Order.Field.GeomSum
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.GroupTheory.Coset.Basic
-import all BezoutSublatticeEquidist
-import all DiscreteGaussianPoisson
-import all PaleyZygmundBoosting
-import all BoundedMultiplicitySmooth
 import all GaussianContent
 import all LinearCoefficientFibre
 

@@ -3,8 +3,6 @@ module
 
 public import MainMarkedOctaveAggregateCm
 public import MainMarkedOctaveLevelCm
-import all MainMarkedOctaveAggregateCm
-import all MainMarkedOctaveLevelCm
 
 @[expose] public section
 

@@ -6,11 +6,6 @@ public import CofinalOddFieldExtrasRateCm
 public import CofinalFormedSparseQuotaCm
 public import Wave3GSparseFiniteLossCm
 public import Wave3GSetupLossCm
-import all CofinalActualOddRankSurplusCm
-import all CofinalOddFieldExtrasRateCm
-import all CofinalFormedSparseQuotaCm
-import all Wave3GSparseFiniteLossCm
-import all Wave3GSetupLossCm
 
 @[expose] public section
 

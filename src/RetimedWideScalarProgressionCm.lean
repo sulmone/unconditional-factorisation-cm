@@ -3,8 +3,6 @@ module
 
 public import RetimedWideScalarDensityCm
 public import Wave3GMainTerminalProgression
-import all RetimedWideScalarDensityCm
-import all Wave3GMainTerminalProgression
 
 @[expose] public section
 

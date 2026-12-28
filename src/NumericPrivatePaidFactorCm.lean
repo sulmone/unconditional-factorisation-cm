@@ -3,12 +3,17 @@ module
 
 public import NumericPrivatePaidTraceCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivatePaidTraceCm
+public import ScheduledPrivateTraceCm
 import all ScheduledPrivateTraceCm
+public import NumericFullPrivateTraceCm
 import all NumericFullPrivateTraceCm
+public import ScheduledPrivateFactorCm
 import all ScheduledPrivateFactorCm
+public import TenScreenLiveSlotCm
 import all TenScreenLiveSlotCm
+public import NumericFullPrivateSlotCm
 import all NumericFullPrivateSlotCm
+public import ChronologicalPrivateSlotCm
 import all ChronologicalPrivateSlotCm
 
 public section

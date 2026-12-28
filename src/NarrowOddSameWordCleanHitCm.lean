@@ -3,8 +3,6 @@ module
 
 public import NarrowOddSelectorMissCm
 public import NarrowOddActualSourceCoverageCm
-import all NarrowOddSelectorMissCm
-import all NarrowOddActualSourceCoverageCm
 
 @[expose] public section
 

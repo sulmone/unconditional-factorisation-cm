@@ -3,8 +3,6 @@ module
 
 public import WideReachedFixedPrefixCm
 public import WideReachedExportRateCm
-import all WideReachedFixedPrefixCm
-import all WideReachedExportRateCm
 
 @[expose] public section
 

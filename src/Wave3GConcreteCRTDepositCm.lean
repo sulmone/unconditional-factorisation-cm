@@ -5,10 +5,6 @@ public import ReachedNarrowCRTSelectedDepositCm
 public import CofinalCRTSelectedRationalUnitsCm
 public import CofinalCRTActualMultiReceiptsCm
 public import Wave3GEndToEndTraceCm
-import all ReachedNarrowCRTSelectedDepositCm
-import all CofinalCRTSelectedRationalUnitsCm
-import all CofinalCRTActualMultiReceiptsCm
-import all Wave3GEndToEndTraceCm
 
 @[expose] public section
 

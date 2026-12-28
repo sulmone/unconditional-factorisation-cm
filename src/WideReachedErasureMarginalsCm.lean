@@ -4,8 +4,6 @@ module
 public import WideReachedQueueMarginalCm
 public import WideReachedErasureRetentionCm
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedQueueMarginalCm
-import all WideReachedErasureRetentionCm
 import all PrivateRadixTableCm
 
 @[expose] public section

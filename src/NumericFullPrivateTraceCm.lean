@@ -5,11 +5,13 @@ public import ScheduledFullPrivateTraceCm
 public import NumericFullPrivateSlotCm
 public import CompletedPrivateProvenanceCm
 public import Batteries.Tactic.OpenPrivate
-import all ScheduledFullPrivateTraceCm
-import all NumericFullPrivateSlotCm
-import all CompletedPrivateProvenanceCm
+public import ScheduledPrivateTraceCm
 import all ScheduledPrivateTraceCm
+public import ScheduledPrivateFactorCm
 import all ScheduledPrivateFactorCm
+import all NumericFullPrivateSlotCm
+import all ScheduledChronologicalPrivateCm
+import all FullPrivateParityCm
 
 public section
 
@@ -43,12 +45,12 @@ inductive Trace (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (k : ℕ) (I 
         (initial v.row.endpoint.a v.positive) middle = some (v.response, tail))
       (rest : Trace rh grh k I caps vs tail after) : Trace rh grh k I caps (v::vs) before after
 
-def kept (v : Visit I) := v.response.map (ScheduledFullPrivateSlotCm.row v.row)
+@[expose] def kept (v : Visit I) := v.response.map (ScheduledFullPrivateSlotCm.row v.row)
 
-def rows (vs : List (Visit I)) :=
+@[expose] def rows (vs : List (Visit I)) :=
   (ScheduledPrivateTraceCm.kept vs).map FullPrivateParityCm.augmented
 
-def entries (vs : List (Visit I)) (complete : Fin vs.length → Bool) : List CompletedPrivatePrefixCm.Entry :=
+@[expose] def entries (vs : List (Visit I)) (complete : Fin vs.length → Bool) : List CompletedPrivatePrefixCm.Entry :=
   (CompletedPrivateProvenanceCm.entries vs complete).map
     (fun p => (FullPrivateParityCm.augmented p.1, p.2))
 

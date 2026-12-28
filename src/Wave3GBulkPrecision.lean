@@ -4,8 +4,6 @@ module
 public import Wave3GExactTilt
 public import Wave3GPhysicalPairLaw
 public import OriginalMainProxyRadial
-import all Wave3GExactTilt
-import all Wave3GPhysicalPairLaw
 import all OriginalMainProxyRadial
 
 @[expose] public section

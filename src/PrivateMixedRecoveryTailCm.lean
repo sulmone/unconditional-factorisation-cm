@@ -5,10 +5,12 @@ public import PrivateMixedRationalTailCm
 public import PrivateMixedScalarRecoveryCm
 public import ResidentRecipeRecoveryMountCm
 public import ReachedCRTOutcomeCloseCm
-import all PrivateMixedRationalTailCm
-import all PrivateMixedScalarRecoveryCm
 import all ResidentRecipeRecoveryMountCm
 import all ReachedCRTOutcomeCloseCm
+import all PrivateMixedSparsePortCm
+import all PrivateMixedRationalRunCm
+import all PrivateMixedScalarRecoveryCm
+import all PrivateMixedRationalTailCm
 
 public section
 
@@ -51,7 +53,7 @@ def bank (live : Store Live Cell) (s : Local) : Store Tape Cell
   | .inr (.inr (.inr (.inr (.inl i))))=>s.recipe i
   | .inr (.inr (.inr (.inr (.inr i))))=>s.product i
 
-def compactAt (i : Compact.Stack) : Tape := .inr (.inl i)
+@[expose] def compactAt (i : Compact.Stack) : Tape := .inr (.inl i)
 private def rationalAt (i : Rational) : Tape := .inr (.inr (.inl i))
 private def scalarAt (i : Scalar) : Tape := .inr (.inr (.inr (.inl i)))
 private def recipeAt (i : Recipe) : Tape := .inr (.inr (.inr (.inr (.inl i))))
@@ -262,7 +264,7 @@ structure Windows where
 def scalarRoot {N : ℕ} [NeZero N] (start : ZMod N) (rs : List (ReachedRow N)) (reply : Pick.Answer) :=
   SelectedRationalRootsCm.privateRoot start (rs.map fun r=>some r.row.original.scalar) reply
 
-def result {N : ℕ} [NeZero N] (A : ℕ) (privateRoot : ZMod N) (ps : List (MultiFieldFoldCm.Packet N)) :
+@[expose] def result {N : ℕ} [NeZero N] (A : ℕ) (privateRoot : ZMod N) (ps : List (MultiFieldFoldCm.Packet N)) :
     Outcome N (ZMod N)→Option ℕ
   | .failed=>none
   | .factor d _=>some d

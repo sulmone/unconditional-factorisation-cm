@@ -2,7 +2,6 @@ module
 
 public import BitTapeClockCm
 public import BitYDegrees
-import all BitTapeClockCm
 import all BitYDegrees
 
 @[expose] public section

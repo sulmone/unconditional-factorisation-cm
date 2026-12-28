@@ -3,8 +3,9 @@ module
 
 public import WideRuleProjectionCm
 public import BitTapePackWire
-import all WideRuleProjectionCm
 import all BitTapePackWire
+import all OrderedPhysicalPeelCm
+import all WideRuleProjectionCm
 
 public section
 
@@ -22,7 +23,7 @@ set_option maxHeartbeats 2400000
 
 abbrev Port := Walk.Port ⊕ Walk.Port
 
-def bank (wide narrow : Store Walk.Port Cell) : Store Port Cell := Sum.elim wide narrow
+@[expose] def bank (wide narrow : Store Walk.Port Cell) : Store Port Cell := Sum.elim wide narrow
 
 private def catLink : Link Once.Port Port where
   toSlot | .x => some (.inl .src) | .out => some (.inr .src)

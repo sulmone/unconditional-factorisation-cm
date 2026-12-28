@@ -2,18 +2,28 @@
 module
 
 public import Wave3GConcreteGoldenMasterCloseFinalMid1Cm
-import all Wave3GConcreteGoldenMasterCloseFinalMid1Cm
 import all Wave3GConcreteMainSetupBoundsCm
-import all ExpandedSignedParityCm
+public import ExpandedSignedParityCm
 import all InstalledSetupCopyCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalMainSignedSchedulerCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalMainSignedSchedulerCm
 import all CofinalHistoryJobsMountCm
-import all CofinalNativePrivateLandingCm
+public import CofinalNativePrivateLandingCm
 import all RelaxedAnchorWitnessCm
 import all MainFloorReturnedParityCm
+import all ExpandedLedgerSurveyCm
+import all RetimedMainSigmaFrameCm
+import all ExpandedPublicWalkCm
+import all PrivateDescendantTagsCm
+import all CofinalMainSignedSchedulerCm
+import all PrivateThenSetupCm
+import all ExpandedSignedParityCm
+import all CofinalGroupedAndWideCm
+import all GroupedAuxAfterMainCm
+import all CofinalNativePrivateLandingCm
+import all Wave3GConcreteGoldenMasterCloseFinalMid1Cm
 
 @[expose] public section
 

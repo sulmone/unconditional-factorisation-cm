@@ -3,8 +3,14 @@ module
 
 public import CofinalOddLiveRationalOrderCm
 public import NarrowOddHistoryTwoPassCm
-import all CofinalOddLiveRationalOrderCm
-import all NarrowOddHistoryTwoPassCm
+import all NarrowOddHistoryCallbackCm
+import all PairedSubstitutionPeelCm
+import all CorrectedBandTargetQueueCm
+import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all PrivateSeededPairedBandsCm
+import all RuntimeBandJobFramesCm
+import all HistoryDemandLiveInputCm
 
 @[expose] public section
 

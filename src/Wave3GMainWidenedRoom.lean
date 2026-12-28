@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainTerminalRoom
-import all Wave3GMainTerminalRoom
 
 @[expose] public section
 

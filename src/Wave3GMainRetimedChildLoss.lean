@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedIncidence
-import all Wave3GMainRetimedIncidence
 
 @[expose] public section
 

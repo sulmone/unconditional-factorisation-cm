@@ -4,9 +4,6 @@ module
 public import Wave3GBulkCandidate
 public import Wave3GGuardedBulk
 public import Wave3GAncestorFiniteDebit
-import all Wave3GBulkCandidate
-import all Wave3GGuardedBulk
-import all Wave3GAncestorFiniteDebit
 
 @[expose] public section
 

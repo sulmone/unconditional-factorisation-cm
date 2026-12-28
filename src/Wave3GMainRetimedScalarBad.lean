@@ -24,7 +24,6 @@ SOFTWARE.
 module
 
 public import Wave3GMainRetimedTypical
-import all Wave3GMainRetimedTypical
 import all Wave3GTerminalLaw
 
 @[expose] public section

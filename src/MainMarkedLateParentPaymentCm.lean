@@ -4,9 +4,6 @@ module
 public import MainMarkedFibreParentMeanCm
 public import MainMarkedPhysicalLateErasureCm
 public import MainMarkedOwnMassCm
-import all MainMarkedFibreParentMeanCm
-import all MainMarkedPhysicalLateErasureCm
-import all MainMarkedOwnMassCm
 
 @[expose] public section
 

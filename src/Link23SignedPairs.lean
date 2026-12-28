@@ -2,7 +2,6 @@
 module
 
 public import Link23AsymptoticClosure
-import all Link23AsymptoticClosure
 
 @[expose] public section
 

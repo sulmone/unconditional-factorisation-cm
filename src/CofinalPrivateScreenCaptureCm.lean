@@ -3,8 +3,6 @@ module
 
 public import CofinalPrivateScreenDebitCm
 public import NumericPrivateVisitNormCm
-import all CofinalPrivateScreenDebitCm
-import all NumericPrivateVisitNormCm
 
 @[expose] public section
 

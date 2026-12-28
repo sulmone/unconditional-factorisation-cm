@@ -10,19 +10,12 @@ public import ReachedNarrowCRTWideRulesCm
 public import MixedResidentFamilyCm
 public import NarrowOddCommittedHistoryCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenStage4Cm
-import all Wave3GConcreteGoldenStage3InstCm
-import all CofinalCRTActualMultiReceiptsCm
-import all CofinalCRTResidentContextsCm
-import all CofinalOddArchiveRootReceiptCm
-import all ReachedNarrowCRTWideRulesCm
-import all MixedResidentFamilyCm
-import all NarrowOddCommittedHistoryCm
+public import Wave3GConcreteOpeningWiringCm
 import all Wave3GConcreteOpeningWiringCm
-import all PrivateThenSetupCm
-import all GroupedAuxAfterMainCm
-import all CofinalGroupedAndWideCm
-import all CofinalNativePrivateLandingCm
+public import PrivateThenSetupCm
+public import GroupedAuxAfterMainCm
+public import CofinalGroupedAndWideCm
+public import CofinalNativePrivateLandingCm
 
 public section
 
@@ -133,7 +126,7 @@ attribute [local irreducible]
 /-! ## Section 1. Concrete `.sparse` Phase Predicate, Discharged Room Bound & Unpack -/
 
 /-- Zero-row fallback `Ledger N` used when `guardedSparseLedger` trips a depth or count guard. -/
-def emptyLedger (N : ℕ) : Ledger N where
+@[expose] def emptyLedger (N : ℕ) : Ledger N where
   resident := {
     erasure := fun _ => []
     wide := []
@@ -185,11 +178,11 @@ theorem sparseStepReader_depth_le {N : ℕ} (l : Ledger N) :
 
 /-- Coin-depth budget allocated to `rawTailS` and to `sparsePacketLen` after `rMainPool`:
 `2 * sparseTailBudget column fresh N ≤ fresh - (rMainPool N (B column)).depth`. -/
-def sparseTailBudget (column : Parameters) (fresh N : ℕ) [NeZero N] : ℕ :=
+@[expose] def sparseTailBudget (column : Parameters) (fresh N : ℕ) [NeZero N] : ℕ :=
   (fresh - (rMainPool N (B column)).depth) / 2
 
 /-- Depth-guarded Stage 1–3 prefix tail reader for `.sparse`. -/
-def guardedSparseTail
+@[expose] def guardedSparseTail
     {N : ℕ} [NeZero N] (column : Parameters) (fresh : ℕ) {CS : Type} (dfltCS : CS)
     (rawTailS : CofinalIdealPrivatePrefixCm.Result × Option CofinalRetimedFieldLawCm.Raw → Reader CS)
     (p : CofinalIdealPrivatePrefixCm.Result × Option CofinalRetimedFieldLawCm.Raw) : Reader CS :=
@@ -198,7 +191,7 @@ def guardedSparseTail
 /-- Count- and packet-depth-guarded ledger for `.sparse`: checks
 `32 * units (B privateRates) N ≤ l.count`, `l.records.length ≤ 64 * units (B privateRates) N`,
 and `sparsePacketLen l.records l.count ≤ cap`, falling back to `emptyLedger N` otherwise. -/
-def guardedSparseLedger {N : ℕ} (privateRates : Parameters) (cap : ℕ) (l : Ledger N) : Ledger N :=
+@[expose] def guardedSparseLedger {N : ℕ} (privateRates : Parameters) (cap : ℕ) (l : Ledger N) : Ledger N :=
   if 32 * LatePrivateCutoffs.units (B privateRates) N ≤ l.count ∧
       l.records.length ≤ 64 * LatePrivateCutoffs.units (B privateRates) N ∧
       Wave3GSparseFiniteLossCm.sparsePacketLen l.records l.count ≤ cap
@@ -224,7 +217,7 @@ theorem sparseStepReader_guarded_depth_le {N : ℕ} (privateRates : Parameters) 
 
 /-- Concrete `.sparse` phase fault predicate mounting `goldenSparseBad` on `pfxOfTail` +
 `guardedSparseTail`, `guardedSparseLedger`, and `admitOnTail (B privateRates) (ζ privateRates) excl`. -/
-def concreteSparseBad
+@[expose] def concreteSparseBad
     (rh : RiemannHypothesis) (grh : PaperTheorem.PrimitiveDirichletGRH)
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (before fresh : ℕ)
@@ -554,7 +547,7 @@ theorem not_concreteSparseBad_unpack
 
 /-- Concrete multi-field `Family (u * v) (m + 2)` assembled directly from a `SetupOpened` witness
 (`Main` at slot `0`, `Wide` at slot `1`, and `GroupedAux` accepted fields at slots `2 .. m + 2`). -/
-def concreteFamilyOfOpened
+@[expose] def concreteFamilyOfOpened
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -575,7 +568,7 @@ def concreteFamilyOfOpened
 
 /-- Canonical `keep` predicate family for `concreteFamilyOfOpened setupOut`, matching
 `LateUniformProbeFamily.usable`. -/
-def concreteKeepFn
+@[expose] def concreteKeepFn
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -588,7 +581,7 @@ def concreteKeepFn
 
 /-- Merged compact probe book tree for `concreteFamilyOfOpened setupOut`, matching
 `MixedResidentFamilyCm.ready` and `CofinalMixedInstallExecCm.Input.resident`. -/
-def concreteMergedBook
+@[expose] def concreteMergedBook
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -793,7 +786,7 @@ theorem concreteFamily_slot_guards
 
 /-- Canonical list of all `m + 3` recipe slots `[none, some 0, some 1, ..., some (m + 1)]` on
 `F : Family N (m + 2)`, matching `CofinalPostNarrowRecipeSlotsCm.recipeTokens (m + 1)`. -/
-def concreteRecipeSlots {N m : ℕ} (F : Family N (m + 2)) (body : T) (columns : ℕ)
+@[expose] def concreteRecipeSlots {N m : ℕ} (F : Family N (m + 2)) (body : T) (columns : ℕ)
     (ready : BitYFlag.Ready F body columns) :
     List (ResidentRecipeQueueCm.Source N (m + 2) F body) :=
   ((none : FieldSlot (m + 2)) :: (List.finRange (m + 2)).map some).map
@@ -1134,7 +1127,7 @@ theorem concrete_rough_below_rationalCutoff_eventual :
 /-! ### Concrete `CofinalActualOddColumnSupportCm.Fields` & Eventual Sparse `Quota` from `SetupOpened` -/
 
 /-- Map an ordinal `idx : ℕ` (with `2 ≤ idx < m + 3`) to its GroupedAux `FieldSlot m`. -/
-def narrowFieldSlotOfOrdinal (m idx : ℕ) : FieldSlot m :=
+@[expose] def narrowFieldSlotOfOrdinal (m idx : ℕ) : FieldSlot m :=
   if h : idx - 2 < m + 1 then
     match idx - 2, h with
     | 0, _ => none
@@ -1158,7 +1151,7 @@ theorem slotID_narrowFieldSlotOfOrdinal {m idx : ℕ} (h2 : 2 ≤ idx) (hLt : id
 /-- Build `CofinalActualOddColumnSupportCm.Fields` directly from `SetupOpened` +
 `SetupProposalsMatched`, setting `bad := P.A` (since `P.A ≠ 0` and `P.A ∣ P.A`) or a custom
 `wideBad` (such as `wideMount.field.bad` when `PWide.A ∣ wideBad`). -/
-def concreteFieldsOfOpened
+@[expose] def concreteFieldsOfOpened
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -1592,7 +1585,7 @@ structure ConcreteMemberStage4Inputs
 
 /-- Convert `ConcreteMemberStage4Inputs` directly into `Stage4MemberPostScan2`, wiring
 `wireOfMixedStore` and `preResumeBase` automatically via `tailView_installed_eq_wire_input`! -/
-def concrete_member_postScan2_of_wire
+@[expose] def concrete_member_postScan2_of_wire
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     (column privateRates : Parameters) (margin : ℚ) (k mGrp : ℕ)
     (pos : 0 < u * v) (large : 1 < u * v)

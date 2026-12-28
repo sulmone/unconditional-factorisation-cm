@@ -3,8 +3,6 @@ module
 
 public import Wave3FCleanWitness
 public import CoppersmithUnaryPeeling
-import all Wave3FCleanWitness
-import all CoppersmithUnaryPeeling
 
 @[expose] public section
 

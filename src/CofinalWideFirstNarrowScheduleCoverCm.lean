@@ -5,9 +5,6 @@ public import NarrowCommittedKeysCm
 public import ExactNarrowCoverageCm
 public import WideReachedErasureKeysCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowCommittedKeysCm
-import all ExactNarrowCoverageCm
-import all WideReachedErasureKeysCm
 import all PrivateRadixTableCm
 
 @[expose] public section

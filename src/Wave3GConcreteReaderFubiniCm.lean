@@ -6,10 +6,7 @@ public import Wave3GConcretePhaseChronologyCm
 public import PrivateVirtualUniform
 public import CofinalRelativeLossCm
 public import IntegerInputScales
-import all CofinalIdealWinningFloorCm
-import all Wave3GConcretePhaseChronologyCm
 import all PrivateVirtualUniform
-import all CofinalRelativeLossCm
 import all IntegerInputScales
 
 @[expose] public section

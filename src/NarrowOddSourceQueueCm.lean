@@ -4,9 +4,9 @@ module
 public import NarrowOddSourceLapCm
 public import NarrowSourceRepliesCostsCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowOddSourceLapCm
-import all NarrowSourceRepliesCostsCm
 import all NarrowSourceRepliesCm
+import all NarrowOddSourceLapCm
+import all BulkMarkedRadixCm
 
 @[expose] public section
 

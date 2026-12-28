@@ -4,8 +4,6 @@ module
 public import ReachedNarrowCRTFieldProductsCm
 public import ReachedNarrowCRTLiveSquareCm
 public import Batteries.Tactic.OpenPrivate
-import all ReachedNarrowCRTFieldProductsCm
-import all ReachedNarrowCRTLiveSquareCm
 import all ReachedSignedEndpointCm
 
 @[expose] public section

@@ -2,7 +2,6 @@
 module
 
 public import CofinalGuardedIdealCRTCm
-import all CofinalGuardedIdealCRTCm
 
 @[expose] public section
 

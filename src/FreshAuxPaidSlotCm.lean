@@ -4,7 +4,6 @@ module
 public import FreshAuxUnitDebitCm
 public import Wave3GAuxSourcePopulation
 public import Batteries.Tactic.OpenPrivate
-import all FreshAuxUnitDebitCm
 import all Wave3GAuxSourcePopulation
 
 @[expose] public section

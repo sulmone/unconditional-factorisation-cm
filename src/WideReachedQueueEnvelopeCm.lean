@@ -3,8 +3,6 @@ module
 
 public import WideSignedFormatterWidthCm
 public import WideSignedFormatterFeeCm
-import all WideSignedFormatterWidthCm
-import all WideSignedFormatterFeeCm
 
 @[expose] public section
 

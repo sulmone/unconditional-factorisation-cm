@@ -3,8 +3,6 @@ module
 
 public import CofinalPhysicalIdealCoverCm
 public import CofinalTypedTerminalAtomCm
-import all CofinalPhysicalIdealCoverCm
-import all CofinalTypedTerminalAtomCm
 
 @[expose] public section
 

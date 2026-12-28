@@ -3,7 +3,7 @@ module
 
 public import EnumeratedScheduleCm
 public import Batteries.Tactic.OpenPrivate
-import all EnumeratedScheduleCm
+public import FreshSetupBootCm
 import all FreshSetupBootCm
 
 public section
@@ -19,7 +19,7 @@ open private numericLink from FreshSetupBootCm
 
 abbrev Tape := Compact.Stack ⊕ Unit
 
-def bank (m : Store Compact.Stack Cell) (plan : List Cell) : Store Tape Cell :=
+@[expose] def bank (m : Store Compact.Stack Cell) (plan : List Cell) : Store Tape Cell :=
   Sum.elim m (fun _ => plan)
 
 private def compact : Link Compact.Stack Tape where
@@ -28,7 +28,7 @@ private def compact : Link Compact.Stack Tape where
   forward := by intro i j h; cases h; rfl
   backward := by rintro (_ | _) i h <;> cases h; rfl
 
-def plan (K : Knobs) (rest : T) := T.pair K.tail rest
+@[expose] def plan (K : Knobs) (rest : T) := T.pair K.tail rest
 
 private def projectCode : T := .pair (.mk (.mk T.arg.fst T.arg.snd.fst) (.literal (.bit true))) .nil
 

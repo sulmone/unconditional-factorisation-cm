@@ -4,9 +4,6 @@ module
 public import Wave3GMainFloorPairFacts
 public import Wave3GMainFloorFarPair
 public import Wave3GMainFloorNearPair
-import all Wave3GMainFloorPairFacts
-import all Wave3GMainFloorFarPair
-import all Wave3GMainFloorNearPair
 
 @[expose] public section
 

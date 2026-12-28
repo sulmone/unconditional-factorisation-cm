@@ -3,8 +3,6 @@ module
 
 public import NarrowRationalReaderReachedCm
 public import NarrowGroupedStripBatchCm
-import all NarrowRationalReaderReachedCm
-import all NarrowGroupedStripBatchCm
 
 @[expose] public section
 

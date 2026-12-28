@@ -4,8 +4,8 @@ module
 public import CofinalClockedBoundedCm
 public import CofinalGuardedCandidateCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalClockedBoundedCm
 import all CofinalGuardedCandidateCm
+public import CompactCheckedEpilogueCm
 import all CompactCheckedEpilogueCm
 
 public section
@@ -25,7 +25,7 @@ set_option maxRecDepth 39000
 set_option maxHeartbeats 8000000
 set_option synthInstance.maxSize 155000
 
-def raw (P : Draw.Block Compact.Stack) :=
+@[expose] def raw (P : Draw.Block Compact.Stack) :=
   (beforeCheck P).seq CompactFinalCheckCm.block.draw
 
 private theorem digits_of_cells (cells : List Cell)

@@ -3,7 +3,6 @@ module
 
 public import MainMarkedPairSpectralCm
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedPairSpectralCm
 import all MainHybridLevelGapCm
 
 @[expose] public section

@@ -2,8 +2,6 @@ module
 
 public import RetimedMainFloorLawCm
 public import Wave3GMainFloorExecuted
-import all RetimedMainFloorLawCm
-import all Wave3GMainFloorExecuted
 
 @[expose] public section
 

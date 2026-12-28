@@ -2,7 +2,7 @@
 module
 
 public import TenScreenScanOverheadCm
-import all TenScreenScanOverheadCm
+import all ConfigurablePrivateScreensCm
 
 @[expose] public section
 

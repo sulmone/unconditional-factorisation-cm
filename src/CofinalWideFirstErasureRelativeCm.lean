@@ -2,7 +2,6 @@
 module
 
 public import CofinalWideFirstErasureLawCm
-import all CofinalWideFirstErasureLawCm
 
 @[expose] public section
 

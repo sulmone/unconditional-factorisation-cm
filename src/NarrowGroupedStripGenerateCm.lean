@@ -3,8 +3,6 @@ module
 
 public import NarrowGroupedStripRationalTranscriptCm
 public import NarrowGroupedStripCleanupCm
-import all NarrowGroupedStripRationalTranscriptCm
-import all NarrowGroupedStripCleanupCm
 
 @[expose] public section
 

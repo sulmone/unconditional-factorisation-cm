@@ -6,10 +6,7 @@ public import NumericPrivateClassCm
 public import LiteralIntervalRetry
 public import PrivatePlanInputCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivatePlanLawCm
-import all NumericPrivateClassCm
 import all LiteralIntervalRetry
-import all PrivatePlanInputCm
 import all NumericFullPrivateTraceCm
 
 @[expose] public section

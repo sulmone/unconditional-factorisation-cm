@@ -6,7 +6,6 @@ public import AuxiliaryPrintedEndpoint
 public import AuxiliaryCroppedDensity
 public import AuxiliaryFieldGeometry
 public import OriginalUniformSignedScales
-import all RetimedWideOrdinaryGeometryCm
 import all AuxiliaryPrintedEndpoint
 import all AuxiliaryCroppedDensity
 import all AuxiliaryFieldGeometry

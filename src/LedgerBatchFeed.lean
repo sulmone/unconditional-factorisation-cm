@@ -5,10 +5,7 @@ public import MaterializedRecordEncoder
 public import BitTapeOrderProduct
 public import OrderedProductRecovery
 public import BitTapeSubcall
-import all MaterializedLedgerDecode
-import all MaterializedRecordEncoder
 import all BitTapeOrderProduct
-import all OrderedProductRecovery
 import all BitTapeSubcall
 
 public section
@@ -48,7 +45,7 @@ private def consumeLink (I : Type) : Link I (Option I) where
     | none => cases h
     | some _ => cases h; rfl
 
-def store {I : Type} (ledger : List Cell) (localTapes : Store I Cell) : Store (Option I) Cell
+@[expose] def store {I : Type} (ledger : List Cell) (localTapes : Store I Cell) : Store (Option I) Cell
   | none => ledger
   | some i => localTapes i
 

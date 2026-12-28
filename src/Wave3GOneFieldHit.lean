@@ -3,8 +3,6 @@ module
 
 public import Wave3GPeelingRanges
 public import Wave3GPositivePairs
-import all Wave3GPeelingRanges
-import all Wave3GPositivePairs
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import Wave3GCRTArchiveResidue
 public import PrintedPublicMatrixLayout
-import all Wave3GCRTArchiveResidue
 import all PrintedPublicMatrixLayout
 
 @[expose] public section

@@ -5,10 +5,6 @@ public import Wave3GMainRetimedRadius
 public import Wave3GMainRetimedRefCompare
 public import Wave3GMainRetimedPairSpectrum
 public import Wave3GMainRoutedPoint
-import all Wave3GMainRetimedRadius
-import all Wave3GMainRetimedRefCompare
-import all Wave3GMainRetimedPairSpectrum
-import all Wave3GMainRoutedPoint
 
 @[expose] public section
 

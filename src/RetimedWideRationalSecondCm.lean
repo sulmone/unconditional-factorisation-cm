@@ -3,7 +3,6 @@ module
 
 public import RetimedWideGridProbabilityCm
 public import AuxiliaryActualRationalLaw
-import all RetimedWideGridProbabilityCm
 import all AuxiliaryActualRationalLaw
 
 @[expose] public section

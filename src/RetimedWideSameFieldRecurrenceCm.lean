@@ -2,7 +2,6 @@
 module
 
 public import RetimedWideMarkedChildMassCm
-import all RetimedWideMarkedChildMassCm
 
 @[expose] public section
 

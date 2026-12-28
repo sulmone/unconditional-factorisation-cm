@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenCutoffs
-import all Wave3GPrivateTenCutoffs
 import all LateInternalGatePrices
 
 @[expose] public section

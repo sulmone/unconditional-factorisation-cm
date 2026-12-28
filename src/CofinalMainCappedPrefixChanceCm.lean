@@ -3,8 +3,6 @@ module
 
 public import CofinalMainCappedPrefixDebitCm
 public import CofinalIdealWinningFloorCm
-import all CofinalMainCappedPrefixDebitCm
-import all CofinalIdealWinningFloorCm
 
 @[expose] public section
 

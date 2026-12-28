@@ -4,7 +4,6 @@ module
 public import Wave3GTerminalTrial
 public import LateAuxiliaryMarkNormalization
 public import NativeAuxiliarySamplerLaw
-import all Wave3GTerminalTrial
 import all LateAuxiliaryMarkNormalization
 import all NativeAuxiliarySamplerLaw
 import all Wave3GTerminalLaw

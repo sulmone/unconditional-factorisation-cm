@@ -3,8 +3,6 @@ module
 
 public import SelectedRationalRootsCm
 public import Wave3GReachedCRTSwitch
-import all SelectedRationalRootsCm
-import all Wave3GReachedCRTSwitch
 
 @[expose] public section
 

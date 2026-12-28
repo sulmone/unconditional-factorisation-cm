@@ -2,7 +2,6 @@
 module
 
 public import Wave3GFixedPrefix
-import all Wave3GFixedPrefix
 
 @[expose] public section
 

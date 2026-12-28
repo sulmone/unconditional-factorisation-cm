@@ -3,8 +3,6 @@ module
 
 public import ScheduledNativeClockCm
 public import CofinalFixedIndexClosureCm
-import all ScheduledNativeClockCm
-import all CofinalFixedIndexClosureCm
 
 @[expose] public section
 

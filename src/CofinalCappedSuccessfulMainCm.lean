@@ -5,10 +5,6 @@ public import CofinalPackedFrameCapCm
 public import RetainedSignedMainFramesCm
 public import MainOutcomeBitsCm
 public import PrivateRowChronologyCm
-import all CofinalPackedFrameCapCm
-import all RetainedSignedMainFramesCm
-import all MainOutcomeBitsCm
-import all PrivateRowChronologyCm
 
 public section
 
@@ -72,7 +68,7 @@ private def cap := capLink.subcall PrivateArchiveCapCm.block
 
 def block := (qualify.seq chronological.draw).seq cap.draw
 
-def fee (rows : List Entry) (n : ℕ) :=
+@[expose] def fee (rows : List Entry) (n : ℕ) :=
   RetainedSignedMainFramesCm.fee rows+1+((batch id (RetainedSignedMainFramesCm.retained rows)).length+1)+1+
     ((batch id ((RetainedSignedMainFramesCm.retained rows).take n)).length+1)
 

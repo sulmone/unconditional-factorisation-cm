@@ -5,7 +5,6 @@ public import Wave3GTerminalLaw
 public import BitAuxiliaryTrialCursor
 public import BitGenusVerifiedHandoff
 public import PrintedDovetailRound
-import all Wave3GTerminalLaw
 import all BitAuxiliaryTrialCursor
 import all BitGenusVerifiedHandoff
 import all PrintedDovetailRound

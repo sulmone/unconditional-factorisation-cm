@@ -3,9 +3,9 @@ module
 
 public import NarrowGroupedStripTranscriptCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowGroupedStripTranscriptCm
-import all NarrowGroupQueueCm
+public import NarrowGroupQueueCm
 import all NarrowCensusFieldMountCm
+import all NarrowCensusFieldsCm
 
 @[expose] public section
 

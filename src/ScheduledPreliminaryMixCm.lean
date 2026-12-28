@@ -32,7 +32,7 @@ def select (core : Batch) : Bool→Batch
   | true => core
   | false => ScheduledPreliminaryBatchCm.batch
 
-def scale (core : Batch) (N k : ℕ) :=
+@[expose] def scale (core : Batch) (N k : ℕ) :=
   core.scale N k+ScheduledPreliminaryBatchCm.scale N k+2
 
 private theorem scale_small (core : Batch) :

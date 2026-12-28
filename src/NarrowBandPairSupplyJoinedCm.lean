@@ -2,7 +2,7 @@
 module
 
 public import NarrowBandTargetDenseMountCm
-import all NarrowBandTargetDenseMountCm
+import all NarrowBandTargetRowsCm
 
 public section
 

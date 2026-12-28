@@ -4,8 +4,6 @@ module
 public import Wave3GMainRetimedLoadDebit
 public import MainTenSourceErasureCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GMainRetimedLoadDebit
-import all MainTenSourceErasureCm
 
 @[expose] public section
 

@@ -5,10 +5,6 @@ public import Wave3GMainRetimedCenter
 public import Wave3GMainRetimedNearPair
 public import Wave3GMainRetimedNearTape
 public import Wave3GMainRetimedOwnFarPair
-import all Wave3GMainRetimedCenter
-import all Wave3GMainRetimedNearPair
-import all Wave3GMainRetimedNearTape
-import all Wave3GMainRetimedOwnFarPair
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ module
 public import CofinalWinningClosureCm
 public import NumericPrivateSharedBootCm
 public import NumericPrivateSlotCm
-import all CofinalWinningClosureCm
-import all NumericPrivateSharedBootCm
-import all NumericPrivateSlotCm
 
 @[expose] public section
 

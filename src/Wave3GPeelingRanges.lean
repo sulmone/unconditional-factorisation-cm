@@ -3,8 +3,6 @@ module
 
 public import CoppersmithUnaryPeeling
 public import Wave3GTaggedGeometry
-import all CoppersmithUnaryPeeling
-import all Wave3GTaggedGeometry
 
 @[expose] public section
 

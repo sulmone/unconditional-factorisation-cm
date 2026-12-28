@@ -5,10 +5,11 @@ public import NarrowAlgebraicScanPaidCm
 public import NarrowBandScreenRateCm
 public import BitTapeTrialWidth
 public import Batteries.Tactic.OpenPrivate
-import all NarrowAlgebraicScanPaidCm
-import all NarrowBandScreenRateCm
 import all BitTapeTrialWidth
+public import BandCandidateCm
 import all BandCandidateCm
+import all DeterministicBandCandidateCm
+import all BandScreenCm
 
 public section
 

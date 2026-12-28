@@ -3,8 +3,6 @@ module
 
 public import Wave3GBulkZeroTally
 public import Wave3GProxyMoment
-import all Wave3GBulkZeroTally
-import all Wave3GProxyMoment
 
 @[expose] public section
 

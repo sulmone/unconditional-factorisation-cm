@@ -5,7 +5,6 @@ public import PrivateMixedRecoveryTailCm
 public import FieldConfigReplayCm
 public import Batteries.Tactic.OpenPrivate
 import all PrivateMixedRecoveryTailCm
-import all FieldConfigReplayCm
 
 public section
 
@@ -23,7 +22,7 @@ set_option maxRecDepth 35500
 set_option maxHeartbeats 5200000
 set_option synthInstance.maxSize 100000
 
-def slots : List Live := Finset.univ.toList
+@[expose] def slots : List Live := Finset.univ.toList
 private def blank : Store Live Cell := fun _=>[]
 
 def recipeState {N k : ℕ} {F : NativeMixedLedger.Family N k} {f : T}
@@ -63,7 +62,7 @@ def block := ((rationalCopy.subcall (FieldConfigReplayCm.block slots)).seq
   (scalarCopy.subcall (FieldConfigReplayCm.block slots))).seq
     (recipeCopy.subcall (FieldConfigReplayCm.block slots))
 
-def price (live : Store Live Cell) := 3*FieldConfigReplayCm.price live slots+2
+@[expose] def price (live : Store Live Cell) := 3*FieldConfigReplayCm.price live slots+2
 
 private theorem copied (live : Store Live Cell) :
     (FieldConfigReplayCm.block slots).Exec (FieldConfigReplayCm.bank live blank)

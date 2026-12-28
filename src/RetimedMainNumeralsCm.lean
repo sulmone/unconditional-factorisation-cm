@@ -2,7 +2,6 @@ module
 
 public import RetimedMainCallbackCm
 public import BitSeedSelection
-import all RetimedMainCallbackCm
 import all BitSeedSelection
 
 @[expose] public section

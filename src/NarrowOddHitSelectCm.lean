@@ -4,8 +4,6 @@ module
 public import NarrowAllHitChronologyCm
 public import BandArchiveRationalParityCm
 public import BitYTrie
-import all NarrowAllHitChronologyCm
-import all BandArchiveRationalParityCm
 import all BitYTrie
 
 public section

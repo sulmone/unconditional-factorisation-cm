@@ -3,8 +3,6 @@ module
 
 public import Wave3GRationalNearGuard
 public import Wave3GNearDebit
-import all Wave3GRationalNearGuard
-import all Wave3GNearDebit
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainTerminalIdeal
-import all Wave3GMainTerminalIdeal
 
 @[expose] public section
 

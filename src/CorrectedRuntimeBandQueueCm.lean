@@ -6,6 +6,8 @@ public import BandProgressTapesCm
 public import Batteries.Tactic.OpenPrivate
 import all CorrectedLedgerNextBandCm
 import all BandProgressTapesCm
+import all CorrectedBandTargetQueueCm
+import all AnchorBandBody
 
 public section
 
@@ -277,9 +279,9 @@ def lap := (readSchedule.draw.seq (coreLink.drawSub CorrectedLedgerNextBandCm.bl
 
 def block := lap.again live
 
-def Job.requests (j : Job) (rows : List Public) := CorrectedPublicLowerDemandCm.requests j.lower j.upper rows
+@[expose] def Job.requests (j : Job) (rows : List Public) := CorrectedPublicLowerDemandCm.requests j.lower j.upper rows
 
-def Job.tagged (j : Job) (rows : List Public) : List Cell :=
+@[expose] def Job.tagged (j : Job) (rows : List Public) : List Cell :=
   let next := j.requests rows
   let w := AnchorBandBody.codeWidth next
   BandProgressTapesCm.tagged (tape (num w)) (Emit.stream w next 0)

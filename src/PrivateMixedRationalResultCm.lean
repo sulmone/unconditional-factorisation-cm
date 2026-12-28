@@ -3,8 +3,6 @@ module
 
 public import PrivateMixedRationalRunCm
 public import ExpandedRadixRecoveryCm
-import all PrivateMixedRationalRunCm
-import all ExpandedRadixRecoveryCm
 
 public section
 
@@ -22,11 +20,11 @@ set_option maxHeartbeats 5200000
 abbrev Fold := PrivateMixedRationalRunCm.Tape
 abbrev Tape := Fold ⊕ Unit
 
-def bank (fold : Store Fold Cell) (modulus : List Cell) : Store Tape Cell :=
+@[expose] def bank (fold : Store Fold Cell) (modulus : List Cell) : Store Tape Cell :=
   Sum.elim fold (fun _=>modulus)
 
-def valueAt : Tape := .inl (.inr (.inr (.inl .first)))
-def tagAt : Tape := .inl (.inr (.inr (.inl .second)))
+@[expose] def valueAt : Tape := .inl (.inr (.inr (.inl .first)))
+@[expose] def tagAt : Tape := .inl (.inr (.inr (.inl .second)))
 
 private def port : ReachedRationalPortCm.Tape → Tape
   | .inl p => .inl (.inr (.inr (.inl p)))

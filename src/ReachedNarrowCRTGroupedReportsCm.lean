@@ -4,9 +4,6 @@ module
 public import NarrowGroupedStripOriginCm
 public import ReachedNarrowCRTArchiveRulesCm
 public import ReachedNarrowBulkRuleOriginCm
-import all NarrowGroupedStripOriginCm
-import all ReachedNarrowCRTArchiveRulesCm
-import all ReachedNarrowBulkRuleOriginCm
 
 @[expose] public section
 

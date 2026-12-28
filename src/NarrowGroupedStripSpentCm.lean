@@ -4,7 +4,7 @@ module
 public import NarrowCarrierRankWalkCm
 public import NarrowCensusFieldMountCm
 import all NarrowCarrierRankWalkCm
-import all NarrowCensusFieldMountCm
+import all NarrowCarrierSweepCm
 
 @[expose] public section
 

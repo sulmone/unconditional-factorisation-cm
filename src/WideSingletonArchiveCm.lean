@@ -4,9 +4,9 @@ module
 public import WideSetupReplyBoundCm
 public import FreshAuxProbeMountCm
 public import Batteries.Tactic.OpenPrivate
-import all WideSetupReplyBoundCm
-import all FreshAuxProbeMountCm
 import all AddressPoolCm
+import all LiveSharedPoolCm
+import all FreshAuxProbeMountCm
 
 @[expose] public section
 

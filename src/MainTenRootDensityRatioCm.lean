@@ -2,7 +2,6 @@ module
 
 public import RetimedMainCallbackCm
 public import NativeLateMainLimits
-import all RetimedMainCallbackCm
 import all NativeLateMainLimits
 
 @[expose] public section

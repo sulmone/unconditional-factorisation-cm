@@ -3,8 +3,6 @@ module
 
 public import Wave3GPrivateTenCovered
 public import Wave3GPrivateTenRows64
-import all Wave3GPrivateTenCovered
-import all Wave3GPrivateTenRows64
 
 @[expose] public section
 

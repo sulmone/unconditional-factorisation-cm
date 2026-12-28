@@ -3,7 +3,6 @@ module
 
 public import RetimedWideOrdinaryVarianceCm
 public import AuxiliaryClosePairs
-import all RetimedWideOrdinaryVarianceCm
 import all AuxiliaryClosePairs
 
 @[expose] public section

@@ -3,8 +3,6 @@ module
 
 public import Wave3GProjectedAngle
 public import Wave3GProjectedOscillation
-import all Wave3GProjectedAngle
-import all Wave3GProjectedOscillation
 
 @[expose] public section
 

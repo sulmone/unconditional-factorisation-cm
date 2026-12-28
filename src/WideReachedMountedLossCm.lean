@@ -3,8 +3,6 @@ module
 
 public import WideReachedLocalFailureCm
 public import RetimedWideChildExchangeCm
-import all WideReachedLocalFailureCm
-import all RetimedWideChildExchangeCm
 
 @[expose] public section
 

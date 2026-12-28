@@ -2,7 +2,6 @@
 module
 
 public import NarrowAddressRunsCm
-import all NarrowAddressRunsCm
 
 @[expose] public section
 

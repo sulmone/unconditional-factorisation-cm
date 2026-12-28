@@ -2,7 +2,6 @@
 module
 
 public import RationalPeelingPlanCm
-import all RationalPeelingPlanCm
 
 @[expose] public section
 

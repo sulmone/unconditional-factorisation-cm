@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenReachedErasure
-import all Wave3GPrivateTenReachedErasure
 
 @[expose] public section
 

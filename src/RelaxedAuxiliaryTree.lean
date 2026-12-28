@@ -3,8 +3,6 @@ module
 public import Mathlib
 public import CorankFreeConstant
 public import TenScreenSchedule
-import all CorankFreeConstant
-import all TenScreenSchedule
 
 @[expose] public section
 

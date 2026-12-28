@@ -3,8 +3,6 @@ module
 
 public import TenScreenGatePriceCm
 public import TenScreenVisitChargeCm
-import all TenScreenGatePriceCm
-import all TenScreenVisitChargeCm
 
 @[expose] public section
 

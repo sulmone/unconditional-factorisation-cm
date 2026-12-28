@@ -6,11 +6,9 @@ public import NarrowUniformPaidScanCm
 public import NarrowSizedFieldPlanCm
 public import Wave3GCompactProbeRate
 public import Batteries.Tactic.OpenPrivate
-import all NarrowGroupedTrialRoomCm
-import all NarrowUniformPaidScanCm
-import all NarrowSizedFieldPlanCm
-import all Wave3GCompactProbeRate
 import all NarrowGroupedStripIndexedCm
+import all CompactSourceTemplateCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainNoiseLimit
 public import Wave3GMainTerminalFinite
-import all Wave3GMainNoiseLimit
-import all Wave3GMainTerminalFinite
 
 @[expose] public section
 

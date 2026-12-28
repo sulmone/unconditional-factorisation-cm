@@ -5,12 +5,8 @@ public import Wave3GConcreteGoldenStages23Cm
 public import Wave3GConcreteGoldenStage2InstCm
 public import Wave3GConcreteGoldenStage3InstCm
 public import Wave3GConcreteGoldenStage4InstCm
-import all Wave3GConcreteGoldenStages23Cm
-import all Wave3GConcreteGoldenStage2InstCm
-import all Wave3GConcreteGoldenStage3InstCm
-import all Wave3GConcreteGoldenStage4InstCm
-import all CofinalMainSignedSchedulerCm
-import all CofinalNativePrivateLandingCm
+public import CofinalMainSignedSchedulerCm
+public import CofinalNativePrivateLandingCm
 
 @[expose] public section
 

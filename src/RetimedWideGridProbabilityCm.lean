@@ -25,7 +25,6 @@ module
 
 public import RetimedWideGridCellsCm
 public import AuxiliaryRationalGridException
-import all RetimedWideGridCellsCm
 import all AuxiliaryRationalGridException
 
 @[expose] public section

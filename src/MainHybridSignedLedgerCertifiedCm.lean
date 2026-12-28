@@ -3,8 +3,6 @@ module
 
 public import MainHybridSignedLedgerCm
 public import MainHybridNumberedFactorProofCm
-import all MainHybridSignedLedgerCm
-import all MainHybridNumberedFactorProofCm
 
 @[expose] public section
 

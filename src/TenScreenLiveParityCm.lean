@@ -5,7 +5,6 @@ public import TenScreenLiveSlotCm
 public import TenScreenPrivateParityCm
 public import Batteries.Tactic.OpenPrivate
 import all TenScreenLiveSlotCm
-import all TenScreenPrivateParityCm
 
 public section
 
@@ -45,7 +44,7 @@ def block : Draw.Block Tape :=
 
 variable {N k : ℕ}
 
-def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) : TenScreenPrivateParityCm.Row :=
+@[expose] def row (r : PrivateChronological.Row N) (s : State r.endpoint.a) : TenScreenPrivateParityCm.Row :=
   ⟨BitYPrivate.rowTree r, s.factors⟩
 
 private theorem parity_run (r : PrivateChronological.Row N) (s : State r.endpoint.a)

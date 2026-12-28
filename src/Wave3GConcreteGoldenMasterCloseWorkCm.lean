@@ -7,21 +7,29 @@ public import Wave3GConcreteGoldenSingleBandWorkCm
 public import Wave3GConcreteGoldenPostScan2WorkCm
 public import Wave3GConcreteGoldenDriverWorkCm
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenMasterCloseMidCm
-import all Wave3GConcreteGoldenStage1LiteralCm
-import all Wave3GConcreteGoldenSingleBandWorkCm
 import all Wave3GConcreteGoldenPostScan2WorkCm
-import all Wave3GConcreteGoldenDriverWorkCm
-import all CofinalWinningMixedCm
-import all MixedExpandedResidentMountCm
-import all HistoryDemandSurveyCm
+public import CofinalWinningMixedCm
+public import MixedExpandedResidentMountCm
+public import HistoryDemandSurveyCm
+public import NarrowBandWindowRequestsCm
 import all NarrowBandWindowRequestsCm
+public import CofinalMeasuredRadixWidthCm
 import all CofinalMeasuredRadixWidthCm
+public import Wave3GConcreteMainSetupBoundsCm
 import all Wave3GConcreteMainSetupBoundsCm
-import all PrivateMixedErasureDriverCm
+public import PrivateMixedErasureDriverCm
+public import BandArchiveIdealParityCm
 import all BandArchiveIdealParityCm
+public import MainTerminalSurveyFormatCm
 import all MainTerminalSurveyFormatCm
+public import CascadeTerminalWireCm
 import all CascadeTerminalWireCm
+import all Wave3GConcreteGoldenMasterCloseBridgeCm
+import all CorrectedArchiveFrameCm
+import all BandArchiveRationalParityCm
+import all CompactSourceTemplateCm
+import all RetimedMainSigmaNumbersCm
+import all BulkMarkedReportBatchCm
 
 public section
 
@@ -686,7 +694,7 @@ theorem driver_continued_bounded_any_columns {N m : ℕ} [NeZero N] (big : 1 < N
 
 /-- Explicit closed-form `columns` witness matching `Wave3GConcreteGoldenStage4ExecPackCm.concreteFamily_ready`,
 so we can prove `Rate (13 / 100)` directly on `cols0` without opening `Classical.choose`! -/
-def concreteColsExplicit
+@[expose] def concreteColsExplicit
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -1306,7 +1314,7 @@ theorem baseCalls_poly_bound :
     exact ⟨(Nat.le_add_right _ _).trans h, (Nat.le_add_left _ _).trans h⟩⟩
 
 /-- Monotone polynomial cap for `BitYBaseCalls.initCost` and `BitYBaseCalls.fee`. -/
-def baseCallsDeg : ℕ := Classical.choose baseCalls_poly_bound
+@[expose] def baseCallsDeg : ℕ := Classical.choose baseCalls_poly_bound
 
 theorem baseCalls_initCost_le (N n q r : ℕ) :
     BitYBaseCalls.initCost N n q r ≤ (N.size + n + q.size + r.size + 2) ^ baseCallsDeg :=
@@ -1317,7 +1325,7 @@ theorem baseCalls_fee_le (N n q r : ℕ) :
   (Classical.choose_spec baseCalls_poly_bound N n q r).2
 
 /-- Monotone `Rate (13 / 100)` envelope for `concreteColsExplicit setupOut`. -/
-def colsExplicitCap (N nMax mCap qSzCap tapeLenCap tapeBitsCap probeCntCap : ℕ) : ℕ :=
+@[expose] def colsExplicitCap (N nMax mCap qSzCap tapeLenCap tapeBitsCap probeCntCap : ℕ) : ℕ :=
   let VCap := (N.size + nMax + 2 * qSzCap + 2) ^ baseCallsDeg
   let formBitsCap := (2 * qSzCap + 2 * (nMax + 2) + N.size + 2) ^
     Classical.choose BitYDigit.widths.width + 2 * qSzCap + 4
@@ -1940,7 +1948,7 @@ theorem bandPrepWorkCap_rate {X : ℕ → Type} {b : ℝ}
 
 /-- Concrete `SingleBandWorkParams` constructed from deterministic `(column, bandJob)` +
 Stage-1/2 caps (zero dependence on random coins!). -/
-def concreteBandWorkParams {N : ℕ} (column : Parameters)
+@[expose] def concreteBandWorkParams {N : ℕ} (column : Parameters)
     (bandJob : Job) (mCap rowsLenCap UCap hdrWCap bookWCap ordRowWCap ordMCap
       tasksCap prepWorkCap wTargetCap surveyOneFeeCap frameWCap : ℕ) :
     Wave3GConcreteGoldenSingleBandWorkCm.SingleBandWorkParams :=
@@ -2240,7 +2248,7 @@ theorem concreteBandParamsFit_of_pred {N m : ℕ} [NeZero N] (column : Parameter
 /-- Potential weight for single-band peeling at lower cutoff `lo`: rational primes `> lo` carry
 weight `maxLen`, while all other keys (primes `≤ lo`, `.sign`, `.denominator`, and atoms) carry
 weight `1`. -/
-def peelBandWeight {Atom : Type} (lo maxLen : ℕ)
+@[expose] def peelBandWeight {Atom : Type} (lo maxLen : ℕ)
     (es : List (SignedPeelingSubstitutionCm.Entry Atom)) : ℕ :=
   (es.map fun e =>
     match e.1 with
@@ -2249,7 +2257,7 @@ def peelBandWeight {Atom : Type} (lo maxLen : ℕ)
 
 /-- Exponent potential for single-band peeling at lower cutoff `lo`: rational primes `> lo`
 carry `e.2.natAbs * maxExp`, while all other keys carry `e.2.natAbs`. -/
-def peelExpWeight {Atom : Type} (lo maxExp : ℕ)
+@[expose] def peelExpWeight {Atom : Type} (lo maxExp : ℕ)
     (es : List (SignedPeelingSubstitutionCm.Entry Atom)) : ℕ :=
   es.foldr (fun e acc =>
     max (match e.1 with

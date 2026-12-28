@@ -3,8 +3,6 @@ module
 
 public import Wave3GMainTerminalBox
 public import Wave3GMainTerminalProgression
-import all Wave3GMainTerminalBox
-import all Wave3GMainTerminalProgression
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import BandScreenCm
 public import AuxiliaryExecutedGatePrice
-import all BandScreenCm
 import all AuxiliaryExecutedGatePrice
 
 @[expose] public section

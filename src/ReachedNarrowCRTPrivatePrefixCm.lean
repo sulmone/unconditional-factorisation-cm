@@ -3,8 +3,7 @@ module
 
 public import CofinalIdealPrivatePrefixCm
 public import ReachedNarrowCRTSelectionCm
-import all CofinalIdealPrivatePrefixCm
-import all ReachedNarrowCRTSelectionCm
+import all FullPrivateParityCm
 
 @[expose] public section
 

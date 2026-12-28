@@ -3,8 +3,6 @@ module
 
 public import NarrowOddBulkDictionaryCm
 public import CofinalNarrowIdealCoverCm
-import all NarrowOddBulkDictionaryCm
-import all CofinalNarrowIdealCoverCm
 
 @[expose] public section
 

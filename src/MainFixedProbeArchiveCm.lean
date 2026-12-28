@@ -4,7 +4,6 @@ public import CompactProbeArchiveCm
 public import MainFixedProbePaidCm
 public import Batteries.Tactic.OpenPrivate
 import all CompactProbeArchiveCm
-import all MainFixedProbePaidCm
 
 @[expose] public section
 

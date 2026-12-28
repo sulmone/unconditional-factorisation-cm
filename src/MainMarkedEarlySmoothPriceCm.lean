@@ -4,9 +4,6 @@ module
 public import MainMarkedEarlyFastAxisCm
 public import MainMarkedEarlyAxisCm
 public import Wave3GRetimedQuotaDensity
-import all MainMarkedEarlyFastAxisCm
-import all MainMarkedEarlyAxisCm
-import all Wave3GRetimedQuotaDensity
 
 @[expose] public section
 

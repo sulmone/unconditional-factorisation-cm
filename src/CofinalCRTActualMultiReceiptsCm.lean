@@ -4,7 +4,6 @@ module
 public import CofinalCRTMultiRulesCm
 public import CofinalOddSelectedArchiveReceiptCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalCRTMultiRulesCm
 import all CofinalOddSelectedArchiveReceiptCm
 
 @[expose] public section

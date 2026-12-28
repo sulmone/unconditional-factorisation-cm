@@ -3,7 +3,6 @@ module
 
 public import Wave3GCollisionBudget
 public import OriginalWeightedExcess
-import all Wave3GCollisionBudget
 import all OriginalWeightedExcess
 
 @[expose] public section

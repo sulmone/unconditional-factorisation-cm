@@ -2,7 +2,6 @@
 module
 
 public import RetimedWideOrdinarySiteCm
-import all RetimedWideOrdinarySiteCm
 
 @[expose] public section
 

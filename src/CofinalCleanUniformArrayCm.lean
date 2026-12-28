@@ -2,7 +2,6 @@
 module
 
 public import CofinalIdealArrayMassCm
-import all CofinalIdealArrayMassCm
 
 @[expose] public section
 

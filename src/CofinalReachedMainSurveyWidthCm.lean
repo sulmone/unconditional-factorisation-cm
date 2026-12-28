@@ -2,7 +2,6 @@
 module
 
 public import CofinalMainSurveyWidthCm
-import all CofinalMainSurveyWidthCm
 
 @[expose] public section
 

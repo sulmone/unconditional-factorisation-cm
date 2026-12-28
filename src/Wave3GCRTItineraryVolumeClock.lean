@@ -3,7 +3,6 @@ module
 
 public import AlignedItineraryCm
 public import Batteries.Tactic.OpenPrivate
-import all AlignedItineraryCm
 import all LedgerSelectedRowsCm
 
 @[expose] public section

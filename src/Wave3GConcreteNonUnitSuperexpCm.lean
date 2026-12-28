@@ -3,7 +3,6 @@ module
 
 public import Wave3GSharedUnitSpillCm
 public import MainPrivateGenusLimit
-import all Wave3GSharedUnitSpillCm
 import all MainPrivateGenusLimit
 
 @[expose] public section

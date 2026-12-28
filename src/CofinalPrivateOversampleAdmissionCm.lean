@@ -4,8 +4,6 @@ module
 public import CofinalPrivateFullQuotaOversampleCm
 public import CofinalChronologicalCleanAdmissionCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalPrivateFullQuotaOversampleCm
-import all CofinalChronologicalCleanAdmissionCm
 import all MainPrivateJointSign
 
 @[expose] public section

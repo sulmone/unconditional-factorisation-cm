@@ -6,18 +6,26 @@ public import ExpandedSignedFieldClockCm
 public import Wave3GCRTFieldTotalClock
 public import BitTapeOrderSelectedRate
 public import BitTapePackBefore
-import all Wave3GConcreteGoldenMasterCloseFinalMid2Cm
-import all ExpandedSignedFieldClockCm
-import all Wave3GCRTFieldTotalClock
 import all BitTapeOrderSelectedRate
 import all BitTapePackBefore
-import all MultiFieldFoldCm
-import all ReachedSignedRationalRowCm
+public import MultiFieldFoldCm
+public import ReachedSignedRationalRowCm
+public import ReachedSignedViewRowCm
 import all ReachedSignedViewRowCm
+public import ResidentFieldRecipeCm
 import all ResidentFieldRecipeCm
+public import ResidentRecipeLiteralQueueCm
 import all ResidentRecipeLiteralQueueCm
+public import ResidentAcceptedFamilyCm
 import all ResidentAcceptedFamilyCm
+public import MixedFamilyReadyCm
 import all MixedFamilyReadyCm
+import all ReachedSignedRationalRowCm
+import all ExpandedLedgerSurveyCm
+import all WideActualFreshSetupGeometryCm
+import all SignedAtomFieldInputCm
+import all SignedOccurrencePointCm
+import all ReachedSignedEvaluatorCm
 
 public section
 
@@ -678,10 +686,10 @@ structure SlotSplit {N k : ℕ} (F : Family N k) (j : FieldSlot k) (f : T) (K_ro
   base : ∀ i, ((F.proposal j).base i).natAbs.size ≤ K_prop
   tape : ∀ i, (BitYSetup.Field.Guard.read (F.proposal j).tape i).natAbs.size ≤ K_prop
 
-def ReadySplit {N k : ℕ} (F : Family N k) (f : T) (K_route K_prop : ℕ) : Prop :=
+@[expose] def ReadySplit {N k : ℕ} (F : Family N k) (f : T) (K_route K_prop : ℕ) : Prop :=
   ∀ j, Nonempty (SlotSplit F j f K_route K_prop)
 
-def visitsSplit {N k : ℕ} (F : Family N k) (j : FieldSlot k) (K_route K_prop : ℕ) : ℕ :=
+@[expose] def visitsSplit {N k : ℕ} (F : Family N k) (j : FieldSlot k) (K_route K_prop : ℕ) : ℕ :=
   2 * K_route + BitYReconstruct.proposalFee N (F.level j) K_prop + 15 * k.size + 100
 
 open private body from ResidentFieldRecipeCm in
@@ -842,7 +850,7 @@ private theorem core_split {N n m U V K B : ℕ}
   exact ⟨⟨_, level.mono (by omega), proposal.mono (by omega), repr, atBase,
     limits.Q, limits.r, limits.length, limits.base, limits.tape⟩⟩
 
-def concretePropExplicit
+@[expose] def concretePropExplicit
     {rh : RiemannHypothesis} {grh : PaperTheorem.PrimitiveDirichletGRH}
     {u v : ℕ} [Fact (2 < u)] [Fact (2 < v)] [NeZero (u * v)]
     {column : FixedCofinalParametersCm.Parameters} {Bpriv ζpriv : ℚ} {before fresh : ℕ}
@@ -865,7 +873,7 @@ def concretePropExplicit
       (BitYBaseCalls.fee N (Wave3GConcreteOpeningWiringCm.nGrp N) (recGrp i).Q (recGrp i).r + 60)
   max KMain (max KWide KGrp)
 
-def propExplicitCap (N nMax qSzCap tapeLenCap tapeBitsCap : ℕ) : ℕ :=
+@[expose] def propExplicitCap (N nMax qSzCap tapeLenCap tapeBitsCap : ℕ) : ℕ :=
   let VCap := (N.size + nMax + 2 * qSzCap + 2) ^ baseCallsDeg
   let formBitsCap := (2 * qSzCap + 2 * (nMax + 2) + N.size + 2) ^
     Classical.choose BitYDigit.widths.width + 2 * qSzCap + 4
@@ -2747,7 +2755,7 @@ structure DriverWorkFitInRowSplit {N k : ℕ} (C K_prop : ℕ) [NeZero N] (big :
     let ps := PrivateMixedRecoveryQueueCm.packets (ResidentRecipeRecoveryMountCm.ready slots) l.signed reply
     (MultiFieldFoldCm.stream ps).length ≤ D.crtStreamLen
 
-def exactDriverWorkBoundsSplit {N k : ℕ} (C K_prop : ℕ) [NeZero N] (F : Family N k) (f : T)
+@[expose] def exactDriverWorkBoundsSplit {N k : ℕ} (C K_prop : ℕ) [NeZero N] (F : Family N k) (f : T)
     (l : Ledger N) (p : PrivateMixedRationalTailCm.Caps)
     (c : ReachedRecoverStageCm.Scratch) (slots : List (ResidentRecipeQueueCm.Source N k F f))
     (A qQuota solverLimit : ℕ) (qPos : 0 < qQuota) (fair : Stream) (cursor : ℕ)

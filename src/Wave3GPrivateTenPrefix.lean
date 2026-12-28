@@ -3,7 +3,6 @@ module
 
 public import Wave3GPrivateTenWindows
 public import MainPrivatePrefixCount
-import all Wave3GPrivateTenWindows
 import all MainPrivatePrefixCount
 
 @[expose] public section

@@ -2,7 +2,6 @@
 module
 
 public import MainUnmarkedCoefficientPairCm
-import all MainUnmarkedCoefficientPairCm
 
 @[expose] public section
 

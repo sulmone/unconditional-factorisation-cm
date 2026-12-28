@@ -4,7 +4,6 @@ module
 public import Wave3GTerminalScreen
 public import LateAuxiliaryExecutionArithmetic
 public import LateAuxiliaryPoolSupport
-import all Wave3GTerminalScreen
 import all LateAuxiliaryExecutionArithmetic
 import all LateAuxiliaryPoolSupport
 

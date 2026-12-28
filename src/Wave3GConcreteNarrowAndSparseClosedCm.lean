@@ -9,14 +9,6 @@ public import Wave3GConcreteSparseStageCm
 public import Wave3GNarrowBandDebitCm
 public import Wave3GPhaseFaultsCm
 public import CofinalPrivateSizeRatesCm
-import all CofinalGeneratedRoomCm
-import all WideEnumeratedCofinalPlanCm
-import all RetimedWideGeometryCm
-import all Wave3GSparseQuotaInstCm
-import all Wave3GConcreteSparseStageCm
-import all Wave3GNarrowBandDebitCm
-import all Wave3GPhaseFaultsCm
-import all CofinalPrivateSizeRatesCm
 
 @[expose] public section
 

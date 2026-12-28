@@ -5,9 +5,7 @@ public import WideEnumeratedCofinalPlanCm
 public import CofinalGroupedAndWideCm
 public import WideDirectContextWireCm
 public import Batteries.Tactic.OpenPrivate
-import all WideEnumeratedCofinalPlanCm
 import all CofinalGroupedAndWideCm
-import all WideDirectContextWireCm
 import all FreshAuxSetupFromGeometryCm
 import all CofinalFreshAuxCm
 

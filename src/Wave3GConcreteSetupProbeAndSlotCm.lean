@@ -6,10 +6,6 @@ public import Wave3GAuxOneSlotAndProbeCm
 public import Wave3GConcreteSetupReadersCm
 public import RetimedWideGeometryCm
 public import FifthOwnRationalPopulation
-import all Wave3GClosedAnalyticWitnessesCm
-import all Wave3GAuxOneSlotAndProbeCm
-import all Wave3GConcreteSetupReadersCm
-import all RetimedWideGeometryCm
 import all FifthOwnRationalPopulation
 
 @[expose] public section

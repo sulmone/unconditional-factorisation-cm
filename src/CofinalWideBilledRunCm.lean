@@ -2,7 +2,6 @@
 module
 
 public import CofinalWideSharpPrefixRateCm
-import all CofinalWideSharpPrefixRateCm
 
 @[expose] public section
 

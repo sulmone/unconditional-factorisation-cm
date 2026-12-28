@@ -2,7 +2,6 @@
 module
 
 public import Wave3GTripleKernel
-import all Wave3GTripleKernel
 
 @[expose] public section
 

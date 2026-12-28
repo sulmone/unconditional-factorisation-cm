@@ -4,9 +4,7 @@ module
 public import NarrowHistoryWidthMountCm
 public import NarrowHistoryBandWireMountCm
 public import NarrowHistoryRollCm
-import all NarrowHistoryWidthMountCm
 import all NarrowHistoryBandWireMountCm
-import all NarrowHistoryRollCm
 
 @[expose] public section
 

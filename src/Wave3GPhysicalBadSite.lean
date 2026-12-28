@@ -3,8 +3,6 @@ module
 
 public import Wave3GScalarReference
 public import Wave3GProjectedBadMass
-import all Wave3GScalarReference
-import all Wave3GProjectedBadMass
 
 @[expose] public section
 

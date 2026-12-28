@@ -3,8 +3,6 @@ module
 
 public import ReachedNarrowCRTLiveReceiptCm
 public import ReachedNarrowCRTRuleBookCm
-import all ReachedNarrowCRTLiveReceiptCm
-import all ReachedNarrowCRTRuleBookCm
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 
 public import Wave3GAncestorLaw
 public import AuxiliaryPrintedScales
-import all Wave3GAncestorLaw
 import all AuxiliaryPrintedScales
 
 @[expose] public section

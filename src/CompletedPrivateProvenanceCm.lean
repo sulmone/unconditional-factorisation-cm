@@ -2,8 +2,6 @@ module
 
 public import CompletedPrivatePrefixCm
 public import ScheduledPrivateFibreCm
-import all CompletedPrivatePrefixCm
-import all ScheduledPrivateFibreCm
 
 public section
 
@@ -26,13 +24,13 @@ set_option maxHeartbeats 550000
 
 variable {N k : ℕ} {I : Reduced N}
 
-def entries (vs : List (Visit I)) (complete : Fin vs.length → Bool) : List Entry :=
+@[expose] def entries (vs : List (Visit I)) (complete : Fin vs.length → Bool) : List Entry :=
   (exposed vs).map fun p => (p.2, complete p.1)
 
-def survivors (vs : List (Visit I)) (complete : Fin vs.length → Bool) :=
+@[expose] def survivors (vs : List (Visit I)) (complete : Fin vs.length → Bool) :=
   (exposed vs).filter fun p => complete p.1
 
-def rows (vs : List (Visit I)) (complete : Fin vs.length → Bool) :=
+@[expose] def rows (vs : List (Visit I)) (complete : Fin vs.length → Bool) :=
   (survivors vs complete).map Prod.snd
 
 theorem source_rows (vs : List (Visit I)) (complete : Fin vs.length → Bool) :
@@ -122,7 +120,7 @@ theorem reached_row (rh : RiemannHypothesis) (grh : CharacterAbel.GRH) (odd : Od
 
 /-- A per-tag certificate view determines the same decisions once all
 factor tags in each reached row have been checked. -/
-def fromTags (vs : List (Visit I)) (witness : ℕ → Bool) (i : Fin vs.length) : Bool :=
+@[expose] def fromTags (vs : List (Visit I)) (witness : ℕ → Bool) (i : Fin vs.length) : Bool :=
   (((vs.get i).kept).map (fun row => row.factors.all (fun factor => witness factor.1))).getD false
 
 theorem all_tags (vs : List (Visit I)) (witness : ℕ → Bool) (i : Fin vs.length) (row : PrivateRow) :

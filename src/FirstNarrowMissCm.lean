@@ -4,7 +4,9 @@ module
 public import PrivateSeededPairedBandsCm
 public import Batteries.Tactic.OpenPrivate
 import all PrivateSeededPairedBandsCm
+public import PrivateSeededRuntimeBandCm
 import all PrivateSeededRuntimeBandCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
 
 public section

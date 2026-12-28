@@ -2,7 +2,6 @@
 module
 
 public import Wave3GMainRetimedSmoothTail
-import all Wave3GMainRetimedSmoothTail
 
 @[expose] public section
 

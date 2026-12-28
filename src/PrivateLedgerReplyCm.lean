@@ -2,8 +2,7 @@ module
 
 public import PrivateLedgerColumnCm
 public import PreparedPrefixSolverCm
-import all PrivateLedgerColumnCm
-import all PreparedPrefixSolverCm
+import all LedgerWiedemannCm
 
 @[expose] public section
 

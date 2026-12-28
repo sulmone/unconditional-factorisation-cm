@@ -5,9 +5,6 @@ public import Wave3GBulkPairGeometry
 public import Wave3GPhysicalSingleLaw
 public import Wave3GAncestorFiniteDebit
 public import OriginalMainProxyConcentration
-import all Wave3GBulkPairGeometry
-import all Wave3GPhysicalSingleLaw
-import all Wave3GAncestorFiniteDebit
 import all OriginalMainProxyConcentration
 
 @[expose] public section

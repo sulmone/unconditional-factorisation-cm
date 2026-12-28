@@ -5,8 +5,6 @@ public import WideReachedTreeDebitCm
 public import RetimedWideSameFieldRecurrenceCm
 public import AuxiliaryRowRecurrence
 public import Batteries.Tactic.OpenPrivate
-import all WideReachedTreeDebitCm
-import all RetimedWideSameFieldRecurrenceCm
 import all AuxiliaryRowRecurrence
 import all LateAuxiliarySourceSupply
 

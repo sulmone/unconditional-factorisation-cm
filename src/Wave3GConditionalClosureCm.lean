@@ -3,8 +3,6 @@ module
 
 public import Wave3GFloorDataCm
 public import Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
-import all Wave3GFloorDataCm
-import all Wave3GConcreteGoldenMasterCloseFinalNeonTopCm
 
 @[expose] public section
 

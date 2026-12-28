@@ -7,12 +7,10 @@ public import BitArithmeticVerifiedSources
 public import BitGenusVerifiedHandoff
 public import BitEllipticCMTrace
 public import Link1AcceptedClosure
-import all CofinalIdealProbeLossCm
 import all BitAbsoluteProbeSupply
 import all BitArithmeticVerifiedSources
 import all BitGenusVerifiedHandoff
 import all BitEllipticCMTrace
-import all Link1AcceptedClosure
 
 @[expose] public section
 

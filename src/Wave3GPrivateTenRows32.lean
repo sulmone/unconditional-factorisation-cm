@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenCenteredVisit
-import all Wave3GPrivateTenCenteredVisit
 
 @[expose] public section
 

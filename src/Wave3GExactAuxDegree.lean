@@ -4,7 +4,6 @@ module
 public import CoppersmithConstants
 public import BitSeedSelection
 public import Batteries.Tactic.OpenPrivate
-import all CoppersmithConstants
 import all BitSeedSelection
 
 @[expose] public section

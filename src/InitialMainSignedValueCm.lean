@@ -2,8 +2,7 @@ module
 
 public import InitialMainSignedRowCm
 public import PrintedPublicMatrixLayout
-import all InitialMainSignedRowCm
-import all CappedPrivateDescendantSlotCm
+public import CappedPrivateDescendantSlotCm
 import all PrintedPublicMatrixLayout
 
 @[expose] public section

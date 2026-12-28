@@ -2,7 +2,6 @@
 module
 
 public import WideQueueAdminScaleCm
-import all WideQueueAdminScaleCm
 
 @[expose] public section
 

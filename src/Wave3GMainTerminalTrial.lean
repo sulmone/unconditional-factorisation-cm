@@ -4,8 +4,6 @@ module
 public import Wave3GMainTerminalRank
 public import Wave3GMainTerminalNorm
 public import Wave3GTerminalTrial
-import all Wave3GMainTerminalRank
-import all Wave3GMainTerminalNorm
 import all Wave3GTerminalTrial
 
 @[expose] public section

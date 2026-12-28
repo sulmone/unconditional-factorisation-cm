@@ -3,8 +3,6 @@ module
 
 public import Wave3GGuardedRetention
 public import Wave3GSourceTagCap
-import all Wave3GGuardedRetention
-import all Wave3GSourceTagCap
 
 @[expose] public section
 

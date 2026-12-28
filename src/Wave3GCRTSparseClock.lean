@@ -4,7 +4,6 @@ module
 public import ChronologicalSparseCm
 public import BitTapePipelineRate
 public import BitTapeFieldSearchRate
-import all ChronologicalSparseCm
 import all BitTapePipelineRate
 import all BitTapeFieldSearchRate
 

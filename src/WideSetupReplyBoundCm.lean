@@ -4,7 +4,6 @@ module
 public import WideLiteralSetupArchiveCm
 public import SharedSlotTapeCm
 public import Batteries.Tactic.OpenPrivate
-import all WideLiteralSetupArchiveCm
 import all SharedSlotTapeCm
 
 @[expose] public section

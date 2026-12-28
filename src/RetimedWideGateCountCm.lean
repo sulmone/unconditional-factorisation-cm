@@ -3,8 +3,6 @@ module
 
 public import RetimedWideOrdinaryCountCm
 public import WideReachedGateCm
-import all RetimedWideOrdinaryCountCm
-import all WideReachedGateCm
 
 @[expose] public section
 

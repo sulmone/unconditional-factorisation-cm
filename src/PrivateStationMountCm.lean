@@ -4,8 +4,7 @@ module
 public import PrivateStationPortsCm
 public import PrivatePlanMountCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateStationPortsCm
-import all PrivatePlanMountCm
+public import ScheduledPrivateTraceCm
 import all ScheduledPrivateTraceCm
 
 public section
@@ -26,14 +25,14 @@ set_option maxHeartbeats 5100000
 abbrev Raw := PrivatePlanMountCm.Tape
 abbrev Tape := Raw ⊕ Compact.Stack
 
-def localPort (i : ScheduledPrivateTraceCm.Tape) : Raw := .inl (.inr (.inr i))
+@[expose] def localPort (i : ScheduledPrivateTraceCm.Tape) : Raw := .inl (.inr (.inr i))
 
 def modulusPort : Raw := localPort modulus
 def schedulePort : Raw := localPort schedule
 def slotPort : Raw := localPort slot
-def flagPort : Raw := localPort (.inl (.inl (.inr .second)))
+@[expose] def flagPort : Raw := localPort (.inl (.inl (.inr .second)))
 
-def bank (m : Store Raw Cell) (source : Store Compact.Stack Cell) : Store Tape Cell :=
+@[expose] def bank (m : Store Raw Cell) (source : Store Compact.Stack Cell) : Store Tape Cell :=
   Sum.elim m source
 
 def clearInput (m : Store Raw Cell) : Store Raw Cell :=

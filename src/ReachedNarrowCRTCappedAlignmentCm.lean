@@ -3,8 +3,6 @@ module
 
 public import ReachedNarrowCRTTraceCm
 public import ReachedNarrowCRTKeptPositionsCm
-import all ReachedNarrowCRTTraceCm
-import all ReachedNarrowCRTKeptPositionsCm
 
 @[expose] public section
 

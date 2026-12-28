@@ -3,7 +3,6 @@ module
 
 public import ResidentFieldRecipeCm
 public import BitTapeSupplyWord
-import all ResidentFieldRecipeCm
 import all BitTapeSupplyWord
 
 @[expose] public section

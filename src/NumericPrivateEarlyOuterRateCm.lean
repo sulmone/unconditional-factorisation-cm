@@ -5,11 +5,12 @@ public import NumericPrivateCompletedOuterRateCm
 public import NumericPrivatePaidHistoryCm
 public import Batteries.Tactic.OpenPrivate
 import all NumericPrivateCompletedOuterRateCm
-import all NumericPrivatePaidHistoryCm
 import all NumericPrivateOuterRateCm
 import all TenScreenLiveSlotCm
 import all ScheduledPrivateDivisorReturnCm
 import all ScheduledPrivateTraceCm
+import all NumericPrivatePaidFactorCm
+import all NumericPrivatePaidSlotCm
 
 @[expose] public section
 

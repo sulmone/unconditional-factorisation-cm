@@ -6,10 +6,7 @@ public import RetimedWideCarrierCm
 public import RetimedWideOrdinaryGeometryCm
 public import Link1AcceptedClosure
 public import Batteries.Tactic.OpenPrivate
-import all RetimedWideGridProbabilityCm
 import all RetimedWideCarrierCm
-import all RetimedWideOrdinaryGeometryCm
-import all Link1AcceptedClosure
 
 @[expose] public section
 

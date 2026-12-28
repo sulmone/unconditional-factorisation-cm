@@ -3,8 +3,6 @@ module
 
 public import Wave3GAncestorGridLaw
 public import Wave3GAncestorGrid
-import all Wave3GAncestorGridLaw
-import all Wave3GAncestorGrid
 
 @[expose] public section
 

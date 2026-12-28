@@ -4,9 +4,14 @@ module
 public import PrivateMixedErasureDriverCm
 public import HistorySeededBandsCm
 public import Batteries.Tactic.OpenPrivate
-import all PrivateMixedErasureDriverCm
-import all HistorySeededBandsCm
+public import PrivateMixedDriverTailCm
 import all PrivateMixedDriverTailCm
+import all HistorySeededBandsCm
+import all PrivateMixedErasureDriverCm
+import all CappedPrivateFirstBandCm
+import all CompactFactorReturnCm
+import all CompactSourceTemplateCm
+import all FieldConfigReplayCm
 
 public section
 
@@ -33,16 +38,16 @@ abbrev Driver := PrivateMixedDriverTailCm.Tape
 abbrev Erasure := WideQualifiedMaskCm.Port
 abbrev Tape := Bands ⊕ Tail
 
-def erasureBand (p : Band) : Erasure := .inl (.inl (.inl p))
-def bandFailure : Bands := .inl PrivateSeededPairedBandsCm.failurePort
+@[expose] def erasureBand (p : Band) : Erasure := .inl (.inl (.inl p))
+@[expose] def bandFailure : Bands := .inl PrivateSeededPairedBandsCm.failurePort
 
-def bank (band : Store Bands Cell) (tail : Store Tail Cell) : Store Tape Cell
+@[expose] def bank (band : Store Bands Cell) (tail : Store Tail Cell) : Store Tape Cell
   | .inl p=>band p
   | .inr (.inl (.inl (.inl (.inl _))))=>[]
   | .inr i=>tail i
 
-def compactAt (p : Compact.Stack) : Tape := .inr (.inr (PrivateMixedDriverTailCm.compactAt p))
-def tagAt : Tape := .inr (.inr PrivateMixedDriverTailCm.tagAt)
+@[expose] def compactAt (p : Compact.Stack) : Tape := .inr (.inr (PrivateMixedDriverTailCm.compactAt p))
+@[expose] def tagAt : Tape := .inr (.inr PrivateMixedDriverTailCm.tagAt)
 
 private def tailPort : Tail→Tape
   | .inl (.inl (.inl (.inl i)))=>.inl (.inl i)

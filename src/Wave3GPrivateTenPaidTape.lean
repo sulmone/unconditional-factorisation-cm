@@ -2,7 +2,6 @@
 module
 
 public import Wave3GPrivateTenPaidScan
-import all Wave3GPrivateTenPaidScan
 
 @[expose] public section
 

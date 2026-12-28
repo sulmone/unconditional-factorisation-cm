@@ -4,9 +4,6 @@ module
 public import Wave3GActualBulkSetup
 public import Wave3GBulkCoupled
 public import Wave3GBulkRates
-import all Wave3GActualBulkSetup
-import all Wave3GBulkCoupled
-import all Wave3GBulkRates
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import MultiFieldFoldCm
 public import SelectedRationalRootsCm
-import all MultiFieldFoldCm
-import all SelectedRationalRootsCm
 
 @[expose] public section
 

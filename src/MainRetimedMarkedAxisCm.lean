@@ -6,10 +6,8 @@ public import Wave3GTerminalLaw
 public import PhysicalOuterSpan
 public import Wave3GMainNoiseLimit
 public import Batteries.Tactic.OpenPrivate
-import all MainRetimedMarkedReserveCm
 import all Wave3GTerminalLaw
 import all PhysicalOuterSpan
-import all Wave3GMainNoiseLimit
 import all LateInternalQuotaCost
 
 @[expose] public section

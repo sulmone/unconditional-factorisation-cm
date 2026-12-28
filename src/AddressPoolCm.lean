@@ -1,7 +1,6 @@
 module
 
 public import LiveSharedPoolCm
-import all LiveSharedPoolCm
 
 public section
 
@@ -18,7 +17,7 @@ open BitYSetup.Field (InitR Strong OutcomeR baseForm)
 open BitTape.ScanReader (waiting state buffer)
 open LiveSharedPoolCm (Tape)
 
-def seed (N n : ℕ) (u : T) :=
+@[expose] def seed (N n : ℕ) (u : T) :=
   T.pair (BitYGaussian.settings (SharedRootDrawCm.noise N) N.size)
     (.pair (num (n+2)) (.pair (num N) (.pair (num n) u)))
 
@@ -35,7 +34,7 @@ private def layoutBody : T :=
 
 def layout : T := .pair layoutBody .nil
 
-def prepared {N : ℕ} (n : ℕ) (u : T) :
+@[expose] def prepared {N : ℕ} (n : ℕ) (u : T) :
     Outcome N (ℕ × ℕ) → T × Bool
   | .failed => (FreshAddressTapeCm.answer (.failed : Outcome N (ℕ × ℕ)), false)
   | .factor d h => (FreshAddressTapeCm.answer (.factor d h : Outcome N (ℕ × ℕ)), false)
@@ -64,7 +63,7 @@ theorem layout_call {N : ℕ} (n : ℕ) (u : T) (o : Outcome N (ℕ × ℕ)) :
     exact (Within.yes head.left (Within.no head.left.right
       ((Within.literal.mk job).mk Within.literal))).mono (by decide)
 
-def bank (p : Store Pair.Port Cell) (config : T) (n : ℕ) (archive : List Cell) : Store Tape Cell
+@[expose] def bank (p : Store Pair.Port Cell) (config : T) (n : ℕ) (archive : List Cell) : Store Tape Cell
   | .inl i => p i
   | .inr none => Arena.tally n
   | .inr (some false) => TreeIO.tape config

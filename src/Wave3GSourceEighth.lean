@@ -2,7 +2,6 @@
 module
 
 public import Wave3GSourcePrimeBudget
-import all Wave3GSourcePrimeBudget
 
 @[expose] public section
 

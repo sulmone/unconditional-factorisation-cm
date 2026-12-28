@@ -3,8 +3,8 @@ module
 
 public import NarrowBandTargetRowsCm
 public import Batteries.Tactic.OpenPrivate
-import all NarrowBandTargetRowsCm
 import all BulkMarkedRadixCm
+import all NarrowBandTargetRowsCm
 
 @[expose] public section
 

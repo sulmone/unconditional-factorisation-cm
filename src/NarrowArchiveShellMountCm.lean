@@ -3,8 +3,6 @@ module
 
 public import NarrowShellRequestFramesCm
 public import NarrowCarrierArchiveFramesCm
-import all NarrowShellRequestFramesCm
-import all NarrowCarrierArchiveFramesCm
 
 public section
 
@@ -20,9 +18,9 @@ open BandShellRequestsCm (Request)
 abbrev Archive := FieldArchiveDecodeCm.Tape
 abbrev Tape := Archive ⊕ Walk.Port
 
-def bank (a : Store Archive Cell) (w : Store Walk.Port Cell) : Store Tape Cell := Sum.elim a w
-def input : Tape := .inl .source
-def output : Tape := .inr .src
+@[expose] def bank (a : Store Archive Cell) (w : Store Walk.Port Cell) : Store Tape Cell := Sum.elim a w
+@[expose] def input : Tape := .inl .source
+@[expose] def output : Tape := .inr .src
 
 private def framePort : Archive → Tape
   | .output=>output
@@ -34,13 +32,13 @@ private def format := injection (J:=Tape) Sum.inr (fun _ _ h=>Sum.inr.inj h)
 def block := (frame.subcall NarrowCarrierArchiveFramesCm.block).seq
   (format.subcall NarrowShellRequestFramesCm.block)
 
-def start (lo hi : ℕ) (as : List Cell) := bank (FieldArchiveDecodeCm.bank as [] [] [])
+@[expose] def start (lo hi : ℕ) (as : List Cell) := bank (FieldArchiveDecodeCm.bank as [] [] [])
   (Walk.place [] (bounds lo hi) [])
 
-def endState (lo hi : ℕ) (qs : List Cell) := bank (FieldArchiveDecodeCm.bank [] [] [] [])
+@[expose] def endState (lo hi : ℕ) (qs : List Cell) := bank (FieldArchiveDecodeCm.bank [] [] [] [])
   (Walk.place qs (bounds lo hi) [])
 
-def price (M : ℕ) (rs : List (Option Request)) :=
+@[expose] def price (M : ℕ) (rs : List (Option Request)) :=
   2*(batch raw rs).length+rs.length+2+1+Walk.price NarrowShellRequestFramesCm.code M rs.length
 
 theorem reached (lo hi M : ℕ) (rs : List (Option Request))

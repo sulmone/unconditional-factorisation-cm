@@ -6,11 +6,9 @@ public import RetimedMainNoisePoolCm
 public import AcceptedFieldArchiveCm
 public import CofinalLastAcceptedFieldLawCm
 public import PhysicalAcceptedMoments
-import all CofinalRetimedFieldLawCm
-import all RetimedMainNoisePoolCm
-import all AcceptedFieldArchiveCm
-import all CofinalLastAcceptedFieldLawCm
 import all PhysicalAcceptedMoments
+import all CofinalRetimedFieldLawCm
+import all FreshAuxReachedLawCm
 
 public section
 
@@ -49,12 +47,12 @@ theorem pool_eq (N n Q r σ slots : ℕ) [NeZero N] (bits : List Bool) :
       | none => rfl
       | some rest => cases rest; rfl
 
-def raw {n : ℕ} (a : Accepted n) : Raw := ((a.Q,a.r),a.coefficients)
+@[expose] def raw {n : ℕ} (a : Accepted n) : Raw := ((a.Q,a.r),a.coefficients)
 
-def selected {N n : ℕ} (rows : List (Outcome N (Accepted n))) : Option Raw :=
+@[expose] def selected {N n : ℕ} (rows : List (Outcome N (Accepted n))) : Option Raw :=
   ((AcceptedFieldArchiveCm.accepted rows.reverse).head?).map raw
 
-def selectReader (N n σ fields : ℕ) [NeZero N] : Reader (Option Raw) :=
+@[expose] def selectReader (N n σ fields : ℕ) [NeZero N] : Reader (Option Raw) :=
   (FreshAddressTapeCm.reader N (Wave3GPrivateTenMainInputs.fieldHeight N)).bind (fun out=>
     match out with
     | .row (Q,r) => (pool (RetimedMainNoiseSlotCm.reader σ N n Q r) fields).bind

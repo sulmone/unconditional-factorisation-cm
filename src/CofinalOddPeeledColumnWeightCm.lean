@@ -4,9 +4,6 @@ module
 public import CofinalMultiRuleColumnWeightCm
 public import CofinalNativeTerminalCancellationCm
 public import CofinalLiveRationalFrontierCm
-import all CofinalMultiRuleColumnWeightCm
-import all CofinalNativeTerminalCancellationCm
-import all CofinalLiveRationalFrontierCm
 
 @[expose] public section
 

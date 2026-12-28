@@ -2,8 +2,6 @@ module
 
 public import WideAuxSignedCm
 public import MainSettledProbeCountCm
-import all WideAuxSignedCm
-import all MainSettledProbeCountCm
 
 @[expose] public section
 

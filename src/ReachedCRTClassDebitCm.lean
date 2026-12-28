@@ -2,7 +2,6 @@
 module
 
 public import Wave3GReachedCRTSwitch
-import all Wave3GReachedCRTSwitch
 
 @[expose] public section
 

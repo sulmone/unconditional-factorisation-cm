@@ -4,9 +4,7 @@ module
 public import TenScreenReportSafetyCm
 public import RoughFieldProbeComposition
 public import Wave3FReaderFair
-import all TenScreenReportSafetyCm
 import all RoughFieldProbeComposition
-import all Wave3FReaderFair
 import all ConfigurablePrivateSupplyCm
 
 @[expose] public section

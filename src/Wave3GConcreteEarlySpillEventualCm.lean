@@ -6,11 +6,7 @@ public import Wave3GConcreteEarlyFibreBoundCm
 public import Wave3GConcreteEarlyFibreSpillCm
 public import MainPrivateGenusLimit
 public import Wave3GPrivateTenCenteredVisit
-import all Wave3GConcreteNonUnitSuperexpCm
-import all Wave3GConcreteEarlyFibreBoundCm
-import all Wave3GConcreteEarlyFibreSpillCm
 import all MainPrivateGenusLimit
-import all Wave3GPrivateTenCenteredVisit
 
 @[expose] public section
 

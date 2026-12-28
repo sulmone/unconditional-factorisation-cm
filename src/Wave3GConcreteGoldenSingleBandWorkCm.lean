@@ -8,18 +8,27 @@ public import BitTapePackDemandOrder
 public import BitTapePackBefore
 public import BitTapeSupplyBlock
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenSingleBandWorkStepCm
-import all BulkMarkedBatchRateCm
 import all BitTapeLookupPrice
 import all BitTapePackDemandOrder
 import all BitTapePackBefore
 import all BitTapeSupplyBlock
+public import CascadeTerminalWireCm
 import all CascadeTerminalWireCm
+public import NarrowBulkJoinInputCm
 import all NarrowBulkJoinInputCm
+public import NarrowOddTargetRowsCm
 import all NarrowOddTargetRowsCm
+public import Wave3GConcreteGoldenOddNarrowBandExecCm
 import all Wave3GConcreteGoldenOddNarrowBandExecCm
+public import Wave3GConcreteGoldenNarrowPlanBridgeCm
 import all Wave3GConcreteGoldenNarrowPlanBridgeCm
-import all CorrectedRuntimeBandQueueCm
+public import CorrectedRuntimeBandQueueCm
+import all Wave3GConcreteGoldenSingleBandWorkStepCm
+import all BulkMarkedReportBatchCm
+import all NarrowSourceTicketBatchCm
+import all NarrowOddCertificateCommitCm
+import all NarrowFieldPacketRequestsCm
+import all BandLowerDependenciesCm
 
 public section
 
@@ -215,7 +224,7 @@ structure SingleBandWorkParams where
   surveyOneFeeCap : ℕ
 
 /-- Derived archive-tree room `A` across source, evenBulk, and oddBulk passes. -/
-def SingleBandWorkParams.archiveRoom (P : SingleBandWorkParams) : ℕ :=
+@[expose] def SingleBandWorkParams.archiveRoom (P : SingleBandWorkParams) : ℕ :=
   max (decodedArchiveRoom P.N P.Lsrc)
     (max (decodedArchiveRoom P.N P.Lev) (decodedArchiveRoom P.N P.Lod))
 
@@ -2034,7 +2043,7 @@ structure OddNarrowTotalWorkParams where
   keysPerBandCap : ℕ
 
 /-- Deterministic closed-form upper bound on `CofinalOddNarrowReachedClockCm.work (buildOddNarrowReach d)`. -/
-def oddNarrowTotalWorkCap (T : OddNarrowTotalWorkParams) : ℕ :=
+@[expose] def oddNarrowTotalWorkCap (T : OddNarrowTotalWorkParams) : ℕ :=
   let perBandRoll := T.workCap + 6 * T.itemsStreamCap + 3 * T.jobCtxWCap + 3 * T.jobBandWCap +
     T.sizeLenCap + T.demandsLenCap + 64
   let frontCap := perBandRoll + 1

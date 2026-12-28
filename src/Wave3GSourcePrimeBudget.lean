@@ -2,7 +2,6 @@
 module
 
 public import Wave3GCollisionRate
-import all Wave3GCollisionRate
 
 @[expose] public section
 

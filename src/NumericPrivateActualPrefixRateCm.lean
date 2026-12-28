@@ -5,9 +5,6 @@ public import NumericPrivateLocalEnvelopeCm
 public import NumericPrivateScreenPrefixRateCm
 public import NumericPrivateExtractionCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivateLocalEnvelopeCm
-import all NumericPrivateScreenPrefixRateCm
-import all NumericPrivateExtractionCm
 import all NumericPrivatePaidRateCm
 
 @[expose] public section

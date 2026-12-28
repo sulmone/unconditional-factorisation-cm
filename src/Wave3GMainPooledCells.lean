@@ -3,7 +3,6 @@ module
 
 public import Wave3GMainEarlyPopulation
 public import MainRoutedPoolPrices
-import all Wave3GMainEarlyPopulation
 import all MainRoutedPoolPrices
 
 @[expose] public section

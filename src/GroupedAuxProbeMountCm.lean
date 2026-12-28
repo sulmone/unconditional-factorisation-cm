@@ -4,7 +4,6 @@ module
 public import GroupedAuxPoolCm
 public import FreshAuxProbeMountCm
 public import Batteries.Tactic.OpenPrivate
-import all GroupedAuxPoolCm
 import all FreshAuxProbeMountCm
 
 public section
@@ -24,8 +23,8 @@ set_option maxHeartbeats 3700000
 
 abbrev Tape := FreshAuxProbeMountCm.Tape ⊕ Unit
 
-def groupPort : GroupedAuxPoolCm.Tape → Tape := Sum.map poolPort id
-def basePort (i : Base) : Tape := .inl (.inl i)
+@[expose] def groupPort : GroupedAuxPoolCm.Tape → Tape := Sum.map poolPort id
+@[expose] def basePort (i : Base) : Tape := .inl (.inl i)
 
 private theorem groupPort_inj : Function.Injective groupPort := by
   rintro (i|i) (j|j) h
@@ -35,13 +34,13 @@ private theorem groupPort_inj : Function.Injective groupPort := by
   · exact congrArg Sum.inr (Sum.inr.inj h)
 
 private def groups := injection groupPort groupPort_inj
-def base := injection basePort (fun _ _ h => Sum.inl.inj (Sum.inl.inj h))
+@[expose] def base := injection basePort (fun _ _ h => Sum.inl.inj (Sum.inl.inj h))
 
-def start (m : Store Base Cell) (size : ℕ) : Store Tape Cell :=
+@[expose] def start (m : Store Base Cell) (size : ℕ) : Store Tape Cell :=
   Sum.elim (FreshAuxProbeMountCm.start m) (fun _ => Arena.tally size)
 
 def drawFields := groups.drawSub GroupedAuxPoolCm.block
-def present (v : View Tape Cell) := (v (basePort archive)).isSome
+@[expose] def present (v : View Tape Cell) := (v (basePort archive)).isSome
 private def noRows := (Order.Control.one (fun (_ : View Tape Cell) _ => .stay)).draw
 def block := drawFields.seq (Draw.Block.choose present (base.drawSub probe) noRows)
 

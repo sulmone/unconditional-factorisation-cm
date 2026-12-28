@@ -5,10 +5,10 @@ public import CofinalMainSlotAvailabilityCm
 public import CofinalRetimedMaskCm
 public import BitOrderedBaseSeed
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMainSlotAvailabilityCm
-import all CofinalRetimedMaskCm
 import all BitOrderedBaseSeed
+public import OriginalRationalFieldExecution
 import all OriginalRationalFieldExecution
+public import CofinalIdealWinningFloorCm
 import all CofinalIdealWinningFloorCm
 
 public section
@@ -94,16 +94,16 @@ theorem address {N M Q r : ℕ} [NeZero N] {bits tail : List Bool}
             exact ⟨((primeSupport M _ _).mp hx).1,offsetSupported M _ _ hy,
               u.property ▸ u.val.isUnit⟩
 
-def field (N n fields : ℕ) [NeZero N] (B : ℚ) :=
+@[expose] def field (N n fields : ℕ) [NeZero N] (B : ℚ) :=
   selectReader N n (RetimedMainExactSetupCm.sigma N B) fields
 
-def tapeOf (x : Raw) : PhysicalRootedLaw.Tape := ⟨x.1,x.2⟩
+@[expose] def tapeOf (x : Raw) : PhysicalRootedLaw.Tape := ⟨x.1,x.2⟩
 
 private theorem tape_compat (z : PhysicalRootedLaw.Tape) : tapeOf (rawOf z)=z := by
   cases z
   rfl
 
-def onWord {N n fields : ℕ} [NeZero N] (B : ℚ) (exclusions : PhysicalRootedLaw.Tape→Mask N) (bits : List Bool) : Mask N :=
+@[expose] def onWord {N n fields : ℕ} [NeZero N] (B : ℚ) (exclusions : PhysicalRootedLaw.Tape→Mask N) (bits : List Bool) : Mask N :=
   match (field N n fields B).read bits with
   | some (some sample,_)=>exclusions (tapeOf sample)
   | _=>fun _ _=>False

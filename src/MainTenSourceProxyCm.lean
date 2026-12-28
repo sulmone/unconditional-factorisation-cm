@@ -10,13 +10,6 @@ public import Wave3GMainRetimedScalarTape
 public import Wave3GMainRetimedCenter
 public import MainRoutedOwnTail
 public import Batteries.Tactic.OpenPrivate
-import all MainTenSourcePairGeometryCm
-import all MainTenSourcePointBridgeCm
-import all MainTenSourcePairTransferCm
-import all Wave3GMainRetimedTypical
-import all Wave3GMainRetimedProxy
-import all Wave3GMainRetimedScalarTape
-import all Wave3GMainRetimedCenter
 import all MainRoutedOwnTail
 import all Wave3GMainRetimedPairAt
 

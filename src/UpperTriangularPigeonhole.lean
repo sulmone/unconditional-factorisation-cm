@@ -2,7 +2,6 @@ module
 
 public import Mathlib
 public import NonMaximalSwitch
-import all NonMaximalSwitch
 
 @[expose] public section
 

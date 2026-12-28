@@ -4,7 +4,6 @@ module
 public import MainMarkedSmoothPriceCm
 public import MainTenCounterBudgetCm
 public import Batteries.Tactic.OpenPrivate
-import all MainMarkedSmoothPriceCm
 import all MainTenCounterBudgetCm
 
 @[expose] public section

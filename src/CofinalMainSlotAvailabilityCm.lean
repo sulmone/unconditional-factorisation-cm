@@ -3,7 +3,6 @@ module
 
 public import CofinalMainPoolLawCm
 public import NativeLateMainUnmarkedGuard
-import all CofinalMainPoolLawCm
 import all NativeLateMainUnmarkedGuard
 
 @[expose] public section

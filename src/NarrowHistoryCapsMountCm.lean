@@ -4,8 +4,6 @@ module
 public import NarrowHistoryShellMountCm
 public import NarrowBandContextWireCm
 public import BitTapeModMount
-import all NarrowHistoryShellMountCm
-import all NarrowBandContextWireCm
 import all BitTapeModMount
 
 public section
@@ -30,9 +28,9 @@ abbrev Full := Tape ⊕ Scratch
 local instance : DecidableEq Full := Classical.decEq _
 local instance : DecidableEq Tape := Classical.decEq _
 
-def headerAt : Tape := port (fieldAt CompactSourcePlanCm.headerPort)
-def sourceAt : Tape := port (.inl NarrowShellWindowQueueCm.capAt)
-def bulkAt : Tape := port NarrowBandShellsCm.bulkCapAt
+@[expose] def headerAt : Tape := port (fieldAt CompactSourcePlanCm.headerPort)
+@[expose] def sourceAt : Tape := port (.inl NarrowShellWindowQueueCm.capAt)
+@[expose] def bulkAt : Tape := port NarrowBandShellsCm.bulkCapAt
 
 private def firstPort (i : Pair.Port) : Full := .inr (.inl i)
 private def decodePort (i : Pair.Port) : Full := .inr (.inr i)
@@ -72,11 +70,11 @@ def inside := (((((project.subcall NarrowBandContextWireCm.readN).seq arm).seq
 
 def block := BitTape.Mod.Mount.hide inside
 
-def placed (m : Store Tape Cell) (N : ℕ) (a b : Bool) : Store Tape Cell :=
+@[expose] def placed (m : Store Tape Cell) (N : ℕ) (a b : Bool) : Store Tape Cell :=
   fun p=>if a ∧ p=sourceAt then NarrowBandShellsCm.context (NarrowScheduledCapsCm.sourceCap N) else
     if b ∧ p=bulkAt then NarrowBandShellsCm.context (NarrowScheduledCapsCm.bulkCap N) else m p
 
-def bank (m : Store Tape Cell) (p q : Store Pair.Port Cell) : Store Full Cell := Sum.elim m (Sum.elim p q)
+@[expose] def bank (m : Store Tape Cell) (p q : Store Pair.Port Cell) : Store Full Cell := Sum.elim m (Sum.elim p q)
 
 private def changeAt (m : Store Tape Cell) (dst : Tape) (v : List Cell) : Store Tape Cell :=
   fun i=>if i=dst then v else m i

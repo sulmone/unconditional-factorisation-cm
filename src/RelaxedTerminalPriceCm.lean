@@ -1,7 +1,6 @@
 module
 
 public import TerminalExitCm
-import all TerminalExitCm
 
 @[expose] public section
 

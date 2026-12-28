@@ -1,7 +1,6 @@
 module
 
 public import RetimedMainWidthCm
-import all RetimedMainWidthCm
 
 @[expose] public section
 

@@ -3,8 +3,9 @@ module
 
 public import NarrowBandHistoryRequestCm
 public import BitTapePrePrologueRate
-import all NarrowBandHistoryRequestCm
 import all BitTapePrePrologueRate
+import all NarrowBandWindowRequestsCm
+import all CompactSourceTemplateCm
 
 @[expose] public section
 

@@ -4,8 +4,6 @@ module
 public import RetimedWideScalarProgressionCm
 public import RetimedWideRootTransferCm
 public import LateAuxiliaryLowerScalar
-import all RetimedWideScalarProgressionCm
-import all RetimedWideRootTransferCm
 import all LateAuxiliaryLowerScalar
 import all AuxiliaryPrintedNativeMoments
 

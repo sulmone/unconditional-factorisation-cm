@@ -6,11 +6,10 @@ public import NumericPrivatePlanBillCm
 public import NumericPrivateArchiveBillCm
 public import CofinalPrivateHistoryReceiptCm
 public import Batteries.Tactic.OpenPrivate
-import all NumericPrivateStationBillCm
-import all NumericPrivatePlanBillCm
-import all NumericPrivateArchiveBillCm
-import all CofinalPrivateHistoryReceiptCm
+public import NumericPrivateEntryCm
 import all NumericPrivateEntryCm
+import all PlannedPrivateEntryCm
+import all ScheduledPrivateFactorCm
 
 public section
 
@@ -32,13 +31,13 @@ set_option maxHeartbeats 6500000
 def cutStage := Draw.Block.choose NumericPrivateEntryCm.completed
   (cap.subcall PrivateArchiveCapMountCm.block).draw idle
 
-def current (q : Query) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
+@[expose] def current (q : Query) (knobs probe rest : T) (publicState : Store Compact.Stack Cell)
     (archived : Store NumericFullPrivateAcquisitionCm.Tape Cell) : Store Tape Cell :=
   bank (PrivateStationMountCm.bank
     (PrivatePlanMountCm.bank archived (Pair.setup (TreeIO.tape (PrivatePlanInputCm.saved q knobs probe rest)) [] [] []))
     publicState) (fun _ => [])
 
-def price (q : Query) (knobs probe rest : T) (padding limit acquisition after : ℕ) : ℕ :=
+@[expose] def price (q : Query) (knobs probe rest : T) (padding limit acquisition after : ℕ) : ℕ :=
   let p := PlannedPrivateEntryCm.plan q knobs probe rest
   NumericPrivatePlanBillCm.Decode.price q.N p padding limit + 1 +
     ((NumericPrivateStationBillCm.price q.N + 1 + (NumericPrivatePlanBillCm.readyPrice q knobs probe rest + 1 +
@@ -76,7 +75,7 @@ theorem literal (q : Query) (knobs probe rest : T) (padding limit cutoff : ℕ)
   simpa only [PlannedPrivateEntryCm.block,price,p,target,input,OriginalScheduledPrivateCm.starts_blank,
     List.nil_append] using decoder.draw.seq entry
 
-def archive (q : Query) (I : Reduced q.N) (history : History) :=
+@[expose] def archive (q : Query) (I : Reduced q.N) (history : History) :=
   NumericFullPrivateAcquisitionCm.finish q (PrivatePlanInputCm.context (raw q)) PrivatePlanInputCm.caps
     I history.last history.rows
 

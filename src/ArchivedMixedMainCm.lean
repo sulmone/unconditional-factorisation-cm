@@ -3,7 +3,7 @@ module
 
 public import MixedMainFramePhasesCm
 public import Batteries.Tactic.OpenPrivate
-import all MixedMainFramePhasesCm
+public import PrivateRowChronologyCm
 import all PrivateRowChronologyCm
 
 public section
@@ -32,7 +32,7 @@ abbrev Port := Pair.Port ⊕ Work
 
 local instance : DecidableEq Port := Classical.decEq _
 
-def signedArchive : Work := .inr true
+@[expose] def signedArchive : Work := .inr true
 private def scratch : Port := .inr (.inr false)
 private def source : Port := .inr (.inl (.inl (.inl RetainedMainPeelCm.signed)))
 

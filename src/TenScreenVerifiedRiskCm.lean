@@ -4,7 +4,6 @@ module
 public import TenScreenReaderRiskCm
 public import BitGenusVerifiedHandoff
 public import BitEllipticCMTrace
-import all TenScreenReaderRiskCm
 import all BitGenusVerifiedHandoff
 import all BitEllipticCMTrace
 

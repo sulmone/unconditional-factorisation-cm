@@ -3,8 +3,9 @@ module
 
 public import ReachedNarrowCRTReplyCm
 public import PrivateLedgerReplyCm
-import all ReachedNarrowCRTReplyCm
-import all PrivateLedgerReplyCm
+import all ExpandedSignedParityCm
+import all LedgerWiedemannCm
+import all ExpandedPublicFrameCm
 
 @[expose] public section
 

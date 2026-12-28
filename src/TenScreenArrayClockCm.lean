@@ -3,8 +3,6 @@ module
 
 public import TenScreenTracePriceCm
 public import TenScreenLocalClockCm
-import all TenScreenTracePriceCm
-import all TenScreenLocalClockCm
 
 @[expose] public section
 

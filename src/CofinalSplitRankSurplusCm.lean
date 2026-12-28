@@ -3,8 +3,6 @@ module
 
 public import CofinalColumnVolumeCm
 public import CofinalSplitPrivateColumnPlanCm
-import all CofinalColumnVolumeCm
-import all CofinalSplitPrivateColumnPlanCm
 
 @[expose] public section
 

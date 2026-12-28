@@ -3,9 +3,9 @@ module
 
 public import PairedRuntimeBandQueueCm
 public import PrivateSeededBandKeysCm
-import all PairedRuntimeBandQueueCm
-import all PrivateSeededBandKeysCm
+public import PrivateSeededRuntimeBandCm
 import all PrivateSeededRuntimeBandCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
 
 public section
@@ -37,22 +37,22 @@ set_option maxRecDepth 36000
 inductive Extra where | spare | firstKeys | laterKeys | failure
   deriving DecidableEq
 
-instance : Fintype Extra := ⟨{.spare, .firstKeys, .laterKeys, .failure}, by
+@[expose] instance : Fintype Extra := ⟨{.spare, .firstKeys, .laterKeys, .failure}, by
   intro i; cases i <;> simp⟩
 
 abbrev Base := PrivateSeededRuntimeBandCm.Port
 abbrev Port := Base ⊕ Extra
 
-def bank (base : Store Base Cell) (spare firstKeys laterKeys failure : List Cell) : Store Port Cell
+@[expose] def bank (base : Store Base Cell) (spare firstKeys laterKeys failure : List Cell) : Store Port Cell
   | .inl i => base i
   | .inr .spare => spare
   | .inr .firstKeys => firstKeys
   | .inr .laterKeys => laterKeys
   | .inr .failure => failure
 
-def failurePort : Port := .inr .failure
-def firstKeyPort : Port := .inr .firstKeys
-def laterKeyPort : Port := .inr .laterKeys
+@[expose] def failurePort : Port := .inr .failure
+@[expose] def firstKeyPort : Port := .inr .firstKeys
+@[expose] def laterKeyPort : Port := .inr .laterKeys
 
 theorem first_key_tape (base : Store Base Cell) (spare firstKeys laterKeys failed : List Cell) :
     bank base spare firstKeys laterKeys failed firstKeyPort = firstKeys := by rfl
@@ -142,7 +142,7 @@ private def active (c : Store AnchorBandBody.Tape Cell) (s : Store FreshSetupEnt
     (CorrectedLedgerNextBandCm.bank (CorrectedBandTargetQueueCm.input s is [] []) next [])
     (schedule js) [.mark] hist prov
 
-def firstFee {N : ℕ} (j : Job) (xs : List (Record N)) (rows : List Public) (work : ℕ) :=
+@[expose] def firstFee {N : ℕ} (j : Job) (xs : List (Record N)) (rows : List Public) (work : ℕ) :=
   let req := seeds j xs
   PrivateSeededBandKeysCm.firstFee j xs rows (work + 2 * (keys req).length)
 
@@ -261,7 +261,7 @@ theorem reached {N : ℕ} (seed : Store CappedPrivateFirstBandCm.Base Cell)
   exact ⟨fair, by simpa only [block, done, place, before, firstRecords, List.append_assoc] using (ready.seq continued),
     LaterBandTargetLatchCm.clear_iff lateReport⟩
 
-def guard (recover reject : Draw.Block Port) := Draw.Block.choose (fun view => (view failurePort).isNone) recover reject
+@[expose] def guard (recover reject : Draw.Block Port) := Draw.Block.choose (fun view => (view failurePort).isNone) recover reject
 
 theorem reject_before_recovery (recover reject : Draw.Block Port) {m out : Store Port Cell}
     {coins : List Bool} {work : ℕ} (marked : m failurePort = [.mark]) (ran : reject.Exec m out coins work) :

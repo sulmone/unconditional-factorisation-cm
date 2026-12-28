@@ -3,8 +3,6 @@ module
 
 public import CofinalMainRootReadinessGeometryCm
 public import CofinalMainRootReportReadyCm
-import all CofinalMainRootReadinessGeometryCm
-import all CofinalMainRootReportReadyCm
 
 @[expose] public section
 

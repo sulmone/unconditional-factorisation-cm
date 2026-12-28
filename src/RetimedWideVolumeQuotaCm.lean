@@ -2,7 +2,6 @@
 module
 
 public import RetimedWideReferenceFloorCm
-import all RetimedWideReferenceFloorCm
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ module
 public import CofinalOversampleClosedReplayCm
 public import CofinalOversampleSelectedPlanCm
 public import CofinalAdmittedArithmeticCm
-import all CofinalOversampleClosedReplayCm
-import all CofinalOversampleSelectedPlanCm
-import all CofinalAdmittedArithmeticCm
 
 @[expose] public section
 

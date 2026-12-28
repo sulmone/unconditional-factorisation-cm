@@ -2,7 +2,6 @@ module
 
 public import MainTenQuotaNumeralsCm
 public import RoutedSourceTransactionBounds
-import all MainTenQuotaNumeralsCm
 import all RoutedSourceTransactionBounds
 
 @[expose] public section

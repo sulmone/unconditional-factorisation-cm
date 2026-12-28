@@ -1,7 +1,6 @@
 module
 
 public import SolutionCoppersmith
-import all SolutionCoppersmith
 
 @[expose] public section
 

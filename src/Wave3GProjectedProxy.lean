@@ -25,7 +25,6 @@ module
 
 public import Wave3GAncestorCertificate
 public import OriginalMainScalarTypical
-import all Wave3GAncestorCertificate
 import all OriginalMainScalarTypical
 
 @[expose] public section

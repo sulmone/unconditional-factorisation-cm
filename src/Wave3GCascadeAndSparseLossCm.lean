@@ -9,14 +9,6 @@ public import Wave3GConstantBatch
 public import CofinalPrivateOversampleEligibleCm
 public import WideReachedStockLiveCm
 public import CofinalMainCappedPrefixDebitCm
-import all Wave3GScreenAndPoolLossCm
-import all CofinalMainOversampleChargeCm
-import all CofinalWideFirstMainSurplusCm
-import all MainOutcomeBitsCm
-import all Wave3GConstantBatch
-import all CofinalPrivateOversampleEligibleCm
-import all WideReachedStockLiveCm
-import all CofinalMainCappedPrefixDebitCm
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import CofinalReachedTerminalWeightsCm
 public import CofinalNativeCorrectedArchivesCm
-import all CofinalReachedTerminalWeightsCm
-import all CofinalNativeCorrectedArchivesCm
 
 @[expose] public section
 

@@ -2,7 +2,6 @@
 module
 
 public import CoppersmithUnaryPeeling
-import all CoppersmithUnaryPeeling
 
 @[expose] public section
 

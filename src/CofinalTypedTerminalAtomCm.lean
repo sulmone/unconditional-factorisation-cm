@@ -4,9 +4,8 @@ module
 public import CofinalSignedWordIdealWeightCm
 public import MixedExpandedFlagsCm
 public import CorrectedArchiveFrameCm
-import all CofinalSignedWordIdealWeightCm
-import all MixedExpandedFlagsCm
-import all CorrectedArchiveFrameCm
+import all MainTerminalSurveyFormatCm
+import all CompactSourceTemplateCm
 
 public section
 
@@ -30,7 +29,7 @@ set_option autoImplicit false
 set_option maxRecDepth 34000
 set_option maxHeartbeats 7400000
 
-def ideal (field p : ℕ) (s : ZMod p) : Column := .ideal field (label ⟨p,s⟩)
+@[expose] def ideal (field p : ℕ) (s : ZMod p) : Column := .ideal field (label ⟨p,s⟩)
 
 private def entries (stamp : ℕ) (a : Atom) (fs : SmallPart.Factors) : List (Entry Column) :=
   fs.map fun z=>(ideal stamp z.1 (pointSlope z.1 a.point),(z.2:ZMod 2))

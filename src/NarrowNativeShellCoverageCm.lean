@@ -3,8 +3,6 @@ module
 
 public import NarrowNonemptyShellDebit
 public import NarrowBandTargetCoverageCm
-import all NarrowNonemptyShellDebit
-import all NarrowBandTargetCoverageCm
 
 @[expose] public section
 

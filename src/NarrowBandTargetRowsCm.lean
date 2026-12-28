@@ -3,7 +3,6 @@ module
 
 public import BulkMatchedOrdinaryCm
 public import BitTapePackFast
-import all BulkMatchedOrdinaryCm
 import all BitTapePackFast
 
 public section
@@ -33,10 +32,10 @@ structure Job where
   width : ℕ
   fits : item.source.archive.parent < 2^width
 
-def input (j : Job) : T := j.item.reply
-def context (j : Job) : T := num j.width
-def env (j : Job) : T := .pair (input j) (context j)
-def room (j : Job) : ℕ := j.width + TreeIO.width (input j) + 32
+@[expose] def input (j : Job) : T := j.item.reply
+@[expose] def context (j : Job) : T := num j.width
+@[expose] def env (j : Job) : T := .pair (input j) (context j)
+@[expose] def room (j : Job) : ℕ := j.width + TreeIO.width (input j) + 32
 def output (j : Job) : L := BitTape.input j.width (record j.item).toList
 
 private theorem keyFit (j : Job) : key j.item < 2^j.width := by

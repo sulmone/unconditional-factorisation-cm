@@ -3,8 +3,10 @@ module
 
 public import HistoryBandRollCm
 public import Batteries.Tactic.OpenPrivate
-import all HistoryBandRollCm
+public import CorrectedRuntimeBandQueueCm
 import all CorrectedRuntimeBandQueueCm
+import all HistoryDemandEmitCm
+import all SharedProbeTablesCm
 
 public section
 
@@ -73,7 +75,7 @@ private theorem finish_alias {N : ℕ} (seed : Store CappedPrivateFirstBandCm.Po
       BandLowerDependenciesCm.bank, BandLowerDependenciesCm.update, BandRequestFeedCm.bank,
       PairedBandTargetQueueCm.bank, Sum.elim, CascadeTerminalWireCm.resultWidth, CascadeTerminalWireCm.resultRequests]
 
-def fee {N : ℕ} (j : Job) (firstLo firstHi M : ℕ) (main : List (Record N))
+@[expose] def fee {N : ℕ} (j : Job) (firstLo firstHi M : ℕ) (main : List (Record N))
     (past front new : List Public) (report : List Bool) (work : ℕ) :=
   let hdr := metadata j main past front
   let req := requests j main past front

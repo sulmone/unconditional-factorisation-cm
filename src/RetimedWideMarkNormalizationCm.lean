@@ -28,7 +28,6 @@ public import RetimedWideRootTransferCm
 public import LateAuxiliaryWeightedSieve
 public import Batteries.Tactic.OpenPrivate
 import all LateAuxiliaryMarkNormalization
-import all RetimedWideRootTransferCm
 import all LateAuxiliaryWeightedSieve
 
 @[expose] public section

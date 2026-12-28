@@ -2,7 +2,6 @@
 module
 
 public import ConfigurablePrivateScreensCm
-import all ConfigurablePrivateScreensCm
 
 @[expose] public section
 

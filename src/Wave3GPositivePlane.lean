@@ -28,7 +28,6 @@ module
 public import PhysicalPairedPositive
 public import Wave3GPositiveRows
 import all PhysicalPairedPositive
-import all Wave3GPositiveRows
 
 @[expose] public section
 

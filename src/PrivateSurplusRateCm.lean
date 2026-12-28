@@ -3,8 +3,6 @@ module
 
 public import PrivateQuotaPortsCm
 public import MaterializedColumnRateCm
-import all PrivateQuotaPortsCm
-import all MaterializedColumnRateCm
 
 @[expose] public section
 

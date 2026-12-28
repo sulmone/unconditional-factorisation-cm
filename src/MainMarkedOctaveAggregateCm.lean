@@ -4,9 +4,6 @@ module
 public import MainMarkedOctaveDebitCm
 public import MainMarkedOctaveSummationCm
 public import Wave3GMainRetimedMarkMass
-import all MainMarkedOctaveDebitCm
-import all MainMarkedOctaveSummationCm
-import all Wave3GMainRetimedMarkMass
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 
 public import Wave3GExactTilt
 public import Wave3GPhysicalFibreTape
-import all Wave3GExactTilt
-import all Wave3GPhysicalFibreTape
 
 @[expose] public section
 

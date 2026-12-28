@@ -3,7 +3,6 @@ module
 
 public import TerminalKeyFramesCm
 public import CompactSourceTemplateCm
-import all TerminalKeyFramesCm
 import all CompactSourceTemplateCm
 
 public section
@@ -24,20 +23,20 @@ open TerminalLedgerCm (address)
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 26000
 
-def atKey (band : Window) (p : ℕ) : Window := { band with prime := p }
+@[expose] def atKey (band : Window) (p : ℕ) : Window := { band with prime := p }
 
-def windows (band : Window) (keys : List ℕ) : List Window := keys.map (atKey band)
+@[expose] def windows (band : Window) (keys : List ℕ) : List Window := keys.map (atKey band)
 
-def suffix (band : Window) : List Cell := tape band.tree.right
+@[expose] def suffix (band : Window) : List Cell := tape band.tree.right
 
 inductive Port where
   | source | band | copy | reverse | output
   deriving DecidableEq
 
-instance : Fintype Port :=
+@[expose] instance : Fintype Port :=
   ⟨{.source, .band, .copy, .reverse, .output}, by intro i; cases i <;> simp⟩
 
-def bank {A : Type} (source band copy reverse output : A) : Port → A
+@[expose] def bank {A : Type} (source band copy reverse output : A) : Port → A
   | .source => source
   | .band => band
   | .copy => copy
@@ -156,7 +155,7 @@ private theorem rewind (band rev out : List Cell) :
     simpa only [List.reverse_cons, List.append_assoc, List.singleton_append, List.length_cons,
       Nat.add_left_comm] using first.trans (ih (x :: out))
 
-def rowFee (band : Window) (w p : ℕ) :=
+@[expose] def rowFee (band : Window) (w p : ℕ) :=
   width (num p) + 2 * (suffix band).length + (address w p).length + 6
 
 private theorem row (band : Window) (w p : ℕ) (rest rev : List Cell) :
@@ -192,7 +191,7 @@ private theorem row (band : Window) (w p : ℕ) (rest rev : List Cell) :
       (a.length + 1) ≤ rowFee band w p := by unfold rowFee a; omega
   exact ((((start.trans moved).trans copy).trans restored).trans dropped).mono paid
 
-def stageFee (band : Window) (w : ℕ) (ps : List ℕ) := (ps.map (rowFee band w)).sum
+@[expose] def stageFee (band : Window) (w : ℕ) (ps : List ℕ) := (ps.map (rowFee band w)).sum
 
 private theorem collect (band : Window) (w : ℕ) (ps : List ℕ) (rev : List Cell) :
     Runs rule .start (bank (records w ps) (suffix band) [] rev []) .start
@@ -209,7 +208,7 @@ private theorem collect (band : Window) (w : ℕ) (ps : List ℕ) (rev : List Ce
     simpa only [windows, List.map_cons, batch, List.flatMap_cons, List.reverse_append,
       List.append_assoc, stageFee, List.sum_cons] using a.trans b
 
-def fee (band : Window) (w : ℕ) (ps : List ℕ) :=
+@[expose] def fee (band : Window) (w : ℕ) (ps : List ℕ) :=
   stageFee band w ps + 1 + ((batch Window.tree (windows band ps)).length + 1)
 
 /-- The output visits precisely the numerical keys carried by the real

@@ -4,7 +4,6 @@ module
 public import MainHybridTrialLawCm
 public import MainRoutedRaw
 public import Batteries.Tactic.OpenPrivate
-import all MainHybridTrialLawCm
 import all MainRoutedRaw
 
 @[expose] public section

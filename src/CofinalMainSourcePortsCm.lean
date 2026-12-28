@@ -3,10 +3,10 @@ module
 
 public import CofinalMainSignedMountCm
 public import Batteries.Tactic.OpenPrivate
-import all CofinalMainSignedMountCm
 import all FreshAuxAfterMainCm
-import all GroupedAuxAfterMainCm
+public import GroupedAuxAfterMainCm
 import all CofinalGroupedAndWideCm
+import all GroupedAuxAfterMainCm
 
 @[expose] public section
 

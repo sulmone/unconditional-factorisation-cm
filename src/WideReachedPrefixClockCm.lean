@@ -3,8 +3,6 @@ module
 
 public import WideReachedQueueEnvelopeCm
 public import WideReachedExportRateCm
-import all WideReachedQueueEnvelopeCm
-import all WideReachedExportRateCm
 
 @[expose] public section
 

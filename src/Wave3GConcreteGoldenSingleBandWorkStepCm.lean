@@ -7,21 +7,34 @@ public import NarrowPaidGroupRateCm
 public import NarrowOddReentryCostCm
 public import BitTapeChronoRate
 public import Batteries.Tactic.OpenPrivate
-import all Wave3GConcreteGoldenSingleBandWorkBaseCm
 import all Wave3GConcreteGoldenNarrowPlanBridgeCm
-import all NarrowPaidGroupRateCm
-import all NarrowOddReentryCostCm
 import all BitTapeChronoRate
+public import NarrowHistoryCapsMountCm
 import all NarrowHistoryCapsMountCm
+public import NarrowHistoryWidthMountCm
 import all NarrowHistoryWidthMountCm
+public import NarrowOrdinalPlanMountCm
 import all NarrowOrdinalPlanMountCm
+public import NarrowCarrierRankWalkCm
 import all NarrowCarrierRankWalkCm
+public import NarrowShellWindowQueueCm
 import all NarrowShellWindowQueueCm
+public import NarrowFieldPacketRequestsCm
 import all NarrowFieldPacketRequestsCm
+public import NarrowBandShellsCm
 import all NarrowBandShellsCm
+public import NarrowHistoryShellMountCm
 import all NarrowHistoryShellMountCm
+public import NarrowOddOrdinarySupplyCm
 import all NarrowOddOrdinarySupplyCm
+public import NarrowOddTargetDenseSupplyCm
 import all NarrowOddTargetDenseSupplyCm
+import all NarrowHistoryBandWireMountCm
+import all NarrowCensusStartCm
+import all CompactSourceTemplateCm
+import all NarrowCensusCapsWireCm
+import all NarrowOddHitSelectCm
+import all BandShellRequestsCm
 
 public section
 
@@ -75,7 +88,7 @@ local instance : DecidableEq NarrowOrdinalPlanMountCm.Tape := Classical.decEq _
 
 /-! ### Section 1. Bounded `NarrowHistoryWidthMountCm` (`widthMountCap`) -/
 
-def widthMountCap (N headerW : ℕ) : ℕ :=
+@[expose] def widthMountCap (N headerW : ℕ) : ℕ :=
   let wN := NarrowHistoryWidthMountCm.width N
   (((residentProjFeeCap [true, true, true, false] headerW (width (num N)) + 1 + 1) + 1 +
     TreeIO.cubic NarrowHistoryWidthMountCm.program
@@ -189,7 +202,7 @@ end WidthMountExec
 
 /-! ### Section 2. Bounded `NarrowOrdinalPlanMountCm` (`ordinalPlanCap`) -/
 
-def ordinalPlanCap (rowsLen count rowW ordM walkPrice : ℕ) : ℕ :=
+@[expose] def ordinalPlanCap (rowsLen count rowW ordM walkPrice : ℕ) : ℕ :=
   let rawLen := rowsLen * rowW
   let framedLen := rowsLen * (rowW + 1)
   let dataLen := count * (4 * count.size + 5)
@@ -835,7 +848,7 @@ open private source save rearm copyWindow even odd accept idle parity from Narro
 open NarrowBandShellsCm (sources)
 
 /-- Closed-form upper bound on one `NarrowShellWindowQueueCm.lapKind k` step. -/
-def shellWindowNextCap (winW cap newLen passWorkCap : ℕ) : ℕ :=
+@[expose] def shellWindowNextCap (winW cap newLen passWorkCap : ℕ) : ℕ :=
   let ctxLen := 4 * cap.size + 8
   let cleanCap := max winW ctxLen + passWorkCap
   ((2 * winW + 2) + 1 + (3 * ctxLen + 4)) + 1 + passWorkCap + 1 +
@@ -1126,7 +1139,7 @@ theorem sourceWindows_block_exec_bounded
       · exact ⟨w, List.mem_cons_self, pl.wPrime, hValid1 r hHd⟩
 
 /-- Closed-form upper bound on `NarrowBandShellsCm.block.Exec` work. -/
-def bandShellsCap (srcCap bulkCap bulkWinW srcRowsLen srcBlockWorkCap evWorkCap odWorkCap : ℕ) : ℕ :=
+@[expose] def bandShellsCap (srcCap bulkCap bulkWinW srcRowsLen srcBlockWorkCap evWorkCap odWorkCap : ℕ) : ℕ :=
   let srcCtxLen := 4 * srcCap.size + 8
   let blkCtxLen := 4 * bulkCap.size + 8
   let bulkWinLen := bulkWinW + 1
@@ -1262,7 +1275,7 @@ private theorem select_fromSlot_none_step (p : NarrowHistoryShellMountCm.Tape)
       | bulkCap => exact (h4 _ hb.symm).elim
 
 /-- Closed-form upper bound on `(NarrowOddHistoryCallbackCm.prefix NarrowHistoryProducerCm.fixedBlock).Exec` work. -/
-def producerPrefixCap (N headerW bandW prepWork winQueueLen shellWork ticketWork : ℕ) : ℕ :=
+@[expose] def producerPrefixCap (N headerW bandW prepWork winQueueLen shellWork ticketWork : ℕ) : ℕ :=
   let copyWork := 3 * winQueueLen + 4
   let loadWork := capsMountCap N headerW + 1 + bandWireMountCap bandW + 1 + widthMountCap N headerW
   let roomCap := copyWork + 1 + loadWork + 1 + shellWork
