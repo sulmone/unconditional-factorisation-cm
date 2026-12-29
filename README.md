@@ -10,7 +10,7 @@ by a single finite probabilistic multitape Turing machine, discharging both the 
 
 - **Paper:** [hexagon:2612.03591v2](https://hexagonmath.org/abs/2612.03591)
 - **Release `6.0.0` Archive:** [sulmone/ai-research tag `6.0.0`](https://github.com/sulmone/ai-research/releases/tag/6.0.0)
-- **Comparator Target:** `OneNorm.completeFactorisation` in [Solution.lean](Solution.lean) against standalone Mathlib-only [Challenge.lean](Challenge.lean) (`214` lines, `7,993` bytes; configured in [comparator.json](comparator.json)).
+- **Comparator Target:** `OneNorm.completeFactorisation` in [Solution.lean](Solution.lean) against standalone Mathlib-only [Challenge.lean](Challenge.lean) (`202` lines, `7,426` bytes; configured in [comparator.json](comparator.json)).
 
 ## Verification Summary (Cold Lean `v4.36.0` `module` Rebuild)
 
@@ -22,16 +22,17 @@ All modules were compiled from source inside air-gapped Linux namespaces (`bwrap
 | `cm-palomar/src` (`module` port) | `1,999 / 1,999` (`100%`, `0` failed, `0` blocked) |
 | Top-level modules (`Challenge`, `UnconditionalChallenge`, `UnconditionalBridgeAdapter`, `FinalComposition`, `Solution`) | `5 / 5` (`100%`, `-DwarningAsError=true` on proof/bridge modules) |
 | `leanchecker FinalComposition` / `leanchecker Solution` | Exit `0` (`18.9s`) / Exit `0` (`6.2s`) |
-| `PalomarShapeAudit.lean` (`Challenge` vs `Solution`) | Exit `0`, `shape_matches: true`, `solution_axioms: ["propext", "Classical.choice", "Quot.sound"]` |
-| `ReleaseAudit.lean CANDIDATE Solution OneNorm.completeFactorisation` | Exit `0`, `20,247` modules (`.private`), `1,172,284` constants, `233,613` project theorem roots (`0` violations), `apache_arcs_only: true`, strictly `["propext", "Classical.choice", "Quot.sound"]` |
-| Palomar source preflight (`cm-palomar` + `grh-compact-436`) | `2,800 / 2,800` `.lean` files have `module` headers, max `5,799` lines ($\le 10{,}000$), `0` symlinks, `0` `sorry` outside `Challenge.lean` |
+| Exact Palomar judgment replay (`leanexport` + `lake comparator` + pinned `con-ron v4.37.0-rc2`) | `leanexport` (`8.8 GB`, `379,504` decls), **`lake comparator` (`PalomarChallengeAlias` vs `Solution`) -> `Your solution is okay!`** (`4,737s`, combined peak `22.83 GiB` / `24.52 GB` < `33.04 GB`), **`con-ron --verified` -> `accepted 379504 declarations`** (`280s`, `8.12 GiB`) |
+| `PalomarShapeAudit.lean` (`Challenge` vs `Solution`) | Exit `0`, strict `ConstantInfo` equality (`shape_matches: true`), `solution_axioms: ["propext", "Classical.choice", "Quot.sound"]` |
+| `ReleaseAudit.lean CANDIDATE FinalComposition completeFactorisation_coppersmith_unconditional` | Exit `0`, `20,247` modules (`.private`), `1,170,156` constants, `231,475` project theorem roots (`0` violations), `apache_arcs_only: true`, strictly `["propext", "Classical.choice", "Quot.sound"]` |
+| Palomar source preflight (`cm-palomar` + `grh-compact-436`) | `2,800 / 2,800` `.lean` files have `module` headers, max `5,823` lines ($\le 10{,}000$), `0` symlinks, `0` `sorry` outside `Challenge.lean` |
 
 ## Dependencies
 
 Pinned in [lakefile.toml](lakefile.toml) and [lake-manifest.json](lake-manifest.json):
 1. **Mathlib 4** (`v4.36.0`, `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`)
 2. **GRH** (`grh-compact-436` Lean `4.36.0` `module` port, Apache-2.0)
-3. **OneNormFactorisation** (library-only Apache-2.0 + MIT base derived from Adam Brown's `CompleteFactorisation20261216@1579061e78f399910ec944f75ad725a1e97ef60c` with Apache-2.0 `arcs-apache/ArcsBoundApache.lean` replacing AGPL `ArcsBound.lean`)
+3. **OneNormFactorisation** (library-only Apache-2.0 + MIT base derived from Adam Brown's `CompleteFactorisation20261216@1579061e78f399910ec944f75ad725a1e97ef60c`, incorporating MIT kernel-replay fixes in `DZ436/P0127.lean` & `DZ436/P0379.lean` from `a8955ed640`, a private-proof kernel-replay fix in `DZ436/P0305.lean`, and Apache-2.0 `arcs-apache/ArcsBoundApache.lean` replacing AGPL `ArcsBound.lean`)
 
 Note: `src/ArcsBoundApache.lean` is archived verbatim for provenance alongside `OneNormFactorisation`'s `ProofArcsBoundApache` and is omitted from `CmSrc.roots` in `lakefile.toml` to avoid duplicate module ownership.
 

@@ -18,7 +18,7 @@ rev = "f2e4f0a928bc50ead54baa654fef4b4626cc5ecd"
 [[require]]
 name = "OneNormFactorisation"
 git = "https://github.com/sulmone/one-norm-factorisation-lib"
-rev = "577d20115d43c17bf44de0eed1ef98af77dbdc8a"
+rev = "ff84faef37d977f91f8245581d280a3f6c7d134e"
 
 [[lean_lib]]
 name = "Challenge"
