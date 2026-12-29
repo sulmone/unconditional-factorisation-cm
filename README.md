@@ -21,10 +21,10 @@ All modules were compiled from source inside air-gapped Linux namespaces (`bwrap
 | `grh-compact-436` (`module` port) | `794 / 794` (`100%`), `leanchecker Main` exit `0`, `leanchecker GrhBridge436` exit `0`, strictly `[propext, Classical.choice, Quot.sound]` |
 | `cm-palomar/src` (`module` port) | `1,999 / 1,999` (`100%`, `0` failed, `0` blocked) |
 | Top-level modules (`Challenge`, `UnconditionalChallenge`, `UnconditionalBridgeAdapter`, `FinalComposition`, `Solution`) | `5 / 5` (`100%`, `-DwarningAsError=true` on proof/bridge modules) |
-| `leanchecker FinalComposition` / `leanchecker Solution` | Exit `0` (`18.9s`) / Exit `0` (`6.2s`) |
-| Exact Palomar judgment replay (`leanexport` + `lake comparator` + pinned `con-ron v4.37.0-rc2`) | `leanexport` (`8.8 GB`, `379,504` decls), **`lake comparator` (`PalomarChallengeAlias` vs `Solution`) -> `Your solution is okay!`** (`4,737s`, combined peak `22.83 GiB` / `24.52 GB` < `33.04 GB`), **`con-ron --verified` -> `accepted 379504 declarations`** (`280s`, `8.12 GiB`) |
+| `leanchecker FinalComposition` / `leanchecker Solution` | Exit `0` (`3.0s`) / Exit `0` (`3.3s`) |
+| Exact Palomar judgment replay (`leanexport` + cold-read 32 GB cgroup v2 `lake comparator` + pinned `con-ron v4.37.0-rc2`) | `leanexport` (`9.439 GB`, `379,464` decls, bit-identical across clean 125-module cone rebuild), **cold-read (`FADV_DONTNEED`) 32 GB cgroup v2 `lake comparator` (`MemoryHigh=32.03 GB`, `MemoryMax=33.04 GB`, `Swap=0`) -> `Your solution is okay!`** (`5,072s`, max `anon=21.60 GB`, `file=7.44 GB` cushion left, `max=0`, `oom=0`, `oom_kill=0`), **`con-ron --verified` -> `accepted 379464 declarations`** (`182–184s`, `7.20 GiB`) |
 | `PalomarShapeAudit.lean` (`Challenge` vs `Solution`) | Exit `0`, strict `ConstantInfo` equality (`shape_matches: true`), `solution_axioms: ["propext", "Classical.choice", "Quot.sound"]` |
-| `ReleaseAudit.lean CANDIDATE FinalComposition completeFactorisation_coppersmith_unconditional` | Exit `0`, `20,247` modules (`.private`), `1,170,156` constants, `231,475` project theorem roots (`0` violations), `apache_arcs_only: true`, strictly `["propext", "Classical.choice", "Quot.sound"]` |
+| `ReleaseAudit.lean` (full private-level axiom scan) | `20,247` modules (`.private`), `1,170,210` constants, `231,520` project theorem roots (`project_theorems_three_axioms_only: true`, `0` violations), `apache_arcs_only: true`, strictly `["propext", "Classical.choice", "Quot.sound"]` |
 | Palomar source preflight (`cm-palomar` + `grh-compact-436`) | `2,800 / 2,800` `.lean` files have `module` headers, max `5,823` lines ($\le 10{,}000$), `0` symlinks, `0` `sorry` outside `Challenge.lean` |
 
 ## Dependencies

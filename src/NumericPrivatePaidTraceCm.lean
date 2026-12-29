@@ -2,6 +2,7 @@
 module
 
 public import NumericPrivatePaidSlotCm
+import all NumericPrivatePaidSlotCm
 public import CofinalPrivateHistoryTraceCm
 public import Batteries.Tactic.OpenPrivate
 public import ScheduledPrivateTraceCm
@@ -35,7 +36,7 @@ set_option maxHeartbeats 6300000
 
 variable {N raw : ℕ} {I : Reduced N}
 
-@[expose] def slotPrice (raw : ℕ) (ctx : T) (caps : Caps) (v : Visit I) (screenWork : ℕ) : ℕ :=
+def slotPrice (raw : ℕ) (ctx : T) (caps : Caps) (v : Visit I) (screenWork : ℕ) : ℕ :=
   NumericPrivatePaidSlotCm.price raw ctx I v.draw caps v.remaining v.launched v.counts
     v.row v.positive v.response v.parityWidth screenWork
 

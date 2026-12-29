@@ -85,14 +85,16 @@ status:
     794/794 GRH modules + 1,999/1,999 src/ modules + 5/5 top-level modules
     (with -DwarningAsError=true on all proof/bridge modules), audited by
     leanchecker FinalComposition (exit 0), leanchecker Solution (exit 0),
-    exact Palomar judgment replay (`leanexport` -> `lake comparator`
-    against renamed `PalomarChallengeAlias` -> `Your solution is okay!`
-    at 22.83 GiB combined peak RSS, and pinned `con-ron` v4.37.0-rc2
-    `accepted 379504 declarations --verified`), PalomarShapeAudit.lean
-    (strict ConstantInfo equality, shape_matches: true), and
-    ReleaseAudit.lean (20,247 imported modules at .private level,
-    1,170,156 declarations, 231,475 project theorem roots with
-    project_theorems_three_axioms_only: true, 0 violations,
+    exact Palomar judgment replay (`leanexport` -> cold-read
+    `FADV_DONTNEED` 32 GB cgroup v2 `lake comparator` with
+    `MemoryHigh=32.03 GB`, `MemoryMax=33.04 GB`, `Swap=0` against renamed
+    `PalomarChallengeAlias` -> `Your solution is okay!`, max `anon=21.60 GB`,
+    `max=0`, `oom=0`, `oom_kill=0`; and pinned `con-ron` v4.37.0-rc2
+    `accepted 379464 declarations --verified` in `182s / 7.20 GiB`),
+    PalomarShapeAudit.lean (strict ConstantInfo equality,
+    shape_matches: true), and ReleaseAudit.lean (20,247 imported modules at
+    .private level, 1,170,210 declarations, 231,520 project theorem roots
+    with project_theorems_three_axioms_only: true, 0 violations,
     apache_arcs_only: true, and strictly the three standard axioms
     [propext, Classical.choice, Quot.sound]). All 2,800 first-party .lean
     files across both repositories have `module` headers, <= 5,823 lines
@@ -134,13 +136,17 @@ review:
     top-level modules, checked by leanchecker FinalComposition,
     leanchecker Solution, PalomarShapeAudit.lean (strict ConstantInfo
     equality, shape_matches: true), and ReleaseAudit.lean (20,247 modules,
-    1,170,156 constants, 231,475 project theorem roots, 0 violations,
+    1,170,210 constants, 231,520 project theorem roots, 0 violations,
     strictly [propext, Classical.choice, Quot.sound]), plus full end-to-end
-    Palomar judgment replay (`leanexport` + `lake comparator` + pinned
-    `con-ron` v4.37.0-rc2 on all 379,504 exported declarations). Nine defects
-    found during independent review and pre-submission audits were fixed
-    before submission. No independent human mathematical
-    peer review is claimed yet.
+    Palomar judgment replay inside a Palomar-exact cold-read 32 GB cgroup v2
+    (`leanexport` + `lake comparator` `Your solution is okay!` at max
+    `anon=21.60 GB`, `oom=0` + pinned `con-ron` v4.37.0-rc2 on all 379,464
+    exported declarations in `182s / 7.20 GiB`). Ten defects found during
+    independent review and pre-submission audits (including a Lean 4.36
+    module-system reducibility height inversion in
+    `NumericPrivatePaidTraceCm.slotPrice` and three `cm-palomar`
+    kernel-replay memory spikes) were fixed before submission. No independent
+    human mathematical peer review is claimed yet.
 
 alignment:
   namespace: OneNorm

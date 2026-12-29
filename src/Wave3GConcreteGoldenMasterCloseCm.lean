@@ -822,6 +822,134 @@ private theorem width_binary_nums_nz_le :
       rw [List.length_cons, Nat.add_mul, Nat.one_mul]
       omega
 
+private theorem width_frame_eq (c x ρ : T) :
+    width (TreeIO.frame c x ρ) = width c + width x + width ρ + 2 := by
+  unfold TreeIO.frame
+  simp only [TreeIO.pair_width]
+  omega
+
+private theorem width_push_eq (x f ρ : T) :
+    width (BitYSparseCode.push x f ρ) = width x + width f + width ρ + 2 := by
+  unfold BitYSparseCode.push
+  simp only [TreeIO.pair_width]
+  omega
+
+private theorem width_lam_le (t : T) : width (T.lam t) ≤ width t + 16 := by
+  unfold T.lam
+  rw [TreeIO.pair_width]
+  have hTag6 : width (T.tag 6) ≤ 15 := by decide
+  omega
+
+private theorem width_capture_eq (N n h : ℕ) :
+    width (WideLiteralFreshSeedCm.capture N n h) =
+      width body + width (num N) + width (num n) + width (num h) + 5 := by
+  unfold WideLiteralFreshSeedCm.capture FreshSeedMountCm.input
+  rw [width_frame_eq, TreeIO.pair_width, TreeIO.pair_width, TreeIO.nil_width]
+  omega
+
+private theorem width_seedEnv_le (N n h : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.seedEnv N n h ρ) ≤
+      5 * width WideLiteralFreshSeedCm.entryCode +
+        width (num h) + width (num n) + width (num N) + width ρ + 180 := by
+  unfold WideLiteralFreshSeedCm.seedEnv
+  rw [width_frame_eq, width_frame_eq, width_frame_eq, width_frame_eq, width_frame_eq, TreeIO.nil_width]
+  have l1 := width_lam_le WideLiteralFreshSeedCm.entryCode
+  have l2 := width_lam_le (T.lam WideLiteralFreshSeedCm.entryCode)
+  have l3 := width_lam_le (T.lam (T.lam WideLiteralFreshSeedCm.entryCode))
+  have l4 := width_lam_le (T.lam (T.lam (T.lam WideLiteralFreshSeedCm.entryCode)))
+  generalize width WideLiteralFreshSeedCm.entryCode = w0 at l1 ⊢
+  generalize width (T.lam WideLiteralFreshSeedCm.entryCode) = w1 at l1 l2 ⊢
+  generalize width (T.lam (T.lam WideLiteralFreshSeedCm.entryCode)) = w2 at l2 l3 ⊢
+  generalize width (T.lam (T.lam (T.lam WideLiteralFreshSeedCm.entryCode))) = w3 at l3 l4 ⊢
+  generalize width (T.lam (T.lam (T.lam (T.lam WideLiteralFreshSeedCm.entryCode)))) = w4 at l4 ⊢
+  generalize width (num h) = wh
+  generalize width (num n) = wn
+  generalize width (num N) = wN
+  generalize width ρ = wr
+  omega
+
+private theorem width_image_le (n : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.image n ρ) ≤
+      2 * width WideLiteralFreshSeedCm.binaryCode +
+        width (BitXCode.nums (BitYBinaryPoly.nz (BitOrderedBinarySeed.word (n + 2)) 0)) +
+        width (BitYBinary.enc (BitOrderedBinarySeed.word (n + 2))) +
+        width BitYBinaryPoly.readAt + width BitYBinaryPoly.build +
+        width (num (n + 2)) + width ρ + 40 := by
+  unfold WideLiteralFreshSeedCm.image BitYBinaryPoly.image
+  rw [TreeIO.pair_width, TreeIO.pair_width, TreeIO.pair_width, TreeIO.pair_width,
+    width_push_eq, width_frame_eq, width_frame_eq, TreeIO.nil_width]
+  have lB := width_lam_le WideLiteralFreshSeedCm.binaryCode
+  generalize width WideLiteralFreshSeedCm.binaryCode = wB at lB ⊢
+  generalize width (T.lam WideLiteralFreshSeedCm.binaryCode) = wBl at lB ⊢
+  generalize width (BitXCode.nums (BitYBinaryPoly.nz (BitOrderedBinarySeed.word (n + 2)) 0)) = wNz
+  generalize width (BitYBinary.enc (BitOrderedBinarySeed.word (n + 2))) = wEnc
+  generalize width BitYBinaryPoly.readAt = wR
+  generalize width BitYBinaryPoly.build = wBu
+  generalize width (num (n + 2)) = wn2
+  generalize width ρ = wr
+  omega
+
+private theorem width_digitEnv_eq (n : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.digitEnv n ρ) =
+      width WideLiteralFreshSeedCm.digitCode + width (WideLiteralFreshSeedCm.image n ρ) + width ρ + 10 := by
+  unfold WideLiteralFreshSeedCm.digitEnv
+  rw [width_frame_eq, TreeIO.pair_width, TreeIO.pair_width, TreeIO.pair_width, TreeIO.pair_width, TreeIO.nil_width]
+  omega
+
+private theorem width_digitClosure_eq (n : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.digitClosure n ρ) =
+      width BitYBaseCalls.c + width (WideLiteralFreshSeedCm.digitEnv n ρ) + 1 := by
+  unfold WideLiteralFreshSeedCm.digitClosure
+  rw [TreeIO.pair_width]
+
+private theorem width_wordEnv_eq (n : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.wordEnv n ρ) =
+      width WideLiteralFreshSeedCm.wordClosureCode +
+        width (WideLiteralFreshSeedCm.digitClosure n ρ) +
+        width (WideLiteralFreshSeedCm.digitEnv n ρ) + 2 := by
+  unfold WideLiteralFreshSeedCm.wordEnv
+  rw [width_frame_eq]
+
+private theorem width_fixClosure_eq (n : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.fixClosure n ρ) =
+      width BitYBaseCalls.e + width WideLiteralFreshSeedCm.fixCode +
+        width (BitYBinary.enc (BitOrderedBinarySeed.word (n + 2))) +
+        width (WideLiteralFreshSeedCm.wordEnv n ρ) + 3 := by
+  unfold WideLiteralFreshSeedCm.fixClosure
+  rw [TreeIO.pair_width, width_frame_eq]
+  omega
+
+private theorem width_built_le (N n h : ℕ) (ρ : T) :
+    width (WideLiteralFreshSeedCm.built N n h ρ) ≤
+      width (WideLiteralFreshSeedCm.image n (WideLiteralFreshSeedCm.seedEnv N n h ρ)) +
+        width (WideLiteralFreshSeedCm.digitClosure n (WideLiteralFreshSeedCm.seedEnv N n h ρ)) +
+        width (WideLiteralFreshSeedCm.fixClosure n (WideLiteralFreshSeedCm.seedEnv N n h ρ)) + 16 := by
+  unfold WideLiteralFreshSeedCm.built
+  simp only [TreeIO.pair_width, TreeIO.nil_width]
+  omega
+
+private theorem width_actual_combine
+    {N_sz n_val h_sz : ℕ}
+    (S0 Q wE wD wW wF wB wc we wR wBu wP wBody wN wn wh wn2 wEnc wNz wCap wSeed wImg wDigEnv wDigCl wWordEnv wFixCl wAct : ℕ)
+    (hS0 : wE + wD + wW + wF + wB + wc + we + wR + wBu + wP + 100 = S0)
+    (hBody : wBody ≤ wP)
+    (hQ1 : 1 ≤ Q) (hQLin : N_sz + n_val + h_sz + 1 ≤ Q)
+    (hN : wN ≤ 4 * N_sz + 1) (hn : wn ≤ 4 * n_val + 3) (hh : wh ≤ 4 * h_sz + 1) (hn2 : wn2 ≤ 4 * (n_val + 2) + 3)
+    (hEnc : wEnc ≤ 10 * (n_val + 3) + 1) (hNz : wNz ≤ 81 * Q + 1)
+    (hCap : wCap = wBody + wN + wn + wh + 5)
+    (hSeed : wSeed ≤ 5 * wE + wh + wn + wN + wCap + 180)
+    (hImg : wImg ≤ 2 * wB + wNz + wEnc + wR + wBu + wn2 + wSeed + 40)
+    (hDigEnv : wDigEnv = wD + wImg + wSeed + 10)
+    (hDigCl : wDigCl = wc + wDigEnv + 1)
+    (hWordEnv : wWordEnv = wW + wDigCl + wDigEnv + 2)
+    (hFixCl : wFixCl = we + wF + wEnc + wWordEnv + 3)
+    (hAct : wAct ≤ wImg + wDigCl + wFixCl + 16) :
+    wAct ≤ 1000 * S0 * Q := by
+  have hLinear : wAct ≤ 70 * S0 + 900 * Q := by omega
+  have hS0Ge : 100 ≤ S0 := by omega
+  have hFin : 70 * S0 + 900 * Q ≤ 1000 * S0 * Q := by nlinarith only [hS0Ge, hQ1]
+  exact hLinear.trans hFin
+
 /-- Explicit polynomial width bound on `WideLiteralFreshSeedCm.actual N n h` with a universal constant `C_seed`. -/
 theorem width_wideLiteralFreshSeed_actual_le :
     ∃ C_seed : ℕ, ∀ N n h : ℕ,
@@ -836,7 +964,7 @@ theorem width_wideLiteralFreshSeed_actual_le :
   have hWLen : (BitOrderedBinarySeed.word (n + 2)).length ≤ n + 3 := BitYBinary.bounded (n + 2)
   have hEnc : width (BitYBinary.enc (BitOrderedBinarySeed.word (n + 2))) ≤ 10 * (n + 3) + 1 :=
     (width_binary_enc_le _).trans (by omega)
-  have hNz : width (BitXCode.nums (BitYBinaryPoly.nz (BitOrderedBinarySeed.word (n + 2)) 0)) ≤
+  have hNz1 : width (BitXCode.nums (BitYBinaryPoly.nz (BitOrderedBinarySeed.word (n + 2)) 0)) ≤
       (n + 3) * (4 * (n + 3).size + 5) + 1 := by
     have h1 := width_binary_nums_nz_le (BitOrderedBinarySeed.word (n + 2)) 0
     simp only [Nat.zero_add] at h1
@@ -845,21 +973,10 @@ theorem width_wideLiteralFreshSeed_actual_le :
       have hm := Nat.mul_le_mul hWLen (show 4 * (BitOrderedBinarySeed.word (n + 2)).length.size + 5 ≤ 4 * (n + 3).size + 5 by omega)
       omega)
   have hSzLe : (n + 3).size ≤ n + 3 := Nat.size_le.mpr Nat.lt_two_pow_self
-  have hCapW := BitTape.Genus.width_num N
-  have hCapn := BitTape.Genus.width_num n
-  have hCaph := BitTape.Genus.width_num h
-  have hCapn2 := BitTape.Genus.width_num (n + 2)
   have hN2Sz : (n + 2).size ≤ n + 2 := Nat.size_le.mpr Nat.lt_two_pow_self
   have hNSz : n.size ≤ n := Nat.size_le.mpr Nat.lt_two_pow_self
   have hNzSq : (n + 3) * (4 * (n + 3).size + 5) ≤ 9 * (n + 3) ^ 2 := by
     nlinarith only [hSzLe]
-  have hProg : width body ≤ width FreshSeedMountCm.program :=
-    BitTape.Private.Source.width_left FreshSeedMountCm.program
-  have hLam : ∀ t : T, width (T.lam t) ≤ width t + 16 := fun t => by
-    unfold T.lam
-    rw [TreeIO.pair_width]
-    have hTag6 : width (T.tag 6) ≤ 15 := by decide
-    omega
   let Q := (N.size + n + h.size + 1) ^ 2
   have hQ1 : 1 ≤ Q := Nat.one_le_pow _ _ (by omega)
   have hQLin : N.size + n + h.size + 1 ≤ Q := Nat.le_self_pow (by decide) _
@@ -869,45 +986,28 @@ theorem width_wideLiteralFreshSeed_actual_le :
     have hEq : 3 * (N.size + n + h.size + 1) * (3 * (N.size + n + h.size + 1)) = 9 * Q := by
       dsimp only [Q]; ring
     simpa only [pow_two, hEq] using hM
-  have hS0Ge : width WideLiteralFreshSeedCm.entryCode + width WideLiteralFreshSeedCm.digitCode +
-      width WideLiteralFreshSeedCm.wordClosureCode + width WideLiteralFreshSeedCm.fixCode +
-      width WideLiteralFreshSeedCm.binaryCode + width BitYBaseCalls.c + width BitYBaseCalls.e +
-      width BitYBinaryPoly.readAt + width BitYBinaryPoly.build +
-      width FreshSeedMountCm.program + 100 ≤ S0 := le_rfl
-  have hCap : width (WideLiteralFreshSeedCm.capture N n h) ≤ S0 + 8 * Q := by
-    unfold WideLiteralFreshSeedCm.capture FreshSeedMountCm.input TreeIO.frame
-    simp only [TreeIO.pair_width, TreeIO.nil_width]; omega
-  have hSeed : width (WideLiteralFreshSeedCm.seedEnv N n h (WideLiteralFreshSeedCm.capture N n h)) ≤ 6 * S0 + 40 * Q := by
-    unfold WideLiteralFreshSeedCm.seedEnv TreeIO.frame
-    simp only [TreeIO.pair_width, TreeIO.nil_width]
-    have l1 := hLam WideLiteralFreshSeedCm.entryCode
-    have l2 := hLam (T.lam WideLiteralFreshSeedCm.entryCode)
-    have l3 := hLam (T.lam (T.lam WideLiteralFreshSeedCm.entryCode))
-    have l4 := hLam (T.lam (T.lam (T.lam WideLiteralFreshSeedCm.entryCode)))
-    omega
-  have hImg : width (WideLiteralFreshSeedCm.image n (WideLiteralFreshSeedCm.seedEnv N n h (WideLiteralFreshSeedCm.capture N n h))) ≤ 10 * S0 + 160 * Q := by
-    unfold WideLiteralFreshSeedCm.image BitYBinaryPoly.image BitYSparseCode.push TreeIO.frame
-    simp only [TreeIO.pair_width, TreeIO.nil_width]
-    have lB := hLam WideLiteralFreshSeedCm.binaryCode
-    omega
-  have hDigEnv : width (WideLiteralFreshSeedCm.digitEnv n (WideLiteralFreshSeedCm.seedEnv N n h (WideLiteralFreshSeedCm.capture N n h))) ≤ 17 * S0 + 210 * Q := by
-    unfold WideLiteralFreshSeedCm.digitEnv TreeIO.frame
-    simp only [TreeIO.pair_width, TreeIO.nil_width]; omega
-  have hDigCl : width (WideLiteralFreshSeedCm.digitClosure n (WideLiteralFreshSeedCm.seedEnv N n h (WideLiteralFreshSeedCm.capture N n h))) ≤ 18 * S0 + 211 * Q := by
-    unfold WideLiteralFreshSeedCm.digitClosure
-    simp only [TreeIO.pair_width]; omega
-  have hWordEnv : width (WideLiteralFreshSeedCm.wordEnv n (WideLiteralFreshSeedCm.seedEnv N n h (WideLiteralFreshSeedCm.capture N n h))) ≤ 36 * S0 + 425 * Q := by
-    unfold WideLiteralFreshSeedCm.wordEnv TreeIO.frame
-    simp only [TreeIO.pair_width]; omega
-  have hFixCl : width (WideLiteralFreshSeedCm.fixClosure n (WideLiteralFreshSeedCm.seedEnv N n h (WideLiteralFreshSeedCm.capture N n h))) ≤ 38 * S0 + 460 * Q := by
-    unfold WideLiteralFreshSeedCm.fixClosure TreeIO.frame
-    simp only [TreeIO.pair_width]; omega
-  have hAct : width (WideLiteralFreshSeedCm.actual N n h) ≤ 70 * S0 + 900 * Q := by
-    unfold WideLiteralFreshSeedCm.actual WideLiteralFreshSeedCm.built
-    simp only [TreeIO.pair_width, TreeIO.nil_width]; omega
-  have hFin : ∀ (a b : ℕ), 100 ≤ a → 1 ≤ b → 70 * a + 900 * b ≤ 1000 * a * b := fun a b ha hb => by
-    nlinarith only [ha, hb]
-  exact hAct.trans (hFin S0 Q (by omega) hQ1)
+  have hNzQ : width (BitXCode.nums (BitYBinaryPoly.nz (BitOrderedBinarySeed.word (n + 2)) 0)) ≤ 81 * Q + 1 :=
+    hNz1.trans (by omega)
+  have hCapN := BitTape.Genus.width_num N
+  have hCapn : width (num n) ≤ 4 * n + 3 := (BitTape.Genus.width_num n).trans (by omega)
+  have hCaph := BitTape.Genus.width_num h
+  have hCapn2 : width (num (n + 2)) ≤ 4 * (n + 2) + 3 := (BitTape.Genus.width_num (n + 2)).trans (by omega)
+  have hProg : width body ≤ width FreshSeedMountCm.program :=
+    BitTape.Private.Source.width_left FreshSeedMountCm.program
+  let cap := WideLiteralFreshSeedCm.capture N n h
+  let env := WideLiteralFreshSeedCm.seedEnv N n h cap
+  unfold WideLiteralFreshSeedCm.actual
+  exact width_actual_combine (N_sz := N.size) (n_val := n) (h_sz := h.size)
+    S0 Q _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    rfl hProg hQ1 hQLin hCapN hCapn hCaph hCapn2 hEnc hNzQ
+    (width_capture_eq N n h)
+    (width_seedEnv_le N n h cap)
+    (width_image_le n env)
+    (width_digitEnv_eq n env)
+    (width_digitClosure_eq n env)
+    (width_wordEnv_eq n env)
+    (width_fixClosure_eq n env)
+    (width_built_le N n h cap)
 
 /-- Deterministic polynomial `fieldM` cap for Stage-2 `MainHybridRunCm.Ready`/`Paid`, depending
 ONLY on `(column, N)` (independent of `x`!). -/

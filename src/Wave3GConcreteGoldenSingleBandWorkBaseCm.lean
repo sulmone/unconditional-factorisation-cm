@@ -623,6 +623,11 @@ theorem hit_slot_fee_le_cap (c : Certificate) (book : T)
   unfold NarrowOddTargetCommitQueueCm.fee commitSlotFeeCap
   omega
 
+private theorem miss_slot_arith (a b r c w1 w2 w3 : ℕ) (hab : a ≤ b) (hr : r ≤ 3) :
+    1 + 1 + (2 * 1 + 2) + 1 + a + 1 + 1 + 1 + 5 + 1 + r ≤
+      (2 * c + 14 + b + (6 * c + 3 * w1 + 30 + w2 + w3)) + 20 := by
+  omega
+
 /-- Every miss slot (`.nil`, work `5`) also costs at most `commitSlotFeeCap + 20`. -/
 theorem miss_slot_fee_le_cap (certWidth bookWidth displayLen surveyVisits : ℕ) :
     NarrowOddTargetCommitQueueCm.fee T.nil 5 ≤
@@ -636,10 +641,12 @@ theorem miss_slot_fee_le_cap (certWidth bookWidth displayLen surveyVisits : ℕ)
     rw [h1, h2]
     omega
   have hRet : (if NarrowOddTargetCommitQueueCm.retained T.nil then 3 else 2) ≤ 3 := by
-    split <;> decide
+    split
+    · exact le_rfl
+    · exact Nat.le_succ 2
   unfold NarrowOddTargetCommitQueueCm.fee commitSlotFeeCap
   rw [TreeIO.nil_width]
-  omega
+  exact miss_slot_arith _ _ _ _ _ _ _ hProjNil hRet
 
 /-- `commitSlotFeeCap` has `Rate (3 * η_max)` whenever `certWidth` and `displayLen` have `Rate 0`,
 `bookWidth` has `Rate η_b`, `surveyVisits` has `Rate η_v`, and `max η_b η_v ≤ η_max`! -/
